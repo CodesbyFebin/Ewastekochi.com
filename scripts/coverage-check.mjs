@@ -37,5 +37,5 @@ console.log(`missing description:    ${missingDesc.length}`);
 console.log(`thin pages (<250 words): ${thin.length}${thin.length ? " → " + thin.map((r) => r.path).join(", ") : ""}`);
 console.log(`median words:           ${rows.map((r) => r.words).sort((a, b) => a - b)[Math.floor(rows.length / 2)]}`);
 
-const problems = noindex.filter((r) => !r.path.startsWith("/admin")).length + canonicalMismatch.length + missingDesc.length;
+const problems = noindex.filter((r) => !r.path.startsWith("/admin")).length + canonicalMismatch.length + missingDesc.length + thin.length;
 process.exitCode = problems ? 1 : 0;
