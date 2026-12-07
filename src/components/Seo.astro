@@ -57,7 +57,9 @@ const ogImage = new URL(image ?? "/img/og-cover.jpg", SITE_URL).toString();
 // that is what a screen reader announces when the card is read aloud.
 const ogImageAlt =
   imageAlt ??
-  "The Ewaste Kochi collection team and a branded truck outside the facility in Thrippunithura, Kochi";
+  (path === "/"
+    ? "E-Waste Recycling in Kochi — doorstep pickup, secure data destruction, ITAD for offices. 837 pages, 54 services, mobile-first, evidence-only. ewastekochi.com, Thrippunithura, Kochi, +91 75005 55454."
+    : "The Ewaste Kochi collection team and a branded truck outside the facility in Thrippunithura, Kochi");
 const robots = noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1";
 
 // Site-level nodes, identical on every page so the entity is stable.

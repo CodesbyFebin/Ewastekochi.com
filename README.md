@@ -1,11 +1,21 @@
-# Ewaste Kochi — full-stack site
+# Ewaste Kochi — ewastekochi.com
 
-Astro 7 (static pages) + a Node server layer (SQLite, JSON API, password-protected admin) for
-Ewaste Kochi, Kochi, Kerala.
+A fast, mobile-first, full-stack website for Ewaste Kochi, an e-waste recycling
+centre in Thrippunithura, Kochi.
 
-Built to the blueprint: one `<Seo>` head component, a route registry that every sitemap reads from,
-answer-first page content, EPR silo with dated sources, `llms.txt` + `llms-full.txt`, and AI-crawler
-posture in `robots.txt`.
+Built around two questions: **"Will you pick up my stuff, and what will you pay or
+charge?"** and **"Will my data be safe?"** Every page answers those first — direct
+answer, takeaways, steps, price factors, accept / do-not-accept, and what happens
+to the data.
+
+**837 pages · 54 services · mobile-first · evidence-only.**
+
+No fake ratings, no invented ISO / CPCB / R2 credentials. Pricing is indicative,
+confirmed at inspection. Kochi and Ernakulam district are standard coverage; other
+districts are feasibility checks only.
+
+710A Hill Palace Road, Thrippunithura, Ernakulam 682301 · +91 75005 55454 ·
+info@ewastekochi.com · Mon–Sat 9–6
 
 ---
 
