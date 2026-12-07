@@ -1,7 +1,9 @@
 ---
 import { BUSINESS } from "../data/site";
-import { ROUTES, childrenOf } from "../data/routes";
+import { ROUTES } from "../data/routes";
 import { linkExists } from "../lib/links";
+import { isIndexable } from "../lib/indexable";
+import { loadBlog, loadWiki } from "../lib/wiki";
 
 const year = new Date().getFullYear();
 const currentPath = Astro.url.pathname;
@@ -10,14 +12,22 @@ const isCurrent = (href: string) => currentPath === href;
 // Links are derived from the registry, so the footer can never point at a page
 // this build does not publish.
 // Every service route in the registry, in three columns. Nothing is truncated.
-const allServices = ROUTES.filter((route) => route.type === "service" && linkExists(route.path));
+const published = ROUTES.filter(route => isIndexable(route) && (!route.status || route.status === "published") && linkExists(route.path));
+const allServices = published.filter(route => route.type === "service");
 const perColumn = Math.ceil(allServices.length / 3);
 const serviceColumns = [0, 1, 2].map((index) => allServices.slice(index * perColumn, (index + 1) * perColumn));
 
-const coverageLinks = ROUTES.filter((route) => route.parent === "/coverage/");
-const coreLinks = ROUTES.filter((route) => route.sitemapGroup === "core" && route.path !== "/");
-const legalLinks = ROUTES.filter((route) => route.sitemapGroup === "legal");
+const coverageLinks = published.filter((route) => route.parent === "/coverage/");
+const coreLinks = published.filter((route) => route.sitemapGroup === "core" && route.path !== "/");
+const legalLinks = published.filter((route) => route.sitemapGroup === "legal");
 
+const localLinks = published.filter(route => route.type === "location" && route.lang === "en-IN");
+const discoveryGroups = currentPath === "/" ? [
+  { label: "Services and device recycling", links: allServices.slice(0, 30) },
+  { label: "Local collection areas", links: localLinks.slice(0, 20) },
+  { label: "Recycling guides and articles", links: loadBlog().published.slice(0, 25) },
+  { label: "E-waste knowledge base", links: loadWiki().published.slice(0, 25) },
+] : [];
 const shortLabel = (title: string) => title.split("|")[0].trim();
 ---
 
@@ -43,6 +53,7 @@ const shortLabel = (title: string) => title.split("|")[0].trim();
           {shortLabel(route.title)}
         </a>
       ))}
+      {localLinks.filter(route => !coverageLinks.some(existing => existing.path === route.path)).slice(0, 7).map(route => <a href={route.path} aria-current={isCurrent(route.path) ? "page" : undefined}>{shortLabel(route.title)}</a>)}
       <a href="/industries/">Industries we serve</a>
     </details>
 
@@ -62,6 +73,7 @@ const shortLabel = (title: string) => title.split("|")[0].trim();
 
     <details class="col" open>
       <summary><h3>Contact</h3></summary>
+      <p>E-waste recycling, electronics pickup, battery recycling and IT asset disposal in Kochi and Ernakulam. Other Kerala districts are subject to feasibility review.</p>
       <p data-speakable>
         {BUSINESS.address.streetAddress}<br />
         {BUSINESS.address.addressLocality}<br />
@@ -69,22 +81,36 @@ const shortLabel = (title: string) => title.split("|")[0].trim();
       </p>
       <p>
         <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a><br />
-        {BUSINESS.hoursDisplay}
+        {BUSINESS.hoursDisplay}<br />
+        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
       </p>
+      <p><strong>Search and content discovery</strong></p>
       <p>
         <a href="/llms.txt">LLM content map</a><br />
         <a href="/sitemap-index.xml">XML sitemap</a><br />
-        <a href="/content-index.json">Content index</a>
+        <a href="/content-index.json">Content index</a><br />
+        <a href="/llms-full.txt">Extended content map</a>
       </p>
     </details>
   </nav>
 
+  {currentPath === "/" && <section class="wrap discovery-directory" aria-label="Explore recycling services and guides">
+    <details><summary>Explore services, local collection areas and recycling guides</summary>
+      <div class="discovery-grid">{discoveryGroups.map(group => <div><h3>{group.label}</h3><ul>{group.links.map(route => <li><a href={route.path}>{shortLabel(route.title)}</a></li>)}</ul></div>)}</div>
+    </details>
+  </section>}
   <div class="wrap footer-base">
     <p>© {year} {BUSINESS.name}. E-waste collection and IT asset disposal, Kochi, Kerala.</p>
   </div>
 </footer>
 
 <style>
+  .site-footer .discovery-directory { display: block; }
+  .discovery-directory summary { cursor: pointer; font-weight: 750; padding: 1rem; border: 1px solid var(--color-border); border-radius: 10px; }
+  .discovery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: 1rem; padding: 1rem; }
+  .discovery-grid ul { padding-inline-start: 1.2rem; }
+  .discovery-grid li { margin-block: .5rem; overflow-wrap: anywhere; }
+
   /* Native <details> gives keyboard and screen-reader behaviour for free — no
      aria-expanded to keep in sync. Open on desktop, collapsible on mobile. */
   .site-footer details.col { display: block; }
