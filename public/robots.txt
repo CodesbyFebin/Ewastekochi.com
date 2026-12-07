@@ -7,25 +7,43 @@ Disallow: /api/
 # AI search / user-fetch agents — allowed: these drive live citations.
 User-agent: Claude-User
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 # Training-only agents — allowed by default. Change to `Disallow: /` if you
 # want to keep this content out of future training sets. Blocking these does
 # not affect Search rankings; blocking the user-fetch agents above does.
 User-agent: GPTBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 User-agent: CCBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 Sitemap: https://www.ewastekochi.com/sitemap-index.xml
