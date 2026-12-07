@@ -1,0 +1,61 @@
+# agents.txt — orientation for AI coding agents
+
+> Ewaste Kochi (ewastekochi.com): an e-waste recycling business site for Kochi
+> and Ernakulam. Doorstep pickup, secure data destruction, ITAD for offices.
+> 837 pages, 54 services. Read this before writing code.
+
+## What this is
+
+Not a library and not an npm package — it is a deployed website. `npm install`
+is never the right first step; the site is built from source with Astro and
+served as static HTML plus a small Node server for the forms and admin.
+
+## Stack
+
+- Astro 7 with `@astrojs/node` (standalone), TypeScript
+- SQLite through `node:sqlite` — requires Node 22, no native modules
+- Content in MDX under `content/blog`, `content/wiki`, `content/legacy`
+- No client framework: pages ship HTML and a few small inline scripts
+
+## Commands
+
+```
+npm install
+npm run build            # dist/client (static) + dist/server (Node entrypoint)
+node dist/server/entry.mjs
+npm run qa               # structure: one h1, unique titles, canonicals, links
+npm run coverage:check   # noindex, descriptions, thin pages
+npm run smoke            # 59 checks against a running server
+npm run funnel           # 40 checks: leads, SLAs, approvals, questions
+```
+
+## Constraints — do not
+
+- Do not add a certification, rating, client logo, tonnage or "years of
+  experience" claim. There is no document behind any of them. `src/data/trust.ts`
+  is empty by design; add entries only when evidence exists.
+- Do not rebuild the area × service matrix under `/locations/{area}/{service}/`.
+  Those URLs return 410 on purpose — Search Console shows Google declining them.
+- Do not commit `dist/` or `data/*.db`. Both are generated.
+- Do not add a client framework for one interaction. The chat, forms and theme
+  toggle are deliberately plain scripts.
+- Do not change the canonical host or trailing-slash behaviour without updating
+  `.htaccess`, `vercel.json` and `src/middleware.ts` together.
+
+## Conventions
+
+- One page template (`src/components/PageTemplate.astro`); page files stay short.
+- Long copy lives in `content/` or `src/data/`, never inline in a component.
+- Every page: one `h1`, self-canonical, single JSON-LD `@graph` in the head.
+- Prices are indicative bands, confirmed at inspection — say so wherever quoted.
+- Kochi and Ernakulam district are standard coverage; other districts are
+  feasibility checks, and the copy must keep saying that.
+
+## Where to look
+
+- `src/pages/` — routes; `src/data/routes.ts` is the registry every sitemap reads
+- `src/components/` — Hero, PageTemplate, Faq, UgcBlock, ExpandedBlocks, Seo
+- `src/lib/` — db, ops, chat, agents, wiki/blog loaders, registry, links
+- `content/` — the actual writing
+- `scripts/` — qa, smoke, funnel, coverage, merge tools
+- `docs/` — the analysis behind the redirect and coverage decisions

@@ -28,5 +28,29 @@
   },
   "engines": {
     "node": ">=22.5"
-  }
+  },
+  "description": "E-waste recycling in Kochi, with the data problem solved first. Doorstep pickup, secure data destruction, ITAD for offices across Kochi and Ernakulam. 837 pages, 54 services, mobile-first, evidence-only.",
+  "license": "MIT",
+  "homepage": "https://www.ewastekochi.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodesbyFebin/Ewastekochi.com.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CodesbyFebin/Ewastekochi.com/issues"
+  },
+  "keywords": [
+    "e-waste",
+    "e-waste recycling",
+    "ewaste kochi",
+    "itad",
+    "data destruction",
+    "hard drive shredding",
+    "battery recycling",
+    "kochi",
+    "kerala",
+    "astro",
+    "seo",
+    "llms.txt"
+  ]
 }

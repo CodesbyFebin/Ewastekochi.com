@@ -1,5 +1,10 @@
 # Ewaste Kochi — ewastekochi.com
 
+![build](https://github.com/CodesbyFebin/Ewastekochi.com/actions/workflows/build.yml/badge.svg)
+![license](https://img.shields.io/badge/license-MIT-blue)
+![pages](https://img.shields.io/badge/pages-837-brightgreen)
+![node](https://img.shields.io/badge/node-22.x-informational)
+
 A fast, mobile-first, full-stack website for Ewaste Kochi, an e-waste recycling
 centre in Thrippunithura, Kochi.
 
