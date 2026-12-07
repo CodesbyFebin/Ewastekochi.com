@@ -59,6 +59,7 @@ const { title, description, path, jsonLd = [], hreflang = [], breadcrumbs, noind
       noindex={noindex}
     />
     <link rel="preload" as="image" href="/img/hero-primary-900.jpg" fetchpriority="high" />
+    {!noindex && /^\/(blog|wiki)\//.test(path) && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573741815038097" crossorigin="anonymous"></script>}
 </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
