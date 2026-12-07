@@ -1,0 +1,98 @@
+---
+// Admin: GST Invoice management.
+// Lists issued invoices, allows generating new ones from leads.
+import { isAuthed } from "../../lib/auth";
+import { listInvoices } from "../../lib/db-enterprise";
+import { listLeads } from "../../lib/db";
+
+export const prerender = false;
+
+if (!isAuthed(Astro.cookies)) {
+  return Astro.redirect("/admin/login/?next=/admin/invoices/");
+}
+
+const invoices = listInvoices();
+const leads = listLeads({ limit: 50 });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>GST Invoices — Admin — Ewaste Kochi</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 20px; color: #0f172a; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+  th { background: #f1f5f9; font-weight: 600; }
+  a { color: #059669; text-decoration: none; }
+  .issue-section { margin: 24px 0; padding: 16px; background: #fff; border-radius: 8px; }
+  .issue-section h2 { font-size: 16px; margin: 0 0 12px; }
+  input, select, button { font-size: 14px; padding: 6px 12px; border: 1px solid #e2e8f0; border-radius: 6px; margin-right: 8px; }
+  button { background: #059669; color: #fff; border: none; cursor: pointer; }
+  .nav { margin-bottom: 20px; }
+  .nav a { margin-right: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <a href="/admin/">← Dashboard</a>
+    <a href="/admin/certificates/">Certificates</a>
+    <a href="/admin/invoices/">Invoices</a>
+  </div>
+  <h1>GST Invoices</h1>
+
+  <div class="issue-section">
+    <h2>Generate new invoice</h2>
+    <select id="lead-select">
+      {leads.map(l => <option value={l.id}>{l.ref} — {l.name ?? "Unknown"}</option>)}
+    </select>
+    <input type="number" id="amount" placeholder="Amount ₹" style="width:120px" />
+    <input type="text" id="gstin" placeholder="Customer GSTIN (optional)" style="width:200px" />
+    <button onclick="generateInvoice()">Generate</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Number</th><th>Customer</th><th>Phone</th><th>GSTIN</th><th>Total</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      {invoices.map(i => (
+        <tr>
+          <td>{i.number}</td>
+          <td>{i.customer_name}</td>
+          <td>{i.customer_phone}</td>
+          <td>{i.customer_gstin ?? "—"}</td>
+          <td>₹{(i.total_paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
+          <td>{new Date(i.issued_at).toLocaleDateString("en-IN")}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+<script is:inline>
+  async function generateInvoice() {
+    const leadId = document.getElementById('lead-select').value;
+    const amount = document.getElementById('amount').value;
+    const gstin = document.getElementById('gstin').value;
+    const res = await fetch('/api/invoices/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        leadId: Number(leadId),
+        subtotalPaise: Number(amount) * 100,
+        customerGstin: gstin || null,
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      alert('Invoice generated: ' + data.number + ' — Total: ₹' + (data.totalPaise / 100));
+      location.reload();
+    } else {
+      alert('Failed to generate invoice');
+    }
+  }
+</script>
+</body>
+</html>
