@@ -1,0 +1,75 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/mobile-data-wiping/",
+  h1: "Mobile Data Wiping in Kochi",
+  lede:
+    "A phone holds more personal data per gram than any other device in the office. Wiping it properly is two problems: the device lock, and the account that can restore everything.",
+  answer:
+    "Mobile data wiping in Kochi starts with the account, not the device: activation locks and cloud backups must be removed before a factory reset means anything. Each handset is reset, verified, and recorded by IMEI or serial before it moves to resale or recycling.",
+  takeaways: [
+    "A factory reset on a device still signed into an account is not a wipe.",
+    "iCloud or Google account removal must happen before reset, not after.",
+    "Batteries that are swollen are separated before handling, not after.",
+    "IMEI or serial is recorded so the batch can be reconciled later.",
+  ],
+  sections: [
+    {
+      h2: "Why factory reset alone is not enough",
+      body: [
+        "On a modern handset, the reset is only half the process. If the device is still bound to an account, the next person cannot use it — and the previous owner can still see it in their account until it is removed. Activation lock and account binding are the first step, and they need the credentials of the person who set the device up.",
+        "This is the practical reason corporate handset batches stall: the devices are collected, but nobody has the account credentials or the MDM release. Sorting that before pickup saves the batch sitting in a drawer.",
+      ],
+    },
+    {
+      h2: "What we do with each device",
+      body: [
+        "Working handsets are wiped at the device level, verified by walking back through the setup screens to confirm no account and no data, then recorded. Devices that are locked, damaged beyond use, or carrying a swollen battery are handled differently and documented as such.",
+      ],
+      bullets: [
+        "Confirm the device is released from MDM and from the user's account.",
+        "Reset, then verify the setup wizard shows no restored data or account.",
+        "Record IMEI or serial and the outcome per device.",
+        "Separate swollen or damaged batteries before any transport.",
+      ],
+    },
+    {
+      h2: "Resale, recycling, or destruction",
+      body: [
+        "A working handset with a clean wipe can go to resale and may carry a buyback value. A dead handset goes to material recovery. A handset that cannot be unlocked cannot be verified, so it is destroyed rather than resold — an unverified device is not a device anyone should pass on.",
+        "Where the data is sensitive enough that even a verified wipe is not acceptable, physical destruction is available and recorded as destruction rather than erasure.",
+      ],
+    },
+    {
+      h2: "For offices handing over a batch",
+      body: [
+        "Send the model list and count first, plus whether the devices are still enrolled in an MDM. A batch of twenty released handsets is a single visit; a batch still locked to departed employees needs the account work done before the collection is worth scheduling.",
+      ],
+    },
+  ],
+  limitations: [
+    "We cannot bypass activation locks or MDM enrolment — the account holder has to release the device.",
+    "We do not recover data from phones.",
+    "Locked devices that cannot be released are destroyed, not resold.",
+    "Swollen batteries are handled as a safety item and may change the pickup plan.",
+  ],
+  faqs: [
+    { q: "Do I need to sign out of iCloud or Google first?", a: "Yes. Removing the account is what makes the reset meaningful, and it can only be done by whoever holds the credentials. If the devices are managed, the MDM enrolment also has to be released." },
+    { q: "Can you wipe phones on site?", a: "On-site wiping is possible for a batch where the devices are already released. Verification takes time per handset, so a large batch is usually better done as a scheduled job with a record returned afterwards." },
+    { q: "What happens to SIM and memory cards?", a: "SIMs are returned or destroyed at your choice and memory cards are treated as data-bearing media — wiped or destroyed, never resold inside a device." },
+    { q: "Do you buy working phones?", a: "Working, unlocked handsets can carry a condition-based buyback value, confirmed after inspection. Damaged or locked devices are recycled rather than bought." },
+  ],
+  sources: [
+    { label: "NIST SP 800-88 Rev.1 — Guidelines for Media Sanitization", href: "https://csrc.nist.gov/pubs/sp/800/88/r1/final" },
+  ],
+  related: [
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Computer recycling", path: "/computer-recycling/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "ITAD", path: "/itad/" },
+  ],
+  serviceType: "Mobile and tablet data wiping",
+};
+---
+<PageTemplate {...page} />

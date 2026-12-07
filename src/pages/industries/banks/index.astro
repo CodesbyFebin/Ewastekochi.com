@@ -1,0 +1,65 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/banks/",
+  h1: "Bank & NBFC E-Waste Disposal in Kochi",
+  lede:
+    "Branch IT retirement in a bank is an audit exercise with a pickup attached. The equipment is ordinary; the sign-off is not.",
+  answer:
+    "Bank and NBFC e-waste disposal in Kochi is planned branch by branch: a serial-level list per branch, data-bearing devices separated before collection, destruction documented per serial, and one reconciliation set that ties the disposal record back to the branch asset register.",
+  takeaways: [
+    "One branch list per site, signed by the branch officer who releases the items.",
+    "Passbooks, cheque scanners and passbook printers hold data and are treated as such.",
+    "Records are produced per branch, not as one combined total.",
+    "Devices that cannot be verified as sanitised are destroyed, not returned to stock.",
+  ],
+  sections: [
+    {
+      h2: "What branch retirement actually involves",
+      body: [
+        "A branch refresh is rarely a single visit. Old desktops come out of the back office, printers and scanners are replaced, UPS batteries are swapped, and the ATM room may have its own timeline. Each of those streams has a different owner inside the bank and often a different sign-off.",
+        "The workable approach is to treat each branch as its own batch with its own list, even when several branches are collected in the same week. Combined totals are easy to produce and impossible to reconcile.",
+      ],
+    },
+    {
+      h2: "Devices that surprise people",
+      body: [
+        "The obvious items are desktops, laptops and printers. The ones that complicate a record are passbook printers, cheque scanners, signature pads, token devices, and the small UPS units under counters — all of which either hold data or contain batteries that must be separated.",
+      ],
+      bullets: [
+        "Passbook printers and scanners: storage, treat as data-bearing.",
+        "Signature pads and tokens: often forgotten, always on the asset register.",
+        "UPS and inverter batteries: separate handling, separate line on the record.",
+        "Networking gear in the branch rack: config and logs, not just hardware.",
+      ],
+    },
+    {
+      h2: "The documentation a branch audit expects",
+      body: [
+        "Expect a request for serial-level evidence that a specific machine left the branch and was destroyed. That means the collection receipt and the destruction record must reference the same serials, per branch, with dates that line up against the write-off approval.",
+        "Where an item could not be processed — a drive that failed, a device with no readable serial — the record states it. A record with a silent gap is worse than one with a documented exception.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not provide audit opinions or certify your internal write-off process.",
+    "Devices retained by the branch for continued use are not part of the record.",
+    "We cannot collect without a nominated officer present to release and sign for the items.",
+  ],
+  faqs: [
+    { q: "Can you collect from multiple branches on one trip?", a: "Yes, and it is usually cheaper, but each branch still needs its own item list and its own signed handover. Mixed lists are what break reconciliation later." },
+    { q: "Do you handle ATM room equipment?", a: "Where access is arranged and an authorised officer is present. ATM timelines are usually owned by a different team, so they are scheduled separately rather than folded into a branch clearance." },
+    { q: "What about leased equipment?", a: "Leased devices usually have to go back to the lessor rather than to a recycler. Tell us which items are leased and they are excluded from the batch." },
+    { q: "How long does the record take to arrive?", a: "The inventory is created at handover; the destruction record follows once processing is complete. Both reference the same serial list, so the branch can file them together." },
+  ],
+  related: [
+    { label: "IT asset disposal", path: "/it-asset-disposal/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Corporate collection", path: "/corporate/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+  ],
+  serviceType: "Bank and NBFC IT asset disposal",
+};
+---
+<PageTemplate {...page} />

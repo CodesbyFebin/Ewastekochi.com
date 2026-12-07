@@ -1,0 +1,66 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/marketplace/",
+  h1: "Refurbished Laptops, Desktops & Phones in Kochi",
+  lede:
+    "Devices that come back through the recycling route are tested, wiped and — where they still work — sold on. This page explains what that means and what you actually get.",
+  answer:
+    "The Ewaste Kochi marketplace sells refurbished laptops, desktops, monitors and phones that arrived through the collection route, were data-wiped and tested, and passed. Stock changes weekly, so the current list is sent on WhatsApp rather than published as a catalogue that goes stale.",
+  takeaways: [
+    "Every device is data-wiped before it is offered for sale.",
+    "Stock is whatever came in recently — ask for the current list rather than trusting a stale catalogue.",
+    "Devices that fail testing are dismantled, not sold.",
+    "A short inspection window applies; ask about it before you buy.",
+  ],
+  sections: [
+    {
+      h2: "What is usually available",
+      body: [
+        "Business-grade laptops are the most common: ThinkPad, Latitude, EliteBook and similar, typically three to five years old, with an SSD and 8–16 GB of RAM. Desktops, monitors, and the occasional phone or tablet turn up less predictably.",
+        "Nothing here is new stock. These are devices that were retired, wiped, tested, and found to still work — which is why the price is what it is and why the exact model list changes every week.",
+      ],
+    },
+    {
+      h2: "How buying works",
+      body: [
+        "Message for the current list with prices. If a device looks right, it is held for inspection so you can see it power on, check the screen and the keyboard, and confirm the battery before paying.",
+        "There is no published price list because a published list is wrong within a week. The honest version is a photo and a price on the day.",
+      ],
+    },
+    {
+      h2: "What is checked before sale",
+      body: [
+        "Storage is wiped, the device is tested for power, display, ports, keyboard and battery behaviour, and any fault is described rather than discovered later. Cosmetic wear is normal and is shown in the photos.",
+        "Devices that fail testing are dismantled for parts and material — they do not get sold with a fault quietly ignored.",
+      ],
+    },
+    {
+      h2: "Why buy refurbished",
+      body: [
+        "A three-year-old business laptop that was built for an office and retired early is usually a better machine than a new consumer model at the same price. The trade-off is cosmetic wear and a shorter warranty, both of which should be stated before you pay.",
+      ],
+    },
+  ],
+  limitations: [
+    "No published catalogue or price list — stock changes weekly.",
+    "No new devices and no custom orders.",
+    "Warranty terms are short and stated per device, not a blanket promise.",
+  ],
+  faqs: [
+    { q: "What is in stock right now?", a: "Ask on WhatsApp and you get the current list with photos and prices. Publishing a list here would be out of date within days, which is worse than not publishing one." },
+    { q: "Is the data really gone?", a: "Every device is wiped before it is offered, and anything that could not be verified is dismantled instead of sold. Ask for the wipe record if you want it." },
+    { q: "Do you offer a warranty?", a: "A short inspection window applies, stated per device. It is not a manufacturer warranty and it is not a year of cover — ask before paying." },
+    { q: "Can I sell my old device to you instead?", a: "Yes. That is the buyback route: send the model and condition for an estimate, confirmed at inspection." },
+  ],
+  related: [
+    { label: "Sell electronics", path: "/sell-electronics/" },
+    { label: "Sell an old mobile", path: "/sell-old-mobile/" },
+    { label: "Laptop recycling", path: "/laptop-recycling/" },
+    { label: "IT asset disposal", path: "/itad/" },
+  ],
+  serviceType: "Refurbished electronics sales",
+};
+---
+<PageTemplate {...page} />

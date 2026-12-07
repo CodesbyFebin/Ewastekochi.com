@@ -1,0 +1,109 @@
+---
+import { BUSINESS } from "../data/site";
+import { ROUTES, childrenOf } from "../data/routes";
+import { linkExists } from "../lib/links";
+
+const year = new Date().getFullYear();
+const currentPath = Astro.url.pathname;
+const isCurrent = (href: string) => currentPath === href;
+
+// Links are derived from the registry, so the footer can never point at a page
+// this build does not publish.
+// Every service route in the registry, in three columns. Nothing is truncated.
+const allServices = ROUTES.filter((route) => route.type === "service" && linkExists(route.path));
+const perColumn = Math.ceil(allServices.length / 3);
+const serviceColumns = [0, 1, 2].map((index) => allServices.slice(index * perColumn, (index + 1) * perColumn));
+
+const coverageLinks = ROUTES.filter((route) => route.parent === "/coverage/");
+const coreLinks = ROUTES.filter((route) => route.sitemapGroup === "core" && route.path !== "/");
+const legalLinks = ROUTES.filter((route) => route.sitemapGroup === "legal");
+
+const shortLabel = (title: string) => title.split("|")[0].trim();
+---
+
+<footer class="site-footer">
+  <nav class="wrap" aria-label="Footer navigation">
+    {serviceColumns.map((column, index) => (
+      <details class="col" open>
+        <summary>
+          <h3>{index === 0 ? <a href="/services/">E-Waste Services</a> : <span>Services, continued</span>}</h3>
+        </summary>
+        {column.map((route) => (
+          <a href={route.path} aria-current={isCurrent(route.path) ? "page" : undefined}>
+            {shortLabel(route.title)}
+          </a>
+        ))}
+      </details>
+    ))}
+
+    <details class="col" open>
+      <summary><h3><a href="/coverage/">Coverage in Kerala</a></h3></summary>
+      {coverageLinks.map((route) => (
+        <a href={route.path} aria-current={isCurrent(route.path) ? "page" : undefined}>
+          {shortLabel(route.title)}
+        </a>
+      ))}
+      <a href="/industries/">Industries we serve</a>
+    </details>
+
+    <details class="col" open>
+      <summary><h3>Company &amp; compliance</h3></summary>
+      {coreLinks.map((route) => (
+        <a href={route.path} aria-current={isCurrent(route.path) ? "page" : undefined}>
+          {shortLabel(route.title)}
+        </a>
+      ))}
+      {legalLinks.map((route) => (
+        <a href={route.path} aria-current={isCurrent(route.path) ? "page" : undefined}>
+          {shortLabel(route.title)}
+        </a>
+      ))}
+    </details>
+
+    <details class="col" open>
+      <summary><h3>Contact</h3></summary>
+      <p data-speakable>
+        {BUSINESS.address.streetAddress}<br />
+        {BUSINESS.address.addressLocality}<br />
+        {BUSINESS.address.addressRegion} {BUSINESS.address.postalCode}
+      </p>
+      <p>
+        <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a><br />
+        {BUSINESS.hoursDisplay}
+      </p>
+      <p>
+        <a href="/llms.txt">LLM content map</a><br />
+        <a href="/sitemap-index.xml">XML sitemap</a><br />
+        <a href="/content-index.json">Content index</a>
+      </p>
+    </details>
+  </nav>
+
+  <div class="wrap footer-base">
+    <p>© {year} {BUSINESS.name}. E-waste collection and IT asset disposal, Kochi, Kerala.</p>
+  </div>
+</footer>
+
+<style>
+  /* Native <details> gives keyboard and screen-reader behaviour for free — no
+     aria-expanded to keep in sync. Open on desktop, collapsible on mobile. */
+  .site-footer details.col { display: block; }
+  .site-footer details.col > summary {
+    display: flex; align-items: center; gap: 0.4rem;
+    cursor: pointer; list-style: none; padding-block: 0.25rem;
+  }
+  .site-footer details.col > summary::-webkit-details-marker { display: none; }
+  .site-footer details.col > summary::after {
+    content: "＋"; font-size: 0.9rem; opacity: 0.6;
+    transition: transform 160ms ease;
+  }
+  .site-footer details.col[open] > summary::after { content: "－"; }
+  .site-footer details.col > summary h3 { margin: 0; }
+  @media (max-width: 720px) {
+    .site-footer details.col { border-bottom: 1px solid rgba(255,255,255,0.12); padding-block: 0.4rem; }
+    .site-footer details.col > *:not(summary) { margin-top: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer details.col > summary::after { transition: none; }
+  }
+</style>

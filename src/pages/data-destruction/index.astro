@@ -1,0 +1,372 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import ExpandedBlocks from "../../components/ExpandedBlocks.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import Sources from "../../components/Sources.astro";
+import { BUSINESS, SITE_URL, telLink } from "../../data/site";
+import { getHreflang } from "../../data/routes";
+
+const title = "Data Destruction Services in Kochi | Wiping & Drive Shredding";
+const description =
+  "Data destruction in Kochi for laptops, servers and drives: wiping, degaussing, hard drive shredding and documentation options agreed before service.";
+const lastUpdated = "2026-07-18";
+
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "ITAD", path: "/itad/" },
+  { name: "Data Destruction", path: "/data-destruction/" },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Data destruction",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: "Kochi, Ernakulam, Kerala",
+    url: `${SITE_URL}/data-destruction/`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/data-destruction/`,
+    name: title,
+    description,
+    dateModified: lastUpdated,
+  },
+];
+
+const methodRows = [
+  { method: "Wiping (software overwrite)", bestFor: "Working drives you want to reuse or resell", outcome: "Drive stays functional after the agreed wipe method is completed" },
+  { method: "Degaussing", bestFor: "Magnetic media (HDDs) being retired, not reused", outcome: "Drive is rendered unreadable and unusable; not effective on SSDs" },
+  { method: "Physical shredding", bestFor: "Damaged, failed, or policy-mandated destruction", outcome: "Drive is physically destroyed and routed onward as e-waste material" },
+];
+
+const deviceRows = [
+  { device: "Laptop / desktop hard drives & SSDs", note: "Wiping if being resold; shredding if damaged or policy requires physical destruction." },
+  { device: "Server drives / storage arrays", note: "Usually handled alongside ITAD for larger decommissions — see our ITAD page." },
+  { device: "External hard drives & USB drives", note: "Same wiping/shredding options as internal drives, based on condition and reuse plans." },
+  { device: "Mobile phones & tablets", note: "Internal storage wiped the same way as laptop drives." },
+  { device: "Memory cards", note: "Wiped or physically destroyed depending on size and condition." },
+];
+
+const faqItems = [
+  {
+    q: "Do you provide a certificate of data destruction?",
+    a: "Documentation can be discussed before service for business jobs that need internal records or client assurance. Availability depends on service scope, method and device details.",
+  },
+  {
+    q: "What's the difference between wiping and shredding?",
+    a: "Wiping overwrites data on a drive that still works, so the drive can be reused or resold. Shredding physically destroys the drive, used when a drive is failed, damaged, or when policy requires physical destruction regardless of condition. See our hard drive shredding page for that method specifically.",
+  },
+  {
+    q: "Do you follow NIST 800-88 style wiping standards?",
+    a: "NIST 800-88 is a useful media-sanitization reference for method selection and terminology. Ask us what method is available for your device and confirm any compliance requirement before booking.",
+  },
+  {
+    q: "Can you destroy data from servers, not just laptops?",
+    a: "Server drives, desktop drives, laptop drives and mobile device storage can be reviewed. Large server or rack decommissioning is typically handled alongside our ITAD service.",
+  },
+  {
+    q: "Is formatting a laptop enough before disposal?",
+    a: "No. A standard format doesn't reliably remove data — it can often be recovered with common tools. Proper wiping or physical destruction is needed for anything containing sensitive personal or business data.",
+  },
+  {
+    q: "Can companies request chain-of-custody documentation?",
+    a: "For bulk or corporate jobs, handover and destruction records can be discussed before service so custody expectations are clear.",
+  },
+  {
+    q: "What's actually on the certificate?",
+    a: "A record may include available device identifiers, the method used and the processing date. See our data destruction certificate sample page for an example format.",
+  },
+  {
+    q: "Do you destroy data from phones and tablets, not just computers?",
+    a: "Yes — mobile device storage is covered the same way as laptop and desktop drives.",
+  },
+  {
+    q: "Can I watch the destruction happen?",
+    a: "For bulk or corporate jobs, ask about this when you book — arrangements depend on the service type and quantity involved.",
+  },
+  {
+    q: "What if a drive is physically damaged and won't power on?",
+    a: "Physical shredding is generally the right method for a drive that's damaged or won't respond to software-level wiping — mention the condition when you book so it's planned in from the start.",
+  },
+  {
+    q: "Is data destruction available for a single old laptop, not just bulk jobs?",
+    a: "Yes — a single device is a completely normal booking, not just something we handle for large office jobs.",
+  },
+  {
+    q: "How is data destruction priced?",
+    a: "It depends on device type, quantity, and method — mention what you need when you book and we'll confirm before you commit to anything.",
+  },
+  {
+    q: "Can degaussing be used on an SSD?",
+    a: "No — degaussing works by disrupting magnetic storage, and SSDs don't store data magnetically. For SSDs we use wiping or physical shredding instead.",
+  },
+  {
+    q: "Do you destroy data on-site or off-site?",
+    a: "Standard jobs are processed after pickup. For high-security or large corporate jobs, ask about on-site destruction when you scope the engagement.",
+  },
+  {
+    q: "What happens to a drive after it's shredded?",
+    a: "Shredded material is routed into standard e-waste material recovery — see our recycling page for how that process works.",
+  },
+  {
+    q: "Can I request destruction for just some drives in a batch, not all?",
+    a: "Yes — mention which specific devices need destruction versus which are being handled through standard recycling or resale, and we'll process them accordingly.",
+  },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/data-destruction/", SITE_URL)}#faq`,
+  mainEntity: faqItems.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+
+<Layout title={title} description={description} path="/data-destruction/" jsonLd={jsonLd} hreflang={getHreflang("/data-destruction/")}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Data Destruction Services in Kochi" lede="Before any device with storage is recycled or resold, the data handling
+    plan should be agreed. This page covers wiping, degaussing, shredding,
+    which method fits which device, and what documentation can be discussed
+    for businesses." path="/data-destruction/" />
+
+  <DirectAnswer>
+    <p>
+      Data destruction in Kochi covers wiping, degaussing and physical
+      shredding for laptops, desktops, servers and mobile devices. NIST
+      800-88 is used here as an educational reference for media-sanitization
+      terminology; the actual method is confirmed after device type,
+      condition, quantity and documentation needs are reviewed.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I need data destruction for a laptop/server before disposal." />
+
+  <ul class="key-takeaways">
+    <li>A factory reset or format is not the same as data destruction — it doesn't reliably prevent recovery.</li>
+    <li>Wiping keeps a drive usable; shredding is for drives that are damaged or where policy requires physical destruction.</li>
+    <li>Documentation and chain-of-custody records can be discussed before business jobs are confirmed.</li>
+    <li>A single device is a normal booking — this isn't only for bulk office jobs.</li>
+  </ul>
+
+  <section>
+    <h2>Methods we use</h2>
+    <p>
+      <strong>Wiping</strong> — overwriting data on drives that are still
+      functional, so the drive can be safely reused or resold.<br />
+      <strong>Degaussing</strong> — demagnetizing magnetic storage media,
+      rendering data unreadable; see our
+      <a href="/hard-drive-shredding/">hard drive
+      degaussing</a> page for how this differs from wiping and
+      shredding.<br />
+      <strong>Physical shredding</strong> — for drives that are damaged,
+      failed, or where policy requires physical destruction; see our
+      <a href="/hard-drive-shredding/">hard drive shredding</a> page for
+      that process specifically.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Best for</th>
+            <th scope="col">Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          {methodRows.map((row) => (
+            <tr>
+              <td><strong>{row.method}</strong></td>
+              <td>{row.bestFor}</td>
+              <td>{row.outcome}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why formatting or a factory reset isn't enough</h2>
+    <p>
+      A standard format or factory reset removes the everyday view of your
+      files, not the underlying data on the drive — it can often be
+      recovered with commonly available tools, which is exactly the gap
+      proper data destruction is meant to close. This matters most for
+      anything that held personal accounts, banking apps, business
+      documents, or client data — the kind of information you can't afford
+      to assume is "probably gone."
+    </p>
+  </section>
+
+  <section>
+    <h2>Which devices need which method</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Device</th>
+            <th scope="col">Typical approach</th>
+          </tr>
+        </thead>
+        <tbody>
+          {deviceRows.map((row) => (
+            <tr>
+              <td><strong>{row.device}</strong></td>
+              <td>{row.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who needs this</h2>
+    <p>
+      Anyone disposing of or selling a device that held personal accounts,
+      photos, or documents; offices decommissioning laptops, desktops, or
+      servers; and any business with a regulatory or client obligation to
+      keep records of disposal. If you're managing a larger office
+      decommission alongside data destruction, our <a href="/itad/">ITAD
+      service</a> bundles both.
+    </p>
+  </section>
+
+  <section>
+    <h2>For individuals</h2>
+    <p>
+      Selling or recycling a laptop, phone, or old hard drive? A single
+      device is a completely normal booking, not something reserved for
+      bulk business jobs. If you're planning to sell rather than recycle,
+      back up what you want to keep first — once a drive is wiped or
+      destroyed, recovery isn't the goal and shouldn't be relied on. See
+      <a href="/laptop-recycling/">sell electronics</a> if resale is the
+      plan, or book destruction directly if the device is being retired.
+    </p>
+  </section>
+
+  <section>
+    <h2>For businesses</h2>
+    <p>
+      Offices decommissioning laptops, desktops, or servers can request
+      handover or chain-of-custody records before pickup. Depending on the
+      agreed scope, documentation may be per device or consolidated for a
+      batch. For larger jobs involving asset
+      tracking across many devices, our <a href="/itad/">ITAD service</a>
+      is typically the better fit than booking data destruction on its
+      own.
+    </p>
+  </section>
+
+  <section>
+    <h2>Process</h2>
+    <ol class="process-list">
+      <li><strong>Pickup or drop-off</strong> — schedule collection of the device or drive.</li>
+      <li><strong>Method selection</strong> — wiping, degaussing, or shredding, based on drive condition and your requirements.</li>
+      <li><strong>Destruction/wiping performed</strong> after the method and scope are confirmed.</li>
+      <li><strong>Records discussed</strong> before service if documentation is required for the job.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What to send on WhatsApp</h2>
+    <ul class="check-list">
+      <li>Device type and rough quantity</li>
+      <li>Whether each drive is working or damaged</li>
+      <li>Whether you want the device to stay usable (wiping) or destroyed (shredding)</li>
+      <li>Whether you need a certificate or chain-of-custody record</li>
+      <li>Your area or location for pickup</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Mistakes to avoid</h2>
+    <ul class="check-list">
+      <li>Assuming a factory reset or format is sufficient before selling or recycling a device</li>
+      <li>Handing over a damaged drive without mentioning it — this changes which method applies</li>
+      <li>Skipping documentation planning for a business job that later needs internal or client records</li>
+      <li>Attempting to physically destroy a drive yourself rather than having it shredded properly</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Compliance</h2>
+    <p>
+      NIST 800-88 is a respected reference for media sanitization planning,
+      but each job still needs method, device condition and documentation
+      requirements confirmed before service. Recycling of resulting
+      materials follows the agreed e-waste handling route. Contact us via
+      our <a href="/contact/">contact page</a> to confirm what's available
+      for your specific job.
+    </p>
+  </section>
+
+  <section>
+    <h2>Local coverage</h2>
+    <p>
+      Available across Kochi and Ernakulam district, including pickup from
+      Kakkanad, Infopark, Edappally, and other business hubs. See the full
+      <a href="/coverage/">locations directory</a>. New to the topic? See
+      our guide:
+      <a href="/data-destruction/">Data Destruction in
+      Kochi — a complete guide</a>.
+    </p>
+  </section>
+
+  <p class="mal-support">
+    മലയാളത്തിൽ സഹായം വേണോ? ഞങ്ങളെ <a href={telLink()}>{BUSINESS.phoneDisplay}</a> എന്ന നമ്പറിൽ വിളിക്കുകയോ വാട്സ്ആപ്പ് ചെയ്യുകയോ ചെയ്യാം.
+  </p>
+
+  <ExpandedBlocks path="/data-destruction/" />
+
+  <Faq items={faqItems} />
+
+  <Sources
+    items={[
+      {
+        title: "NIST Special Publication 800-88 Rev. 1: Guidelines for Media Sanitization",
+        href: "https://csrc.nist.gov/pubs/sp/800/88/r1/final",
+        publisher: "National Institute of Standards and Technology",
+        note: "Official NIST guidance used here as an educational reference for sanitization terminology and planning.",
+      },
+    ]}
+  />
+
+  <section class="final-cta">
+    <h2>Need Devices Securely Destroyed?</h2>
+    <p>Share the device type, quantity and condition on WhatsApp to get started.</p>
+    <CtaBar whatsappMessage="Hi, I need data destruction for a laptop/server before disposal." compact />
+  </section>
+
+  <p class="updated">Last updated: <time datetime={lastUpdated}>{lastUpdated}</time></p>
+
+  <UgcBlock path="/data-destruction/" />
+</Layout>
+
+<style>
+  .lede { font-size: 1.1rem; color: var(--color-muted); max-width: 46rem; }
+  .key-takeaways { display: grid; gap: 0.5rem; margin: 1.5rem 0; padding-left: 1.25rem; }
+  .process-list, .check-list { display: flex; flex-direction: column; gap: 0.6rem; padding-left: 1.25rem; }
+  .table-scroll { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--color-border); border-radius: 0.5rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  th { background: var(--color-bg); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-muted); font-weight: 800; }
+  tbody tr:last-child td { border-bottom: none; }
+  .mal-support { font-size: 0.9rem; color: var(--color-muted); padding: 0.9rem 1.1rem; background: var(--color-surface); border-radius: 0.5rem; margin: 2rem 0; }
+  .updated { font-size: 0.8rem; color: var(--color-muted); }
+  .final-cta { padding: 1.75rem 1.25rem; border-radius: 0.75rem; text-align: center; background: linear-gradient(135deg, var(--color-surface), var(--color-bg)); border: 1px solid var(--color-border); margin: 2.5rem 0; }
+  .final-cta p { margin: 0.5rem 0 0; color: var(--color-muted); }
+</style>

@@ -1,0 +1,74 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import { SITE_URL } from "../../data/site";
+import { getRoute } from "../../data/routes";
+import { DISPOSAL_ITEMS } from "../../data/disposal";
+
+const path = "/disposal/";
+const route = getRoute(path)!;
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Disposal guides", path }];
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+  {
+    "@type": "ItemList",
+    "@id": `${new URL(path, SITE_URL)}#guides`,
+    name: "Disposal guides by item type",
+    numberOfItems: DISPOSAL_ITEMS.length,
+    itemListElement: DISPOSAL_ITEMS.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `How to dispose of a ${item.name.toLowerCase()}`,
+      url: new URL(`/disposal/${item.slug}/`, SITE_URL).toString(),
+    })),
+  },
+];
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="How to Dispose of Anything Electronic in Kochi" lede="One page per item type, because a fridge, a CRT television and a hard drive have almost nothing in
+    common beyond the word "disposal"." path="/disposal/" />
+
+  <DirectAnswer>
+    <p>
+      Every item below is collected at your door across Kochi and Ernakulam district. The pages differ
+      because the hazards differ: refrigerant in a fridge, leaded glass in a CRT, a lithium cell in a
+      phone, patient data on a drive. Read the one that matches what you are holding.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I need to dispose of something — here is what it is:" />
+
+  <section>
+    <h2>Guides by item</h2>
+    <div class="cluster-grid">
+      {DISPOSAL_ITEMS.map((item) => (
+        <article class="cluster-card">
+          <h3><a href={`/disposal/${item.slug}/`}>{item.name}</a></h3>
+          <p>{item.lede}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Not listed?</h2>
+    <p>
+      If it has a plug, a battery or a circuit board, it is in scope — send a photo. The
+      <a href="/e-waste/">what is e-waste</a> page covers the categories, and
+      <a href="/services/">services</a> lists how collection works.
+    </p>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

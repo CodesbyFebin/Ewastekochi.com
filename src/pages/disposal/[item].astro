@@ -1,0 +1,52 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+import { DISPOSAL_ITEMS } from "../../data/disposal";
+
+export function getStaticPaths() {
+  return DISPOSAL_ITEMS.map((item) => ({ params: { item: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+
+// Cross-link three sibling guides so the set is crawlable as a cluster rather
+// than 19 orphans pointing only at service pages.
+const siblings = DISPOSAL_ITEMS.filter((other) => other.slug !== item.slug)
+  .slice(0, 3)
+  .map((other) => ({ label: `Disposing of a ${other.name.toLowerCase()}`, path: `/disposal/${other.slug}/` }));
+const page = {
+  path: `/disposal/${item.slug}/`,
+  h1: `How to Dispose of an ${item.name === "Old TV" ? "Old TV" : item.name} in Kochi`,
+  lede: item.lede,
+  answer: item.answer,
+  takeaways: [
+    "Collected at your door across Kochi and Ernakulam district.",
+    "The hazards below are the reason this is not household waste.",
+    "Data-bearing items are wiped or destroyed before anything else happens.",
+    "You can ask what happened to the material afterwards.",
+  ],
+  sections: [
+    { h2: "What makes it different from ordinary waste", body: [item.lede], bullets: item.hazards },
+    { h2: "What actually happens to it", body: ["Once collected, it follows this route:"], bullets: item.route },
+    {
+      h2: "How to hand it over",
+      body: [
+        "Send the item and your area on WhatsApp. The team confirms whether it fits a normal collection or needs a different plan — a CRT, a fridge or a rack all change the vehicle and the notice period.",
+        "Items are counted at handover. Anything with storage gets a destruction method agreed before it leaves your hands, and business batches get a record.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not dismantle or degas installed equipment — that is a technician's job.",
+    "We do not repair devices or recover data.",
+    "Leaking batteries and damaged CRT tubes need to be flagged before collection.",
+  ],
+  faqs: [
+    { q: `Can I put an old ${item.name.toLowerCase()} in household waste?`, a: "No. It contains materials that either have recovery value or create a hazard when crushed — which is why it is collected separately." },
+    { q: "Is there a charge?", a: "Household collection is free for eligible items inside Kochi and Ernakulam district. Business batches start at ₹499, and out-of-district collection is quoted before the visit." },
+    { q: "What if it still works?", a: "Then it may carry a buyback value instead of being recycled. Send photos and the model and you get an indicative figure, confirmed at inspection." },
+  ],
+  related: [...item.related, ...siblings],
+  serviceType: `${item.name} disposal`,
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,59 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/locations/alappuzha/",
+  h1: "E-Waste Collection in Alappuzha",
+  lede:
+    "Alappuzha mixes dense town households with hospitality and marine businesses. That means a lot of small consumer items and a small number of awkward commercial ones.",
+  answer:
+    "E-waste collection in Alappuzha is a feasibility check rather than a fixed route. Household batches are checked against an existing trip; hospitality, marine and institutional sites with a proper list are the more workable jobs. Send the item list, exact location and access notes to get a clear answer.",
+  takeaways: [
+    "Household batches work best when several households pool items at one address.",
+    "Hospitality and marine businesses are the usual commercial source here.",
+    "Boats and marine electronics need a separate conversation about handling.",
+    "Batteries from inverters and UPS units are common and separated before transport.",
+  ],
+  sections: [
+    {
+      h2: "What turns up in this district",
+      body: [
+        "On the household side: inverter and UPS batteries, fans and small appliances, televisions, and the usual laptops and phones. Alappuzha has a high density of small homes and apartments, so the typical request is a modest mixed load rather than a single device.",
+        "On the commercial side: houseboat and marine operators, homestays, clinics and schools. Marine electronics — chargers, inverters, navigation and communication units — are the unusual category, and they need to be described before a visit rather than discovered on the day.",
+      ],
+    },
+    {
+      h2: "Making a household request work",
+      body: [
+        "The pattern that gets collected is a combined one: an apartment association, a street, or a few neighbours agreeing a single address and a single time. Ten small collections are not viable; one collection of ten households' items often is.",
+        "List the bulky items separately. A television or a refrigerator-sized unit changes the vehicle, and mixing it into a list of laptops is how a visit gets abandoned halfway.",
+      ],
+    },
+    {
+      h2: "Data and batteries",
+      body: [
+        "Laptops, phones and any device that stored personal data are separated and wiped or destroyed with the method agreed beforehand. Inverter and UPS batteries are separated before transport and swollen cells are flagged in advance.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not run a fixed weekly route in Alappuzha.",
+    "Single small items are generally not viable on their own.",
+    "We do not service marine vessels at their moorings — items are collected on land.",
+  ],
+  faqs: [
+    { q: "Can an apartment association book one collection?", a: "Yes, and it is the most practical way for households here. One coordinator, one address, one list of what each household is handing over." },
+    { q: "Do you take houseboat electronics?", a: "Items removed from the vessel and gathered on land can be collected. Tell us what they are — inverters, chargers and communication units are handled differently from a laptop." },
+    { q: "Is there a charge?", a: "Standard household collection inside Kochi and Ernakulam is free for eligible items. Outside the district, a charge may apply depending on distance and volume, quoted before the visit." },
+    { q: "What about old refrigerators and washing machines?", a: "They are collected as appliances rather than IT, and they need to be listed with their size because they change the vehicle requirement." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Home e-waste pickup", path: "/home-e-waste-pickup/" },
+    { label: "Bulk e-waste pickup", path: "/bulk-e-waste-pickup/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+  ],
+  serviceType: "E-waste collection feasibility, Alappuzha",
+};
+---
+<PageTemplate {...page} />

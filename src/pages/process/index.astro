@@ -1,0 +1,73 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/process/",
+  h1: "How E-Waste Recycling Works, Step by Step",
+  lede:
+    "From the message you send to the record you keep: what happens at each stage, who does it, and what can go wrong at each one.",
+  answer:
+    "E-waste recycling runs in six stages: request and feasibility check, data decision, collection, sorting, dismantling into material fractions, and downstream processing with a record. The data decision comes before collection — not after — because storage media has to be separated before anything is resold or shredded.",
+  takeaways: [
+    "Feasibility is checked against route, volume and access before a date is promised.",
+    "Storage is separated at collection, not at the recycling facility.",
+    "Dismantling splits the device into fractions; each fraction has its own buyer.",
+    "The record is produced from the same serial list captured at handover.",
+  ],
+  sections: [
+    {
+      h2: "1. Request and feasibility",
+      body: [
+        "You send an item list, an area and ideally photos. The team checks whether the items can be handled in one visit, whether the area is on a route, and whether access allows loading. A single laptop and a CRT television are not the same job even though both are e-waste.",
+        "This stage is where most disappointment is avoided: a date is only confirmed when the answer is yes, not when the request arrives.",
+      ],
+    },
+    {
+      h2: "2. The data decision",
+      body: [
+        "Any device with storage — laptop, phone, server, printer with a disk, CCTV recorder — gets a destruction method agreed before collection: controller-level sanitisation, crypto-erase, degaussing for magnetic media, or physical shredding.",
+        "The method matters because it determines what can be claimed afterwards. A wipe that cannot be verified is not a wipe, and a drive that fails to respond is shredded rather than re-queued.",
+      ],
+    },
+    {
+      h2: "3. Collection and handover",
+      body: [
+        "Items are counted at the doorstep, serials are captured where they are legible, and the count is agreed with whoever is handing over. Anything that cannot be moved safely, or was not in the list, is discussed on the spot rather than after the vehicle leaves.",
+        "For business batches, this is where the inventory starts — the same list that later becomes the disposal record.",
+      ],
+    },
+    {
+      h2: "4. Sorting, dismantling and downstream",
+      body: [
+        "At the facility, equipment is sorted by type and data status, then dismantled into fractions: metals, boards, cables, plastics, glass and batteries. Batteries come out first for safety; boards go to a refiner for precious-metal recovery.",
+        "What happens to each fraction is covered on the sustainability page, including the claims we do not make about recovery rates.",
+      ],
+    },
+    {
+      h2: "5. The record",
+      body: [
+        "Businesses receive an inventory and a destruction record referencing the same serials, with the method used per device. Households can request a record for anything destroyed. The document is generated from what was actually received, which is why an honest gap in a serial list is better than a fabricated one.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not recover data, repair devices for reuse under warranty, or transfer data to a new machine.",
+    "We do not dismantle installed equipment — it must be disconnected by your team first.",
+    "Dates are confirmed after feasibility, never on request.",
+  ],
+  faqs: [
+    { q: "How long does the whole process take?", a: "Collection is a single visit once a slot is confirmed. Destruction happens the same day or within the batch cycle, and records follow within a day of processing for business batches." },
+    { q: "Why is the data decision made before collection?", a: "Because storage has to be separated before anything is resold, baled or shredded. Deciding afterwards means either holding devices indefinitely or making a claim that cannot be supported." },
+    { q: "Can I watch the destruction?", a: "On-site destruction is available where the volume and access justify it, and is agreed as part of the job. Otherwise the record is what you get, and it names the method per serial." },
+    { q: "What happens to working devices?", a: "Working devices can be refurbished and resold, which is where a buyback value comes from. Devices with unverifiable data do not go to resale — they are destroyed." },
+  ],
+  related: [
+    { label: "What happens to the material", path: "/sustainability/" },
+    { label: "Data destruction methods", path: "/data-destruction/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Book a pickup", path: "/home-e-waste-pickup/" },
+  ],
+  serviceType: "E-waste recycling process",
+};
+---
+<PageTemplate {...page} />

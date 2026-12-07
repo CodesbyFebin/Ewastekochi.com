@@ -1,0 +1,63 @@
+---
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { getRoute } from "../../data/routes";
+
+const path = "/terms/";
+const route = getRoute(path)!;
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Terms", path }];
+---
+<Layout title={route.title} description={route.description} path={path} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Terms of Service" lede="How collections, quotes and destruction work, stated plainly." path="/terms/" />
+
+  <section>
+    <h2>Quotes and feasibility</h2>
+    <p>
+      A buyback figure given before inspection is an indication, not an offer. The confirmed figure
+      is agreed at handover after the device is seen. Collection dates are confirmed only after item
+      type, quantity, access and route are reviewed — a request is not a booking until it is
+      confirmed back to you.
+    </p>
+  </section>
+
+  <section>
+    <h2>What you are responsible for</h2>
+    <ul class="check-list">
+      <li>Describing the items accurately, including size and whether they hold data.</li>
+      <li>Removing accounts, device locks and MDM enrolment where you control them.</li>
+      <li>Having authority to dispose of the items, and any internal approval your organisation requires.</li>
+      <li>De-energising and disconnecting installed equipment before collection.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What we are responsible for</h2>
+    <ul class="check-list">
+      <li>Handling collected items through e-waste channels rather than general waste.</li>
+      <li>Applying the destruction method agreed before collection.</li>
+      <li>Recording what was received, and what was done with it, on request.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Items we may decline</h2>
+    <p>
+      Leaking or swollen batteries without notice, biomedical waste, hazardous process waste, and
+      equipment that cannot be moved safely can be declined at the point of collection. Where an item
+      is declined, it is left with you and recorded as not collected.
+    </p>
+  </section>
+
+  <section>
+    <h2>Liability</h2>
+    <p>
+      Devices handed over for recycling are treated as end-of-life. Back up anything you need before
+      collection — recovery is not part of the service, and data on devices sent for destruction is
+      destroyed deliberately.
+    </p>
+  </section>
+
+  <p><small>These terms describe the service as implemented. Have them reviewed before launch.</small></p>
+</Layout>

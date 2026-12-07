@@ -1,0 +1,59 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/locations/pathanamthitta/",
+  h1: "E-Waste Collection in Pathanamthitta",
+  lede:
+    "A largely rural district with a handful of institutions and hospitals doing most of the electronics turnover. Household requests here are usually small and widely spread.",
+  answer:
+    "E-waste collection in Pathanamthitta is a feasibility check. Institutional batches — hospitals, schools, offices — are the realistic jobs, especially when equipment is consolidated at one site. Household requests are checked against a trip already passing, and single small items are usually not viable alone.",
+  takeaways: [
+    "Institutional and hospital batches are the workable case.",
+    "Consolidating at one address is what makes a trip plannable.",
+    "Household loads need pooling to be viable.",
+    "Data-bearing devices are documented the same way as anywhere else.",
+  ],
+  sections: [
+    {
+      h2: "The shape of the demand",
+      body: [
+        "Pathanamthitta has fewer large offices than the Kochi belt, so the equipment tends to come from hospitals, schools, clinics and small businesses rather than from IT parks. Those sites usually retire in a burst — a lab refresh, a workstation replacement, a store room clearance — and then nothing for a year.",
+        "That pattern suits a planned trip far better than an on-demand route. If you know a refresh is coming, say so early and it can be scheduled with others in the district.",
+      ],
+    },
+    {
+      h2: "Why pooling matters here",
+      body: [
+        "A single household with two laptops and a television is not a viable trip from Kochi, and pretending otherwise wastes everyone's time. What works is several households or a residents' association agreeing one address and one date.",
+        "For institutions, the equivalent is consolidating across departments before the visit rather than collecting floor by floor across separate days.",
+      ],
+    },
+    {
+      h2: "Data handling for hospitals and clinics",
+      body: [
+        "Clinics and hospitals here retire workstations that held patient records, and printers that kept copies of everything scanned. Those are treated as data-bearing devices: drives removed, method agreed, and per-device records issued.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not run a pickup route in Pathanamthitta.",
+    "Single small household loads are not viable on their own.",
+    "We do not handle biomedical waste or decommission medical imaging equipment.",
+  ],
+  faqs: [
+    { q: "Can a school book a lab clearance?", a: "Yes — that is the typical job here. Send the machine count, whether monitors and printers are included, and the date the room has to be clear." },
+    { q: "Is a charge likely?", a: "Outside Kochi and Ernakulam district a charge may apply depending on distance and volume, quoted before the visit rather than added afterwards." },
+    { q: "Can we drop items in Kochi instead?", a: "Yes, by prior arrangement. Confirm before travelling — the office is in Thrippunithura and drop-offs are not walk-in." },
+    { q: "Do you collect from multiple small shops?", a: "Consolidate them at one address first. Several scattered stops in one trip is exactly the case that does not work." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Corporate collection", path: "/corporate/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "IT asset disposal", path: "/it-asset-disposal/" },
+  ],
+  serviceType: "E-waste collection feasibility, Pathanamthitta",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,47 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/malappuram/",
+  h1: "E-Waste Collection in Malappuram",
+  lede:
+    "A large district with a long coastline and a lot of institutions — which means the workable jobs are batch clearances, not single items.",
+  answer:
+    "E-waste collection in Malappuram is a feasibility check. Schools, colleges, hospitals and offices with a consolidated batch can be planned; household items need pooling at one address to be viable. Send the list, the location and the access details and the answer is a clear yes or no.",
+  takeaways: [
+    "Feasibility check — not a standard doorstep route.",
+    "Institutional and hospital batches are the usual workable jobs.",
+    "Pool household items at one address before booking.",
+    "State the floor and vehicle access up front.",
+  ],
+  sections: [
+    { h2: "The institutional pattern", body: [
+      "Malappuram retires equipment through schools, colleges, hospitals and offices rather than through household collections. Those jobs have a date attached — a room that has to be empty, a lease that ends, an inspection — and the date is what makes a trip plannable.",
+    ] },
+    { h2: "What to send", body: [
+      "The item list with counts, the exact location, whether a vehicle can reach the loading point, whether any device holds data, and any deadline. That is enough to say yes, no, or yes with a different plan.",
+    ] },
+    { h2: "Records that reconcile", body: [
+      "For a business or institution, the deliverable is an inventory plus a destruction record against the same serial list. Departments are listed separately so the record matches their own registers rather than a building total.",
+    ] },
+  ],
+  limitations: [
+    "We do not run a pickup route in Malappuram.",
+    "Scattered small pickups across the district are not viable in one trip.",
+    "We do not handle furniture, files or general institutional waste.",
+  ],
+  faqs: [
+    { q: "Do you collect from Malappuram?", a: "As a feasibility check, for a consolidated batch. Send the item list and exact location and the team will confirm whether a trip can be made." },
+    { q: "Is there a charge?", a: "Outside Ernakulam district a charge may apply, quoted before the visit based on distance and volume." },
+    { q: "Can a hospital book a departmental collection?", a: "Yes, department by department with its own list — a combined total for a whole hospital cannot be reconciled against its asset registers." },
+    { q: "What about a single laptop?", a: "Pool it with a nearby office, or bring it to Kochi by prior arrangement. One device rarely justifies the journey." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Kerala overview", path: "/locations/kerala/" },
+    { label: "Hospitals", path: "/industries/hospitals/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+  ],
+  serviceType: "E-waste collection feasibility, Malappuram",
+};
+---
+<PageTemplate {...page} />

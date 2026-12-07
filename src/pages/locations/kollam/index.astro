@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/kollam/",
+  h1: "E-Waste Collection in Kollam",
+  lede:
+    "Kollam produces a steady institutional load — schools, colleges, hospitals and small offices — plus a coastal strip where household electronics accumulate quietly.",
+  answer:
+    "E-waste collection in Kollam is a feasibility-check service. Schools, colleges, hospitals and offices with a consolidated batch can be planned; household items need pooling at one address to justify the trip. Send the list, the location and the access details for a straight answer.",
+  takeaways: [
+    "Institutional batches are the workable case.",
+    "School and college labs retire on a predictable cycle.",
+    "Household loads need pooling at one address.",
+    "Batteries and CRT televisions need advance notice anywhere in the district.",
+  ],
+  sections: [
+    { h2: "The institutional cycle",
+      body: [
+        "Kollam's colleges and schools retire computer labs on a schedule that is known in advance — between terms, or when a lab is refitted. That is the easiest kind of job to plan, and it is worth telling us a term ahead so it can be grouped with others in the district.",
+      ] },
+    { h2: "Households and the coastal belt",
+      body: [
+        "Salt air is hard on electronics: connectors corrode, boards fail, and devices are replaced more often than inland. The result is a steady trickle of dead laptops, televisions and appliances rather than a single clearout.",
+        "Pooling several households at one address is what makes a collection viable at this distance.",
+      ] },
+    { h2: "What to send",
+      body: [
+        "Item list with counts, exact location, whether a vehicle can reach the loading point, and whether any device holds data. That is enough to say yes, no, or yes with a different plan.",
+      ] },
+  ],
+  limitations: [
+    "We do not run a pickup route in Kollam.",
+    "Single household items are generally not viable on their own.",
+    "We do not handle furniture, files or general waste.",
+  ],
+  faqs: [
+    { q: "Can a school in Kollam book a lab clearance?", a: "Yes — that is the typical job here. Send the machine count, whether monitors and printers are included, and the date the room must be clear." },
+    { q: "Is there a charge?", a: "Outside Ernakulam district a charge may apply depending on distance and volume, quoted before the visit." },
+    { q: "Can we bring items to Kochi instead?", a: "Yes, by prior arrangement. Confirm before travelling — office hours alone are not a booking." },
+    { q: "Do you collect from several small shops?", a: "Consolidate them at one address first. Several scattered stops in one trip rarely works." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Schools", path: "/industries/schools/" },
+    { label: "Computer recycling", path: "/computer-recycling/" },
+    { label: "Battery recycling", path: "/battery-recycling/" },
+  ],
+  serviceType: "E-waste collection feasibility, Kollam",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,52 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/ernakulam-south/",
+  h1: "E-Waste Pickup in Ernakulam South",
+  lede:
+    "Ernakulam South is dense, commercial and full of small offices above shops — which means frequent small business batches rather than large clearances.",
+  answer:
+    "E-waste pickup in Ernakulam South covers offices, clinics, shops and apartments in the city-centre grid. Collections are planned around parking and loading constraints, small business batches start at ₹499 with an inventory and destruction record, and household pickups are free for eligible items.",
+  takeaways: [
+    "City-centre access means parking and loading are the constraint, not distance.",
+    "Small office batches are common here — inventory and record included.",
+    "Clinics in the area need patient-data hardware handled first.",
+    "Household pickups are free for eligible items.",
+  ],
+  sections: [
+    { h2: "The access problem is real",
+      body: [
+        "A van cannot stop on M.G. Road at 11 a.m. Loading is a two-minute operation in a side street or a building basement, and that has to be arranged before the visit rather than discovered on the day.",
+        "Tell us the street, whether there is a basement or a service lane, and what time the building allows loading. That single detail decides whether a collection takes twenty minutes or ninety.",
+      ] },
+    { h2: "Small offices above shops",
+      body: [
+        "The typical batch is four to ten machines, a printer, a UPS and a CCTV recorder — a shop or clinic refit rather than an IT refresh. It is a business collection, priced by volume, with a serial list and a destruction record for the recorder and billing machine.",
+        "These are the batches most often lost to a scrap buyer, and the ones where a data incident is most likely, because nobody thought a billing machine had a disk.",
+      ] },
+    { h2: "Clinics and diagnostic centres",
+      body: [
+        "Ernakulam South has a concentration of clinics. Reporting workstations and multifunction printers hold patient data, and the printer is the device most often missed. Both are treated as data-bearing before anything leaves the building.",
+      ] },
+  ],
+  limitations: [
+    "We cannot block a main road for loading — a side access point is required.",
+    "We do not handle furniture, files or general commercial waste.",
+    "Biomedical waste from clinics is a separate regulated stream.",
+  ],
+  faqs: [
+    { q: "Can you collect from a shop with no parking?", a: "Yes, if there is a service lane, a basement or a nearby loading point. Tell us the street and the building rules before the visit." },
+    { q: "Do you take a billing machine and CCTV recorder?", a: "Yes, and both are treated as data-bearing: the drive is removed and destroyed or sanitised, with the method recorded." },
+    { q: "Is there a minimum for a business pickup?", a: "No published minimum, but a business collection is priced from ₹499 depending on volume and access." },
+    { q: "Can you collect after shop hours?", a: "Yes, where the building allows it and someone is present to hand over and sign." },
+  ],
+  related: [
+    { label: "Clinics", path: "/industries/clinics/" },
+    { label: "Corporate collection", path: "/corporate/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Coverage", path: "/coverage/" },
+  ],
+  serviceType: "E-waste pickup in Ernakulam South",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,92 @@
+---
+import UgcBlock from "../../../components/UgcBlock.astro";
+import Hero from "../../../components/Hero.astro";
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../../components/DirectAnswer.astro";
+import CtaBar from "../../../components/CtaBar.astro";
+import { SITE_URL } from "../../../data/site";
+import { ROUTES, getRoute } from "../../../data/routes";
+
+const path = "/locations/ernakulam/";
+const route = getRoute(path)!;
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Coverage", path: "/coverage/" },
+  { name: "Ernakulam", path },
+];
+const places = ROUTES.filter((r) => r.type === "location" && r.path !== path && !r.path.startsWith("/locations/kerala"));
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+];
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Collection in Ernakulam District" lede="The district is the boundary that matters: inside it, collection is standard. Outside it, every
+    request is a feasibility check." path="/locations/ernakulam/" />
+
+  <DirectAnswer>
+    <p>
+      Ernakulam district is the standard service area for e-waste collection, and Kochi city sits
+      inside it. Households get free pickup for eligible items, offices get a scheduled batch, and the
+      district boundary — not a radius — decides whether a request is standard or a feasibility check.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'm in Ernakulam district and need a pickup:" />
+
+  <section>
+    <h2>Places covered</h2>
+    <ul class="check-list">
+      {places.map((item) => (
+        <li><a href={item.path}>{item.title.split("|")[0].trim()}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>What standard coverage actually means</h2>
+    <p>
+      It means the vehicle is already working the district, so a household collection can be added to
+      a route instead of being its own trip. That is why a laptop in Kakkanad is free to collect and the
+      same laptop in Kottayam is a feasibility question: the cost is the journey, not the device.
+    </p>
+    <p>
+      It also means access gets planned properly. A building with a service lift, a gate pass
+      requirement or a basement loading bay is routine here — the details are confirmed before the
+      visit rather than discovered at the gate.
+    </p>
+  </section>
+
+  <section>
+    <h2>Who books what</h2>
+    <p>
+      Households book a free pickup for laptops, phones, cables, batteries, televisions and
+      appliances. Offices and institutions book a scheduled batch from ₹499, which includes an
+      inventory and a destruction record. Apartment associations book one collection for the whole
+      building, with each household counted separately at handover.
+    </p>
+    <p>
+      Anything with storage — a laptop, a desktop, a printer, a CCTV recorder, a billing machine — is
+      treated as a data problem before it is a recycling problem. That ordering is the reason the
+      collection takes slightly longer than a scrap pickup and produces a document at the end.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why the boundary is the line</h2>
+    <p>
+      A collection is viable when the vehicle can serve several addresses in a day. Inside the
+      district that is routine; outside it, a single stop can consume the day, which is why outlying
+      districts are planned rather than promised.
+    </p>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

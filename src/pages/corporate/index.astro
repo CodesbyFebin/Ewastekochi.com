@@ -1,0 +1,117 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import BookingForm from "../../components/BookingForm.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../../data/site";
+import { childrenOf, getRoute } from "../../data/routes";
+
+const path = "/corporate/";
+const route = getRoute(path)!;
+const children = childrenOf(path);
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Corporate & bulk", path }];
+
+const jsonLd = [{
+  "@type": "CollectionPage",
+  "@id": new URL(path, SITE_URL).toString(),
+  name: route.title,
+  description: route.description,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+}];
+
+const faqs = [
+  { q: "Do you collect from an office after hours?", a: "It depends on building access rather than on the service. Tell the team the building's rules, who can sign the items out, and whether a loading bay or service lift is available. Slots are agreed around that, not the other way round." },
+  { q: "Can you collect from several branches?", a: "Yes, but treat it as a schedule rather than a single pickup. Branch lists, per-branch item counts and one nominated coordinator per site make the difference between a clean collection and three unfinished visits." },
+  { q: "What paperwork comes back?", a: "An inventory of the items collected, keyed to serial numbers where they are readable, and the destruction record for any data-bearing device. Format is agreed before the first pickup so it matches what your auditor or parent company asks for." },
+  { q: "Is there a minimum quantity?", a: "There is no published minimum, but a corporate collection is planned as a batch. A handful of items is usually handled as a normal office pickup; a full floor clearance needs a scheduled visit." },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/corporate/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Corporate &amp; Bulk E-Waste Collection in Kochi" lede="For offices, apartment associations and clearouts where the job is a scheduled batch with a
+    record at the end — not a single item on a passing route." path="/corporate/" />
+
+  <DirectAnswer>
+    <p>
+      Corporate e-waste collection in Kochi is planned as a batch: a branch or office list, per-site
+      item counts, an agreed destruction method for anything with storage, and documentation at
+      handover. Send the list and the site details and the team confirms access, volume and a
+      collection window before the visit.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, we have an office batch to clear — here are the details:" />
+
+  <section>
+    <h2>The three ways this usually starts</h2>
+    <div class="cluster-grid">
+      {children.map((child) => (
+        <article class="cluster-card">
+          <h3><a href={child.path}>{child.title.split("|")[0].trim()}</a></h3>
+          <p>{child.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>What makes a corporate collection different</h2>
+    <p>
+      Volume is the least interesting difference. What actually changes is accountability: who owns
+      each device when it leaves the building, which items carry storage, and what the business needs
+      to be able to prove afterwards.
+    </p>
+    <ul class="check-list">
+      <li>A nominated coordinator per site who can approve the item count at handover.</li>
+      <li>An asset list — even a spreadsheet — so the collection can be reconciled later.</li>
+      <li>A destruction decision made before pickup, not after: wipe, degauss or shred.</li>
+      <li>Access notes: service lift, loading bay, gate pass, security desk timings.</li>
+      <li>One agreed format for the record that comes back.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where ITAD fits</h2>
+    <p>
+      If the batch is an IT refresh rather than a cleanout, the work belongs under{" "}
+      <a href="/itad/">IT asset disposition</a>: inventory, resale of working units, destruction of the
+      rest, and disposal records that tie back to the asset register. Corporate collection is the
+      logistics; ITAD is the process around it.
+    </p>
+    <p>
+      Data-bearing devices are covered by <a href="/data-destruction/">data destruction</a> and, for
+      drives, <a href="/hard-drive-shredding/">hard drive shredding</a>.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section id="book">
+    <h2>Start a corporate collection</h2>
+    <p>
+      Call <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or message on{" "}
+      <a href={whatsappLink("Hi, we'd like to plan a corporate e-waste collection:")}>WhatsApp</a>.
+      The form below also works for a first enquiry.
+    </p>
+    <BookingForm sourcePath={path} />
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

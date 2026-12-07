@@ -1,0 +1,77 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/ssd-destruction/",
+  h1: "SSD Destruction in Kochi",
+  lede:
+    "Flash storage does not behave like a hard disk. Overwriting an SSD the way you overwrite a spinning drive leaves data behind, so the method has to be chosen per drive, not per policy template.",
+  answer:
+    "SSD destruction in Kochi is either sanitisation the drive itself supports — the ATA sanitize or secure-erase command, or crypto-erase where the drive is self-encrypting — or physical shredding where neither applies. Degaussing does not work on flash. The method is agreed per drive before collection.",
+  takeaways: [
+    "Degaussing is a magnetic process and has no effect on NAND flash.",
+    "Software overwrite tools cannot reliably reach every cell on a wear-levelled SSD.",
+    "Self-encrypting drives can be crypto-erased by destroying the internal key.",
+    "Failed, unresponsive or unknown-provenance drives are shredded, not wiped.",
+    "Serial numbers are recorded before destruction so the record matches the asset list.",
+  ],
+  sections: [
+    {
+      h2: "Why an SSD needs a different method",
+      body: [
+        "A hard disk has a fixed mapping between logical blocks and physical sectors. Write zeros to every block and you have written zeros to every sector. Flash does not work that way: the controller spreads writes across cells to spread wear, keeps spare blocks in reserve, and may keep old copies of data in cells the operating system can no longer address.",
+        "That is why a tool that reports \"100% overwritten\" on an SSD can still leave recoverable data in over-provisioned or remapped cells. The reliable options are the ones the drive's own controller executes, or physical destruction.",
+      ],
+    },
+    {
+      h2: "The three methods, and when each applies",
+      body: [
+        "The choice is driven by what the drive supports and whether it still responds. NIST SP 800-88 Rev.1 frames this as Clear, Purge and Destroy — increasing levels of assurance, with Destroy reserved for media that cannot be trusted to sanitise correctly.",
+      ],
+      bullets: [
+        "ATA Sanitize / Secure Erase — the controller wipes all cells including spares. Requires the drive to be healthy and cooperative.",
+        "Crypto-erase — valid only for self-encrypting drives; destroying the internal key renders the ciphertext useless.",
+        "Physical shredding — particle size agreed in advance; the only method that survives a drive that will not power on.",
+      ],
+    },
+    {
+      h2: "What we need before the visit",
+      body: [
+        "Tell us the drive type and whether the machine still boots. A batch of working laptops is handled one way; a box of loose, unlabelled M.2 drives pulled from a failed array is handled another, because provenance and health both affect which method can be claimed honestly.",
+        "Serial numbers are captured at handover wherever they are legible. If a drive is physically damaged beyond reading, that is recorded too — an unreadable serial is a fact the record should state, not something to paper over.",
+      ],
+    },
+    {
+      h2: "Documentation that matches the claim",
+      body: [
+        "The record states the method used per device, not a blanket phrase like \"data destroyed\". If ten drives were sanitised and two were shredded, the document says so, because an auditor asking how a specific serial was handled should get a specific answer.",
+        "For businesses, the inventory and destruction record are produced as one set so they reconcile against the asset register without a second spreadsheet.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not degauss SSDs or claim degaussing as an SSD method — it does not work on flash.",
+    "We do not certify a drive as sanitised when it failed to respond to the sanitize command; it is shredded instead.",
+    "We do not recover data. This is a destruction service, not a forensics lab.",
+    "Destruction certificates cover the devices actually received and recorded at handover.",
+  ],
+  faqs: [
+    { q: "Can you just run a wiping tool on my SSD?", a: "Only if the drive supports a controller-level sanitize command and responds to it. A software overwrite is not offered as a standalone method for flash because it cannot be verified across spare and remapped cells." },
+    { q: "How small is the shred?", a: "Particle size is agreed before the job and stated on the record. For flash the practical target is small enough that no intact package survives, and the exact figure is confirmed per engagement rather than assumed." },
+    { q: "Do you handle M.2 and NVMe drives?", a: "Yes, including drives removed from laptops and arrays. Send them labelled with the machine they came from if you have that information — it makes the inventory match your asset list." },
+    { q: "Can destruction happen at our office?", a: "On-site destruction is possible where the volume and access justify it, and is agreed as part of the job rather than assumed. Otherwise devices are collected, sealed and destroyed at the facility with the record returned afterwards." },
+    { q: "What if a drive is already dead?", a: "Dead drives are the normal case for shredding. A drive that will not spin up or enumerate cannot be sanitised, so physical destruction is the only honest claim." },
+  ],
+  sources: [
+    { label: "NIST SP 800-88 Rev.1 — Guidelines for Media Sanitization", href: "https://csrc.nist.gov/pubs/sp/800/88/r1/final" },
+  ],
+  related: [
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Hard drive shredding", path: "/hard-drive-shredding/" },
+    { label: "Server data erasure", path: "/server-data-erasure/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+  ],
+  serviceType: "SSD and flash storage destruction",
+};
+---
+<PageTemplate {...page} />

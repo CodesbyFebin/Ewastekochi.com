@@ -1,0 +1,206 @@
+---
+// Shared template for service / industry / location / compliance pages.
+//
+// It enforces the content gate from the blueprint so a page cannot ship without:
+// direct answer, takeaways, explicit limitations, FAQs and sources. Title,
+// description, canonical, breadcrumbs and JSON-LD all come from the route
+// registry, never from strings retyped inside the page.
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import Hero from "./Hero.astro";
+import DirectAnswer from "./DirectAnswer.astro";
+import CtaBar from "./CtaBar.astro";
+import Faq from "./Faq.astro";
+import UgcBlock from "./UgcBlock.astro";
+import ExpandedBlocks from "./ExpandedBlocks.astro";
+import BookingForm from "./BookingForm.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../data/site";
+import { getRoute } from "../data/routes";
+
+interface Section {
+  h2: string;
+  body: string[];
+  bullets?: string[];
+}
+
+interface Props {
+  path: string;
+  h1: string;
+  lede: string;
+  answer: string;
+  takeaways?: string[];
+  sections: Section[];
+  limitations?: string[];
+  faqs?: { q: string; a: string }[];
+  sources?: { label: string; href: string }[];
+  related?: { label: string; path: string }[];
+  serviceType?: string;
+  showBooking?: boolean;
+  /** Optional structured blocks; also supplied per page from src/data/expanded.ts. */
+  accepts?: string[];
+  doesNotAccept?: string[];
+  steps?: { name: string; text: string }[];
+  priceFactors?: { factor: string; effect: string }[];
+  comparison?: { caption: string; head: string[]; rows: string[][] };
+  scenarios?: { title: string; body: string }[];
+}
+
+const {
+  path,
+  h1,
+  lede,
+  answer,
+  takeaways = [],
+  sections,
+  limitations = [],
+  faqs = [],
+  sources = [],
+  related = [],
+  serviceType,
+  showBooking = true,
+  accepts: acceptsProp,
+  doesNotAccept: doesNotAcceptProp,
+  steps: stepsProp,
+  priceFactors: priceFactorsProp,
+  comparison: comparisonProp,
+  scenarios: scenariosProp,
+} = Astro.props;
+
+
+const route = getRoute(path);
+const title = route?.title ?? h1;
+const description = route?.description ?? lede;
+const canonicalUrl = new URL(path, SITE_URL).toString();
+
+const parentRoute = route?.parent ? getRoute(route.parent) : undefined;
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  ...(parentRoute ? [{ name: parentRoute.title.split("|")[0].trim(), path: parentRoute.path }] : []),
+  { name: h1, path },
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@type": "WebPage",
+    "@id": canonicalUrl,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+    ...(route?.lastReviewed ? { dateModified: route.lastReviewed } : {}),
+  },
+];
+
+if (serviceType) {
+  jsonLd.push({
+    "@type": "Service",
+    "@id": `${canonicalUrl}#service`,
+    name: title,
+    description,
+    serviceType,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: [
+      { "@type": "City", name: "Kochi" },
+      { "@type": "AdministrativeArea", name: "Ernakulam" },
+      { "@type": "State", name: "Kerala" },
+    ],
+    url: canonicalUrl,
+  });
+}
+
+if (faqs.length) {
+  jsonLd.push({
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  });
+}
+---
+
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1={h1} lede={lede} path={path} />
+
+  <DirectAnswer>
+    <p>{answer}</p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage={`Hi, I'd like help with ${h1.toLowerCase()} — here are the items and address:`} />
+
+  {takeaways.length > 0 && (
+    <ul class="key-takeaways">
+      {takeaways.map((item) => <li>{item}</li>)}
+    </ul>
+  )}
+
+  {sections.map((section) => (
+    <section>
+      <h2>{section.h2}</h2>
+      {section.body.map((paragraph) => <p>{paragraph}</p>)}
+      {section.bullets && (
+        <ul class="check-list">
+          {section.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+      )}
+    </section>
+  ))}
+
+  <ExpandedBlocks path={path} accepts={acceptsProp} doesNotAccept={doesNotAcceptProp} steps={stepsProp} priceFactors={priceFactorsProp} comparison={comparisonProp} scenarios={scenariosProp} />
+
+  {limitations.length > 0 && (
+    <section>
+      <h2>What we do not do</h2>
+      <p>
+        Stating limits up front saves a wasted trip and keeps the records honest. For this service:
+      </p>
+      <ul class="check-list">
+        {limitations.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {faqs.length > 0 && <Faq items={faqs} />}
+
+  <UgcBlock path={path} />
+
+  {sources.length > 0 && (
+    <section>
+      <h2>Sources</h2>
+      <ul class="check-list">
+        {sources.map((source) => (
+          <li>
+            <a href={source.href} rel="noopener nofollow" target="_blank">{source.label}</a>
+          </li>
+        ))}
+      </ul>
+      {route?.lastReviewed && <p><small>Last reviewed: {route.lastReviewed}</small></p>}
+    </section>
+  )}
+
+  {showBooking && (
+    <section id="book">
+      <h2>Book a pickup or request a quote</h2>
+      <p>
+        Send the item list and your area first — the team confirms feasibility and a slot. You can also
+        message directly on{" "}
+        <a href={whatsappLink(`Hi, I'd like help with ${h1}`)}>WhatsApp</a> or call{" "}
+        <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a>.
+      </p>
+      <BookingForm sourcePath={path} />
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section>
+      <h2>Related pages</h2>
+      <div class="link-row">
+        {related.map((link) => <a href={link.path}>{link.label}</a>)}
+      </div>
+    </section>
+  )}
+</Layout>

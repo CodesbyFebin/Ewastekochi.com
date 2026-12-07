@@ -1,0 +1,71 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/server-data-erasure/",
+  h1: "Server Data Erasure in Kochi",
+  lede:
+    "Retiring a server is a storage problem wearing a hardware costume. Arrays, RAID sets and SAN LUNs hide data in places a laptop wipe never has to think about.",
+  answer:
+    "Server data erasure in Kochi is done per drive, not per server: each disk is identified, its serial recorded, and a sanitisation method chosen based on drive type and health. RAID sets, hot spares and SAN LUNs are mapped first so no member disk is missed when the chassis goes.",
+  takeaways: [
+    "A RAID set is erased only when every member disk and hot spare is accounted for.",
+    "Drives that fail sanitisation are shredded rather than re-queued.",
+    "Controllers, cache modules and removable media are treated as data-bearing too.",
+    "Serial-level inventory is what makes the record reconcile with the asset register.",
+  ],
+  sections: [
+    {
+      h2: "What gets missed in a server decommission",
+      body: [
+        "The obvious disks are the ones in the front bays. The ones that cause problems later are the hot spare nobody labelled, the drive left in a shelf after a migration, the boot device on an internal USB or SD module, and the controller cache that held writes when the machine lost power.",
+        "Before anything is removed, the drive map is written down: which bay, which serial, which array, and whether the array was encrypted. That single list is the difference between a clean retirement and a discovery six months later.",
+      ],
+    },
+    {
+      h2: "How erasure runs",
+      body: [
+        "Working drives are sanitised with a controller-level command where the drive supports one, and verified afterwards. Drives in a failed or degraded state are pulled from the sanitisation queue and destroyed physically — a drive that cannot be read cannot be verified, and an unverified wipe is not a claim worth making.",
+        "Where the array was encrypted with a key management system, key destruction is documented alongside the per-drive work, because the two together are what make the data unrecoverable.",
+      ],
+    },
+    {
+      h2: "Beyond the disks",
+      body: [
+        "Servers also carry configuration and credentials in flash on the motherboard, in the BMC, and on any installed PCIe cards with their own storage. These are cleared or the components are destroyed, depending on what the hardware allows.",
+        "Tapes and removable media follow a separate path entirely and are quoted separately — they are not part of a disk erasure job.",
+      ],
+    },
+    {
+      h2: "The record",
+      body: [
+        "You get a per-drive inventory with serial numbers, the method applied to each, and the outcome — sanitised and verified, or destroyed. Anything that could not be processed is listed with the reason rather than quietly dropped from the count.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not wipe drives we cannot verify; those are shredded and recorded as destroyed.",
+    "We do not provide data recovery or forensic imaging.",
+    "Tape media and backup cartridges are handled as a separate engagement, not as part of disk erasure.",
+    "We do not claim a sanitisation standard for a drive whose model we cannot identify.",
+  ],
+  faqs: [
+    { q: "Can you erase drives while the server is still racked?", a: "Sometimes, for a small number of accessible bays, but a full decommission is normally done after the drives are pulled so every member of every array can be accounted for and recorded." },
+    { q: "What about a SAN or NAS appliance?", a: "It is handled the same way at the drive level: enumerate the members, map the volumes, sanitise or destroy per drive. Appliance-level \"factory reset\" is not treated as erasure." },
+    { q: "Do you need our encryption keys?", a: "No. We need to know whether the array was encrypted, because that changes the documentation. We never ask for keys or credentials." },
+    { q: "How long does a rack take?", a: "It depends on drive count and health rather than on the chassis. A small rack is a single visit; a full cabinet is scheduled and may be split across days. The plan is agreed after the drive map is written." },
+    { q: "Can we get the record before the hardware leaves?", a: "The inventory is created at handover and the destruction or sanitisation record follows once the work is complete. Both reference the same serial list." },
+  ],
+  sources: [
+    { label: "NIST SP 800-88 Rev.1 — Guidelines for Media Sanitization", href: "https://csrc.nist.gov/pubs/sp/800/88/r1/final" },
+  ],
+  related: [
+    { label: "Server recycling in Kochi", path: "/server-recycling-kochi/" },
+    { label: "SSD destruction", path: "/ssd-destruction/" },
+    { label: "IT asset disposal", path: "/it-asset-disposal/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+  ],
+  serviceType: "Server and storage array data erasure",
+};
+---
+<PageTemplate {...page} />

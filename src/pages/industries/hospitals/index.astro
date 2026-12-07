@@ -1,0 +1,60 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/hospitals/",
+  h1: "Hospital & Healthcare E-Waste Disposal in Kochi",
+  lede:
+    "Hospital IT holds patient data and cannot go dark for a day. Both facts shape how a hospital clearance is planned — and both are routinely underestimated.",
+  answer:
+    "Hospital e-waste disposal in Kochi separates patient-data hardware from general electronics, schedules replacement around clinical hours, and excludes biomedical waste entirely. Workstations, imaging consoles, multifunction printers and network gear are collected with serial-level records; biomedical and sharps waste goes through its own authorised channel.",
+  takeaways: [
+    "Imaging consoles and reporting workstations hold patient data — treat them as data-bearing.",
+    "Multifunction printers keep copies of everything scanned; they are not plain hardware.",
+    "Biomedical waste is a separate regulated stream and is never mixed with IT.",
+    "Collections are scheduled around OPD hours, not the driver's route.",
+  ],
+  sections: [
+    {
+      h2: "Where patient data actually sits",
+      body: [
+        "Reception holds registrations and billing. The reporting room holds studies. Imaging consoles often keep a local cache long after images were archived. And the multifunction printer in every department has a disk with a copy of everything it ever scanned.",
+        "That last one is the most commonly missed device in a hospital clearance, and the one most likely to end up in a corridor with its storage intact.",
+      ],
+    },
+    {
+      h2: "Planning around clinical hours",
+      body: [
+        "A ward cannot lose its reporting workstation at 9 a.m. Collections are planned in windows the department nominates, with the replacement already in place, so the machine being removed is the machine nobody is using.",
+        "For larger sites, the job is split by department rather than by date: one visit for administration, another for imaging, another for the wards. Each with its own list and its own sign-off.",
+      ],
+    },
+    {
+      h2: "The boundary with biomedical waste",
+      body: [
+        "Sharps, contaminated consumables and patient-contact disposables are a separate regulated stream with their own handlers. They must never be packed with IT equipment, and a collection team that offers to take both is telling you something.",
+        "Large imaging equipment — the scanner itself — is decommissioned by the vendor or a specialist contractor. The workstation and archive attached to it fall within the scope described here.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not handle biomedical waste, sharps or contaminated consumables.",
+    "We do not decommission imaging scanners or other large medical equipment.",
+    "We do not transfer data to a new system — back up before collection.",
+  ],
+  faqs: [
+    { q: "Can you destroy drives on the day of collection?", a: "Yes, for hospitals that do not want unverified machines on site. Drives are removed and destroyed or sanitised at collection, and the record follows the same serial list." },
+    { q: "Do you collect from multiple departments?", a: "Yes, but as separate batches per department with their own lists. A single combined list is impossible to reconcile against departmental asset registers later." },
+    { q: "What about the old printers?", a: "They are collected and treated as data-bearing, because most multifunction devices contain a disk with stored scans. Removing the drive before disposal is part of the job." },
+    { q: "Is patient data covered by stricter rules?", a: "The obligation to protect it is generally stricter than for ordinary business data, and the practical answer is the same: verify destruction rather than assume a reset worked. Ask your compliance advisor what records your hospital must retain." },
+  ],
+  related: [
+    { label: "Clinics and diagnostic centres", path: "/industries/clinics/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Corporate collection", path: "/corporate/" },
+  ],
+  serviceType: "Hospital and healthcare e-waste disposal",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,101 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import { SITE_URL } from "../../data/site";
+import { childrenOf, getRoute } from "../../data/routes";
+
+const path = "/coverage/";
+const route = getRoute(path)!;
+const children = childrenOf(path);
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Coverage", path }];
+const jsonLd = [{
+  "@type": "CollectionPage",
+  "@id": new URL(path, SITE_URL).toString(),
+  name: route.title,
+  description: route.description,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+}];
+
+const kochi = ["Kakkanad", "Edappally", "Kalamassery", "Vyttila", "Thrippunithura", "Palarivattom", "Kadavanthra", "Kaloor", "Fort Kochi", "Aluva", "Maradu", "Thrikkakara", "Infopark", "SmartCity"];
+
+const faqs = [
+  { q: "What does 'feasibility check' actually mean?", a: "It means the district is not a standard doorstep area. The team looks at item type, quantity, access and whether a route is already passing nearby. If none of those line up, the request is declined rather than promised and cancelled later." },
+  { q: "Can I drop items off instead?", a: "Ask before travelling. The office is in Thrippunithura, Ernakulam, and drop-offs are by prior arrangement — office hours alone are not a booking." },
+  { q: "Do you charge for out-of-district collection?", a: "Sometimes, depending on distance and volume, and it is quoted before the visit rather than after. Standard household collection inside Kochi and Ernakulam is free for eligible items." },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/coverage/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Where We Collect in Kerala" lede="Kochi and Ernakulam district are standard coverage. Everything else is a feasibility check — and
+    this page says so plainly instead of listing the whole state as if it were one service area." path="/coverage/" />
+
+  <DirectAnswer>
+    <p>
+      Ewaste Kochi collects across Kochi city and Ernakulam district as standard, covering
+      neighbourhoods from Kakkanad and Infopark to Aluva and Fort Kochi. Other Kerala districts —
+      Wayanad, Kasaragod, Alappuzha, Pathanamthitta, Idukki and the rest — are handled as feasibility
+      checks, confirmed case by case after volume, access and route are reviewed.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'm outside Kochi — can you check if pickup is possible for:" />
+
+  <section>
+    <h2>Standard coverage: Kochi and Ernakulam district</h2>
+    <p>
+      These are the areas where a household or office request is normally scheduled without a
+      separate travel discussion:
+    </p>
+    <ul class="check-list">
+      {kochi.map((area) => <li>{area}</li>)}
+    </ul>
+    <p>
+      If your area is not named but is inside Ernakulam district, ask anyway — the list is a guide to
+      route density, not a boundary.
+    </p>
+  </section>
+
+  <section>
+    <h2>Feasibility areas</h2>
+    <p>
+      Outside the district, collection depends on batch size and travel. A single laptop from Kasaragod
+      is not a viable trip; a school lab clearance in Kottayam may be. The pages below explain what is
+      checked for each district, and what to send so the answer comes back quickly.
+    </p>
+    <div class="link-row">
+      {children.map((child) => <a href={child.path}>{child.title.split("|")[0].trim()}</a>)}
+    </div>
+  </section>
+
+  <section>
+    <h2>What to send with an out-of-district request</h2>
+    <ul class="check-list">
+      <li>Item list with approximate counts and sizes — a TV is not the same as a laptop.</li>
+      <li>Exact location and whether a vehicle can reach the loading point.</li>
+      <li>Whether any device stored data and needs destruction documentation.</li>
+      <li>Any deadline: a lease end date, an inspection, a shifting date.</li>
+    </ul>
+  </section>
+
+  <Faq items={faqs} />
+
+  <UgcBlock path={path} />
+</Layout>

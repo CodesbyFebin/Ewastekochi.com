@@ -1,0 +1,66 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/sell-electronics/",
+  h1: "Sell Old Electronics in Kochi",
+  lede:
+    "If a device still works, recycling it is the second-best outcome. Selling it is better for you and better for the material — provided the data comes off first.",
+  answer:
+    "To sell old electronics in Kochi, send photos, the model and the condition on WhatsApp. A condition-based estimate is given before pickup and the final figure is confirmed after inspection at your door; working, unlocked devices carry value, and devices that do not power on are recycled instead.",
+  takeaways: [
+    "Estimate first from photos, confirmed in person — not a number that changes at the doorstep.",
+    "Working, unlocked devices are the ones that carry value.",
+    "Remove accounts and device locks before the inspection.",
+    "Dead or locked devices are recycled rather than bought.",
+  ],
+  sections: [
+    {
+      h2: "What sells and what does not",
+      body: [
+        "Laptops with a working board and screen, phones that power on with an intact display, and recent desktops sell. Cracked panels, liquid damage, swollen batteries and devices locked to an account do not — they go to recycling.",
+        "Age matters less than condition and model. A four-year-old business laptop with an SSD and 8 GB of RAM is worth more than a two-year-old consumer model with a failing hinge.",
+      ],
+    },
+    {
+      h2: "How the estimate works",
+      body: [
+        "Send the model, the year, the RAM and storage if you know it, whether it powers on, and photos of the screen, the lid and the ports. That is enough for an indicative figure.",
+        "The confirmed number comes at inspection. It is not a trick — a photo cannot show a failing keyboard or a battery that holds four minutes of charge, and pretending otherwise would mean renegotiating at the door, which is the thing people hate about this market.",
+      ],
+    },
+    {
+      h2: "The data step, before the money step",
+      body: [
+        "A device sold with an account still on it is a data incident waiting to happen. Remove the account, release any device management enrolment, and do a factory reset before handover.",
+        "If you would rather not do that yourself, say so: the device can be wiped as part of the collection and the destruction documented, which is often the right answer for a company laptop.",
+      ],
+    },
+    {
+      h2: "Bulk and office buyback",
+      body: [
+        "For a batch, send the asset list. Working devices are quoted per unit, the rest go to recycling, and the record covers both. That is the same workflow as IT asset disposal, just with a payment at the end.",
+      ],
+    },
+  ],
+  limitations: [
+    "No firm price before inspection — a photo cannot show battery health or keyboard faults.",
+    "Locked, account-bound or MDM-enrolled devices are not bought.",
+    "We do not repair devices before buying them.",
+  ],
+  faqs: [
+    { q: "How much is my old laptop worth?", a: "It depends on the model, the year, RAM, storage and whether it powers on. Send those details with photos and you get an indicative figure; the confirmed one comes at inspection." },
+    { q: "Do you buy phones with a cracked screen?", a: "Usually not, unless the model is recent and the rest of the device is sound. A cracked panel is the single most expensive part to replace." },
+    { q: "Can you pay on the spot?", a: "Yes, at handover once the device is inspected and the figure is agreed." },
+    { q: "What if you do not want it?", a: "It is recycled instead, at no cost, and you still get the pickup. That is the honest answer for anything that will not resell." },
+  ],
+  related: [
+    { label: "Sell an old mobile", path: "/sell-old-mobile/" },
+    { label: "Marketplace", path: "/marketplace/" },
+    { label: "Laptop recycling", path: "/laptop-recycling/" },
+    { label: "IT asset disposal", path: "/itad/" },
+  ],
+  serviceType: "Electronics buyback",
+};
+---
+<PageTemplate {...page} />

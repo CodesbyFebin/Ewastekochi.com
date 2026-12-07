@@ -1,0 +1,67 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/clinics/",
+  h1: "Clinic & Diagnostic Centre E-Waste Disposal in Kochi",
+  lede:
+    "A clinic's old workstation can hold patient images, reports and billing records. That makes a routine computer replacement a data-handling decision.",
+  answer:
+    "Clinic e-waste disposal in Kochi treats every workstation, imaging console and storage device as patient-data hardware first: drives are removed, wiped or destroyed and recorded before the chassis goes for recycling. Collection is scheduled around clinic hours, with imaging and billing machines listed separately.",
+  takeaways: [
+    "Imaging consoles and reporting workstations hold patient data — treat them as data-bearing.",
+    "Drives can be destroyed on collection so the clinic never stores an unverified machine.",
+    "Biomedical waste is a separate regulated stream and is not handled here.",
+    "Records are per device, which matters if a patient or auditor asks later.",
+  ],
+  sections: [
+    {
+      h2: "Where the data sits in a clinic",
+      body: [
+        "The reception desktop holds registrations and billing. The reporting workstation holds studies and reports. The imaging console may hold a local cache of images long after they were transferred to PACS. Printers and multifunction devices keep a copy of everything they scanned.",
+        "That last one is the most commonly missed: a decommissioned multifunction printer with an intact hard disk is a copy of the clinic's paperwork sitting in a corridor.",
+      ],
+    },
+    {
+      h2: "A disposal sequence that fits clinical work",
+      body: [
+        "Devices are listed before the visit — machine type, location in the clinic, and whether it holds a drive. On collection, drives are removed and either destroyed immediately or sanitised with the method recorded. The rest of the hardware goes for material recovery.",
+        "Scheduling matters as much as method: a clinic cannot lose its reporting workstation for a day, so collections are planned around consultation hours and equipment handover rather than a fixed route.",
+      ],
+    },
+    {
+      h2: "What is not e-waste",
+      body: [
+        "Biomedical waste — sharps, contaminated consumables, patient-contact disposables — is a separate regulated stream with its own authorisation and handlers. It is outside the scope of an electronics collection and should never be packed with IT equipment.",
+        "Large imaging equipment is also a specialist job: the scanner itself is decommissioned by the vendor or a specialist contractor, while the workstation and archive attached to it fall into the scope described here.",
+      ],
+    },
+    {
+      h2: "The record a clinic actually needs",
+      body: [
+        "A per-device list with serial numbers, the destruction method for each drive, and the date. That is what answers a question six months later about which machine held which data, and it is short enough to keep with the equipment register.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not handle biomedical waste, sharps or contaminated consumables.",
+    "We do not decommission imaging scanners or other large medical equipment.",
+    "We do not transfer data to a new system — back up before collection.",
+    "Devices without readable serials are recorded as such rather than assumed.",
+  ],
+  faqs: [
+    { q: "Can you destroy drives during the visit?", a: "Yes, drive removal and destruction can be done at collection for clinics that do not want to store unverified machines. The alternative is collection with sealed transport and destruction afterwards, both recorded." },
+    { q: "Do you handle the old printer too?", a: "Yes, and it should be on the list. Multifunction printers usually contain a hard disk with stored scans, so they are treated as data-bearing rather than as plain hardware." },
+    { q: "Is patient data covered by the same rules as company data?", a: "The obligation to protect it is generally stricter, and the practical answer is the same: verify destruction rather than assume a factory reset worked. Ask your compliance advisor which records your clinic is required to keep." },
+    { q: "Can you collect outside clinic hours?", a: "Yes, where access can be arranged. Many clinics prefer an early-morning or post-consultation slot so equipment is not moving while patients are present." },
+  ],
+  related: [
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Computer recycling", path: "/computer-recycling/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Corporate collection", path: "/corporate/" },
+  ],
+  serviceType: "Clinic and diagnostic centre IT disposal",
+};
+---
+<PageTemplate {...page} />

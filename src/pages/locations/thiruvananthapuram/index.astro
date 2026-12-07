@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/thiruvananthapuram/",
+  h1: "E-Waste Collection in Thiruvananthapuram",
+  lede:
+    "The capital's e-waste comes from government departments, Technopark offices and public institutions — all of which dispose by file, not by phone call.",
+  answer:
+    "E-waste collection in Thiruvananthapuram is a feasibility check. Government offices, Technopark companies and institutions with an approved asset list can be planned; the collection is arranged around the approval file, with a nominated officer present at handover and a disposal record for the write-off.",
+  takeaways: [
+    "Approval and asset lists come before the vehicle, always.",
+    "Technopark batches need building access arranged in advance.",
+    "Public sector disposal needs a record that fits the file.",
+    "Household loads need pooling to justify the distance.",
+  ],
+  sections: [
+    { h2: "Government and public sector",
+      body: [
+        "A department cannot release equipment without a condemnation or write-off approval and an officer present to sign. The recycling is the easy part; the file decides the timeline.",
+        "For bulk consumers, the deliverable is the record: an inventory of what left and a destruction record for anything with storage, both able to sit in the same file as the approval.",
+      ] },
+    { h2: "Technopark and the IT belt",
+      body: [
+        "Companies in the park retire hardware on refresh cycles. Building access, lift bookings and a nominated escort apply, and devices should be released from MDM before pickup rather than after.",
+      ] },
+    { h2: "What makes the trip worth it",
+      body: [
+        "One site with a real batch. A single laptop from Varkala is not a viable journey; a departmental clearance or a floor of office equipment is. Consolidating across departments before the visit is the difference.",
+      ] },
+  ],
+  limitations: [
+    "We do not participate in tenders or prepare bid documents.",
+    "We cannot collect without an authorised officer and an approved list.",
+    "We do not handle furniture, files or general waste.",
+  ],
+  faqs: [
+    { q: "Do you work with government departments?", a: "Yes, on the same terms as any client: an item list, a nominated officer and a date. Procurement rules vary by department, so agree the record format before the visit." },
+    { q: "Can you collect from Technopark?", a: "Yes. Send the building, floor and access rules with the item list." },
+    { q: "How long does a clearance take to arrange?", a: "The collection is a day. The approval and asset list determine the timeline, and that part sits inside the office." },
+    { q: "Is there a charge?", a: "Outside Ernakulam district a charge may apply, quoted before the trip based on distance and volume." },
+  ],
+  related: [
+    { label: "Government offices", path: "/industries/government/" },
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "EPR and compliance", path: "/epr/" },
+    { label: "IT asset disposal", path: "/itad/" },
+  ],
+  serviceType: "E-waste collection feasibility, Thiruvananthapuram",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,48 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/recycling-centres-near-me/",
+  h1: "Recycling Centres Near Me in Kochi",
+  lede:
+    "What a search for the nearest centre usually returns, what those places actually accept, and when a doorstep collection is the better answer.",
+  answer:
+    "There is no walk-in municipal e-waste counter in Kochi that takes everything: scrap dealers take metal, retailers take small trade-ins, and registered recyclers collect. For households, a doorstep collection across Kochi and Ernakulam district is usually the practical answer, and drop-off is by prior arrangement at the Thrippunithura office.",
+  takeaways: [
+    "Doorstep collection across Kochi and Ernakulam district.",
+    "Drop-off only by prior arrangement — office hours are not a booking.",
+    "Scrap dealers are not recyclers: ask what happens to the drives.",
+    "Businesses need a record, which most walk-in options cannot give.",
+  ],
+  sections: [
+    { h2: "What 'near me' actually returns", body: [
+      "Three kinds of business. Scrap dealers buying metal by weight. Repair shops taking trade-ins. And recyclers with a collection route and documentation.",
+      "The first two are convenient and undocumented; the third is what a disposal record requires. For a single cable, that distinction does not matter. For a laptop, it is the whole question.",
+    ] },
+    { h2: "When a collection beats a trip", body: [
+      "A television, a fridge or a stack of monitors will not fit in a car. A collection handles the weight, the vehicle and the loading, which is why it is the default for anything bulky.",
+    ] },
+    { h2: "If you do want to drop off", body: [
+      "Ask first. The office is in Thrippunithura, and drop-offs are arranged rather than walk-in, because somebody has to receive, count and record what you bring.",
+    ] },
+  ],
+  limitations: [
+    "No walk-in counter without prior arrangement.",
+    "We do not accept general waste, furniture or construction debris.",
+    "Out-of-district drop-offs are not available.",
+  ],
+  faqs: [
+    { q: "Where is the nearest e-waste collection point?", a: "For most of Kochi, at your door — collection runs across the city and Ernakulam district. Drop-off is by arrangement at Thrippunithura." },
+    { q: "Do you accept everything?", a: "Everything electronic, with advance notice for CRT televisions, large appliances and leaking batteries." },
+    { q: "Is there a fee?", a: "Household collection is free for eligible items. Business batches start at ₹499 depending on volume and access." },
+    { q: "Can I bring a single laptop?", a: "Yes, by prior arrangement, or book a pickup if a route is passing your area." },
+  ],
+  related: [
+    { label: "Coverage", path: "/coverage/" },
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+    { label: "Services", path: "/services/" },
+    { label: "What is e-waste", path: "/e-waste/" },
+  ],
+  serviceType: "E-waste collection and drop-off",
+};
+---
+<PageTemplate {...page} />

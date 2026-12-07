@@ -1,0 +1,71 @@
+---
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { BUSINESS } from "../../data/site";
+import { getRoute } from "../../data/routes";
+
+const path = "/privacy/";
+const route = getRoute(path)!;
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Privacy", path }];
+---
+<Layout title={route.title} description={route.description} path={path} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Privacy Policy" lede="What this site collects, where it is stored, and how to get it removed." path="/privacy/" />
+
+  <section>
+    <h2>What is collected</h2>
+    <p>
+      Two forms on this site collect information: the pickup/quote request and the contact enquiry.
+      Both ask for a name, a phone number and a description of what you need. They optionally accept
+      an email address, a pickup address, a preferred date and free-text notes.
+    </p>
+    <p>
+      The server records the page the request came from, the time it was submitted, and the IP
+      address used to rate-limit form spam. No analytics, advertising or tracking scripts are loaded
+      on this site.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why it is collected</h2>
+    <p>
+      Only to respond to the request: to check whether a collection is feasible, to agree a slot, and
+      to keep a record of what was collected and destroyed. Nothing is sold, rented or shared for
+      marketing.
+    </p>
+  </section>
+
+  <section>
+    <h2>Where it is stored</h2>
+    <p>
+      Submissions are stored in this site's own database on its own server, not in a third-party CRM.
+      Access is limited to the operator through a password-protected admin area.
+    </p>
+  </section>
+
+  <section>
+    <h2>How long it is kept</h2>
+    <p>
+      Enquiries are kept for as long as needed to answer them. Collection and destruction records are
+      kept longer, because they are the evidence that a device was handled — for business customers
+      that record may need to survive an audit cycle.
+    </p>
+  </section>
+
+  <section>
+    <h2>Your choices</h2>
+    <p>
+      Ask for your enquiry to be deleted and it will be, unless it is part of a destruction record
+      that has to be retained. Write to{" "}
+      <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> or call{" "}
+      <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a>.
+    </p>
+    <p>
+      Data on devices you hand over is handled under the destruction process described on the{" "}
+      <a href="/data-destruction/">data destruction</a> page, not under this policy.
+    </p>
+  </section>
+
+  <p><small>This page describes how this site is actually built. Have it reviewed before launch.</small></p>
+</Layout>

@@ -1,0 +1,114 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import PriceTable from "../../components/PriceTable.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../../data/site";
+import { getRoute } from "../../data/routes";
+
+const path = "/e-waste-scrap-prices-kochi/";
+const route = getRoute(path)!;
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }, { name: "Scrap prices", path }];
+
+const faqs = [
+  { q: "How much is a used laptop worth in Kochi?", a: "Typically ₹1,500–4,000 for a working device, depending on model, specs, battery health and screen condition. The confirmed figure is set at inspection." },
+  { q: "Do you pay by weight?", a: "No. Weight sets transport cost, not value. Pricing is per device or per component." },
+  { q: "What if I do not accept the price?", a: "The items are recycled at no cost instead. The pickup still happens." },
+  { q: "Are these prices current?", a: "They are the bands published for this service and reviewed periodically. Market movement means the figure at inspection is the one that counts." },
+];
+
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${new URL("/e-waste-scrap-prices-kochi/", SITE_URL)}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/e-waste-scrap-prices-kochi/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Scrap Prices in Kochi" lede="What a device is worth here, in bands, with the four factors that move it up or down — and the
+    reason a per-kilo quote is the wrong question." path="/e-waste-scrap-prices-kochi/" />
+
+  <DirectAnswer>
+    <p>
+      E-waste scrap prices in Kochi run from about ₹150 for a hard drive to ₹25,000 for a server,
+      decided by type, model, condition and whether the device powers on. Bands are indicative; the
+      confirmed figure is set at inspection, and a device that does not work is recycled at no cost
+      rather than bought.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'd like a scrap price for these items — photos attached:" />
+
+  <section>
+    <h2>The bands</h2>
+    <p>Ranges quoted for typical items in working condition. A device at the top of a band is recent, complete and powers on.</p>
+    <PriceTable caption="Indicative buyback bands" />
+  </section>
+
+  <section>
+    <h2>What moves the number</h2>
+    <p>
+      Model and generation decide most of it, then condition, then battery health, then completeness.
+      A business laptop with an SSD holds value long after a consumer model of the same age; a missing
+      drive can halve a server.
+    </p>
+    <p>
+      Weight tells us transport cost, not value — which is why a per-kilo buyer and a per-device
+      recycler quote numbers that do not look like they describe the same object.
+    </p>
+  </section>
+
+  <section>
+    <h2>How to get a figure</h2>
+    <p>
+      Send photos, the model if it is readable, and whether the device powers on. That is enough for a
+      band. The confirmed figure comes at the door, because a photo cannot show a failing keyboard or a
+      battery that holds four minutes of charge. Call{" "}
+      <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or message on{" "}
+      <a href={whatsappLink("Hi, I'd like a scrap price for these items:")}>WhatsApp</a>.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section>
+    <h2>Related</h2>
+    <div class="link-row">
+      <a href="/scrap-price/">Full price list</a>
+      <a href="/sell-electronics/">Sell electronics</a>
+      <a href="/electronic-scrap-buyers/">Scrap buyers</a>
+      <a href="/pricing/">Pickup pricing</a>
+    </div>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

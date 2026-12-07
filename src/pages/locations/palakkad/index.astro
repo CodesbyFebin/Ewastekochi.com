@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/palakkad/",
+  h1: "E-Waste Collection in Palakkad",
+  lede:
+    "Palakkad's load is industrial and institutional rather than residential — plant electronics, factory offices and school labs, often heavy and often awkward.",
+  answer:
+    "E-waste collection in Palakkad is a feasibility check. Industrial units, factory offices and institutions with a batch of equipment are the workable jobs; units are disconnected by your team first, weight and access are agreed in advance, and household loads need pooling at one address.",
+  takeaways: [
+    "Industrial and institutional batches are the realistic case.",
+    "Plant equipment must be de-energised and disconnected before collection.",
+    "Weight and access decide the vehicle — state both up front.",
+    "Drives from control units and office PCs need a destruction method.",
+  ],
+  sections: [
+    { h2: "Industrial electronics are not office electronics",
+      body: [
+        "A factory retires drives, control units, panels, HMIs and weighing terminals alongside ordinary office PCs. The office equipment is straightforward; the plant equipment is heavy, wired into machines, and sometimes the only copy of a machine's configuration.",
+        "Back up configuration before a unit leaves if the machine stays in service. If it is being retired, the storage is wiped or destroyed and recorded.",
+      ] },
+    { h2: "Safety comes before the visit",
+      body: [
+        "Nothing is disconnected by the collection team. Panels are isolated under the plant's own permit system and units are off the machine before handover. Capacitors that hold charge and lithium cells in handhelds both need to be identified in advance.",
+      ] },
+    { h2: "Schools and institutions",
+      body: [
+        "Palakkad has a large number of schools and colleges. Lab clearances are predictable and suit a planned trip — send the machine count and the date the room must be empty.",
+      ] },
+  ],
+  limitations: [
+    "We do not de-energise, disconnect or dismantle installed equipment.",
+    "We do not handle machinery, motors or structural steel.",
+    "Hazardous process waste and chemical residues are outside scope.",
+  ],
+  faqs: [
+    { q: "Can you collect from a factory?", a: "Yes, once the equipment is de-energised and removed by your team. State the heaviest item and how a vehicle reaches the loading point." },
+    { q: "Do you take control panels?", a: "Panels that have been removed and made safe, yes. We do not disconnect them." },
+    { q: "Is there a charge?", a: "Outside Ernakulam district a charge may apply, quoted before the trip based on distance, weight and volume." },
+    { q: "What about the configuration on a drive?", a: "Back it up before the unit leaves if the machine stays in use. If it is retired, the storage is destroyed or sanitised and the record says which." },
+  ],
+  related: [
+    { label: "Factories", path: "/industries/factories/" },
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Bulk pickup", path: "/bulk-e-waste-pickup/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+  ],
+  serviceType: "E-waste collection feasibility, Palakkad",
+};
+---
+<PageTemplate {...page} />

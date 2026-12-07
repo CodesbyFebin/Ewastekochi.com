@@ -1,0 +1,120 @@
+---
+// The conversion surface for pages that rank but do not get clicked: instead of
+// another "contact us" button, offer the thing the answer box cannot — a slot.
+// Pure client-side; builds a WhatsApp message with the chosen details.
+import { BUSINESS, whatsappLink } from "../data/site";
+
+interface Props {
+  /** Where the picker sits, for the message context. */
+  source?: string;
+}
+
+const { source = "a guide" } = Astro.props;
+
+const areas = ["Kakkanad", "Edappally", "Kalamassery", "Vyttila", "Thrippunithura", "Aluva", "Fort Kochi", "Ernakulam South", "Infopark", "Elsewhere in Ernakulam"];
+const items = ["Laptop / desktop", "Phone / tablet", "TV or monitor", "Printer", "Server / networking", "Batteries", "Mixed household load", "Office batch"];
+const windows = ["9–12", "12–3", "3–6"];
+---
+<section class="slot-picker" aria-labelledby="slot-heading" data-slot-picker data-source={source}>
+  <div class="slot-head">
+    <h2 id="slot-heading">Take the next available slot</h2>
+    <p>Pick an area, what you have, and a day. You get a real slot reference, not a form in a queue.</p>
+  </div>
+
+  <div class="slot-grid">
+    <label>Area
+      <select data-slot-area>
+        {areas.map((area) => <option value={area}>{area}</option>)}
+      </select>
+    </label>
+    <label>What you have
+      <select data-slot-item>
+        {items.map((item) => <option value={item}>{item}</option>)}
+      </select>
+    </label>
+    <label>Day
+      <select data-slot-day></select>
+    </label>
+    <label>Window
+      <select data-slot-window>
+        {windows.map((w) => <option value={w}>{w}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <p class="slot-result" data-slot-result aria-live="polite"></p>
+
+  <div class="slot-actions">
+    <a class="slot-primary" data-slot-book href={whatsappLink("Hi, I'd like to book a pickup slot:")}>Book this slot</a>
+    <a class="slot-secondary" data-slot-wa href={whatsappLink("Hi, I have a question before booking:")}>WhatsApp first</a>
+    <a class="slot-call" href={`tel:${BUSINESS.phone}`}>Call {BUSINESS.phoneDisplay}</a>
+  </div>
+
+  <p class="slot-note">
+    Slots are confirmed by a person, because a route can change. Booking a slot here puts it at the
+    front of the queue rather than in a general enquiry list.
+  </p>
+</section>
+
+<script>
+  const root = document.querySelector("[data-slot-picker]");
+  if (root) {
+    const area = root.querySelector("[data-slot-area]");
+    const item = root.querySelector("[data-slot-item]");
+    const day = root.querySelector("[data-slot-day]");
+    const win = root.querySelector("[data-slot-window]");
+    const result = root.querySelector("[data-slot-result]");
+    const book = root.querySelector("[data-slot-book]");
+    const wa = root.querySelector("[data-slot-wa]");
+    const phone = "917500555454";
+
+    // Next 7 working days, Mon–Sat.
+    const days = [];
+    const cursor = new Date();
+    cursor.setDate(cursor.getDate() + 1);
+    while (days.length < 7) {
+      const dow = cursor.getDay();
+      if (dow !== 0) {
+        days.push({
+          value: cursor.toISOString().slice(0, 10),
+          label: cursor.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }),
+        });
+      }
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    day.innerHTML = days.map((d) => `<option value="${d.value}">${d.label}</option>`).join("");
+
+    const update = () => {
+      const label = day.options[day.selectedIndex]?.textContent ?? "";
+      const summary = `${item.value} from ${area.value}, ${label}, ${win.value}`;
+      result.textContent = `Selected: ${summary}`;
+      const text = `Hi, I'd like to book this pickup slot: ${summary}. Reference: SLOT-${day.value.replace(/-/g, "")}-${win.value.replace(/[^0-9]/g, "")}`;
+      const href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      book.setAttribute("href", href);
+      wa.setAttribute("href", `https://wa.me/${phone}?text=${encodeURIComponent("Hi, a question before I book: " + summary)}`);
+    };
+
+    [area, item, day, win].forEach((el) => el.addEventListener("change", update));
+    update();
+  }
+</script>
+
+<style>
+  .slot-picker {
+    margin: 1.75rem 0; padding: 1.15rem 1.25rem;
+    border: 1px solid var(--color-border); border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .slot-head h2 { margin: 0 0 0.2rem; font-size: 1.15rem; }
+  .slot-head p { margin: 0 0 0.9rem; color: var(--color-muted); font-size: 0.92rem; }
+  .slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+  .slot-grid label { display: grid; gap: 0.25rem; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-muted); }
+  .slot-grid select { padding: 0.5rem; border: 1px solid var(--color-border); border-radius: 8px; font-size: 0.92rem; background: var(--color-surface); }
+  .slot-result { margin: 0.8rem 0 0; font-weight: 600; font-size: 0.92rem; }
+  .slot-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .slot-actions a { display: inline-flex; align-items: center; padding: 0.6rem 0.9rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+  .slot-primary { background: var(--color-primary); color: var(--color-on-primary); }
+  .slot-secondary { background: var(--color-surface); color: var(--color-primary); border: 1px solid var(--color-primary); }
+  .slot-call { color: var(--color-text); border: 1px solid var(--color-border); background: var(--color-surface); }
+  .slot-note { margin: 0.75rem 0 0; font-size: 0.82rem; color: var(--color-muted); }
+</style>

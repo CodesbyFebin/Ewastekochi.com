@@ -1,0 +1,64 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/battery-recycling/",
+  h1: "Where to Recycle Batteries in Kochi",
+  lede:
+    "Batteries are the one item in e-waste that can start a fire in the back of a van. They are collected, but never mixed in with the rest of the load.",
+  answer:
+    "To recycle batteries in Kochi, hand UPS, inverter, laptop, phone and lithium cells to a collector who separates them from general e-waste. Pickup covers Kochi and Ernakulam district, swollen or leaking cells must be flagged before collection, and lead-acid and lithium units follow different handling routes.",
+  takeaways: [
+    "UPS, inverter, laptop, phone and power-bank batteries are all collected.",
+    "Swollen, punctured or leaking cells need advance notice — never pack them with other items.",
+    "Lead-acid and lithium are different streams with different handling.",
+    "Tape the terminals on loose cells before transport.",
+  ],
+  sections: [
+    {
+      h2: "Which batteries we take",
+      body: [
+        "UPS and inverter batteries (lead-acid), laptop and phone batteries (lithium-ion), power banks, tool batteries, and the small sealed cells inside devices. Vehicle batteries and industrial banks are a different stream — ask before loading them.",
+      ],
+    },
+    {
+      h2: "Why swollen cells are a different job",
+      body: [
+        "A swollen lithium cell has already started the reaction that ends in a fire. It cannot be packed with other batteries, it cannot sit in a warm vehicle, and it should not be handled by someone who does not know what it is.",
+        "Tell us before collection: how many, what device they came from, and whether any are leaking. That changes the plan — sometimes to a same-day collection, sometimes to advice to keep it isolated and outdoors until pickup.",
+      ],
+    },
+    {
+      h2: "What happens to them",
+      body: [
+        "Lead-acid units go to a lead recovery route; lithium cells are discharged, sorted and sent to a processor that handles them. Neither is landfilled, and neither is mixed into the metals stream where a punctured cell could ignite.",
+      ],
+    },
+    {
+      h2: "Households and offices",
+      body: [
+        "A household usually has one or two inverter batteries and a handful of smaller cells — a single visit covers it. An office with a UPS bank has a weight and access problem: tell us the count, the size and whether the battery room is on the ground floor.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not accept leaking or venting cells without prior arrangement.",
+    "We do not handle vehicle batteries or large industrial battery banks as standard.",
+    "We do not repair or recondition batteries.",
+  ],
+  faqs: [
+    { q: "Can I put batteries in the bin?", a: "No. A lithium cell in household waste is a fire risk in the collection vehicle and in the sorting plant, and the metals are lost. Lead-acid units leak if they are crushed." },
+    { q: "Do you collect a single inverter battery?", a: "Yes, as part of a household pickup. It is heavy — tell us the size and whether there are stairs, so the visit is planned for it." },
+    { q: "How should I store batteries before pickup?", a: "Cool, dry, away from anything flammable, and with the terminals taped on loose cells. Swollen cells go outside, on a non-flammable surface, away from the house." },
+    { q: "Are phone batteries worth anything?", a: "Not individually. The value sits in the metals recovered at scale, which is why they are collected as a stream rather than bought one at a time." },
+  ],
+  related: [
+    { label: "E-waste recycling", path: "/recycling/" },
+    { label: "What happens to the material", path: "/sustainability/" },
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+    { label: "Computer recycling", path: "/computer-recycling/" },
+  ],
+  serviceType: "Battery recycling and safe handling",
+};
+---
+<PageTemplate {...page} />

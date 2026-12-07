@@ -1,0 +1,104 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../lib/auth";
+import { listBookings, listLeads, pipelineMetrics, listSchedules } from "../../lib/db";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const pipeline = pipelineMetrics();
+const pending = listSchedules("proposed").slice(0, 5);
+const bookings = listBookings(50);
+const leads = listLeads({ limit: 50 });
+const statuses = ["new", "contacted", "scheduled", "done", "spam"];
+---
+<AdminLayout title="Leads & bookings">
+  <h1>Leads &amp; bookings</h1>
+
+  <div class="cards">
+    <div class="card"><b>{pipeline.total}</b> leads in the pipeline</div>
+    <div class="card"><b>{pipeline.pendingApprovals}</b> pickups awaiting your approval</div>
+    <div class="card"><b>{pipeline.slaBreaches}</b> past SLA</div>
+    <div class="card"><b>{pipeline.openCallbacks}</b> callbacks due</div>
+  </div>
+
+  <p><a href="/admin/leads/">Open the lead board</a> · <a href="/admin/approvals/">Approve pickups</a> · <a href="/admin/agents/">Crew</a></p>
+
+  {pending.length > 0 && (
+    <>
+      <h2>Waiting for approval</h2>
+      <table>
+        <thead><tr><th>Lead</th><th>Customer</th><th>Slot</th></tr></thead>
+        <tbody>
+          {pending.map((row) => (
+            <tr>
+              <td><a href={`/admin/leads/${row.lead_id}/`}>{row.lead_ref}</a></td>
+              <td>{row.lead_name ?? "—"} · {row.phone ?? "—"}</td>
+              <td>{row.slot_date} · {row.slot_window}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  <h2>Pickup / quote requests</h2>
+  {bookings.length === 0 ? (
+    <p class="muted">No bookings yet. Submit the form on any service page to see one here.</p>
+  ) : (
+    <table>
+      <thead>
+        <tr><th>Ref</th><th>When</th><th>Contact</th><th>Items</th><th>Source</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {bookings.map((row) => (
+          <tr>
+            <td><strong>{row.reference}</strong></td>
+            <td>{row.created_at}</td>
+            <td>
+              {row.name}<br />
+              <a href={`tel:${row.phone}`}>{row.phone}</a><br />
+              <span class="muted">{row.city}</span>
+            </td>
+            <td>
+              {row.items}
+              {row.address && <><br /><span class="muted">{row.address}</span></>}
+              {row.notes && <><br /><span class="muted">{row.notes}</span></>}
+              {row.preferred_date && <><br /><span class="muted">Preferred: {row.preferred_date}</span></>}
+            </td>
+            <td><span class="muted">{row.source_path ?? "—"}</span></td>
+            <td>
+              <span class="pill">{row.status}</span>
+              <form class="inline" method="post" action="/api/admin/bookings/">
+                <input type="hidden" name="id" value={row.id} />
+                <select name="status">
+                  {statuses.map((status) => <option value={status} selected={status === row.status}>{status}</option>)}
+                </select>
+                <button type="submit" class="ghost">Save</button>
+              </form>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+
+  <h2>Other enquiries</h2>
+  {leads.length === 0 ? (
+    <p class="muted">No enquiries yet.</p>
+  ) : (
+    <table>
+      <thead><tr><th>When</th><th>Contact</th><th>Message</th><th>Source</th></tr></thead>
+      <tbody>
+        {leads.map((row) => (
+          <tr>
+            <td>{row.created_at}</td>
+            <td>{row.name}<br /><a href={`tel:${row.phone}`}>{row.phone}</a>{row.email && <><br /><span class="muted">{row.email}</span></>}</td>
+            <td>{row.message}</td>
+            <td><span class="muted">{row.source_path ?? "—"}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</AdminLayout>

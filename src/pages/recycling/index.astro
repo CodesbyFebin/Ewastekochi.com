@@ -1,0 +1,66 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/recycling/",
+  h1: "Where to Recycle Old Electronics in Kochi",
+  lede:
+    "The short answer: not in the bin, not in the scrap bag, and not with the cable guy who pays by weight. Here is what actually happens to a device in Kochi and how to hand it over.",
+  answer:
+    "To recycle old electronics in Kochi, hand them to a collector who separates storage before dismantling: laptops, phones, printers, TVs and batteries all go, doorstep pickup is free for eligible households in Kochi and Ernakulam, and anything with a drive gets a destruction method agreed before it leaves your hands.",
+  takeaways: [
+    "Free doorstep pickup across Kochi and Ernakulam district for eligible household items.",
+    "Data-bearing devices are separated and destroyed before anything is resold or shredded.",
+    "Batteries and CRT televisions need separate handling and advance notice.",
+    "You can ask for a record of what happened to the device.",
+  ],
+  sections: [
+    {
+      h2: "What counts as recyclable electronics",
+      body: [
+        "Laptops, desktops, monitors, printers, scanners, phones, tablets, routers, switches, set-top boxes, UPS units, cables, chargers, small appliances and televisions. If it has a plug, a battery or a circuit board, it belongs in this stream rather than in household waste.",
+        "The exceptions are the things people assume are fine: broken CRT televisions need transport planning, swollen batteries need to be flagged before collection, and anything leaking should not be packed with other items.",
+      ],
+    },
+    {
+      h2: "Why the bin is the worst option",
+      body: [
+        "A laptop in general waste ends up in a landfill or a waste-to-energy plant, and the lithium, lead and brominated flame retardants go with it. The metals that could have been recovered — copper, aluminium, gold in the connectors — are lost in the same trip.",
+        "The informal route is not much better. A scrap buyer who pays by weight is buying metal, and the storage, the battery and the plastics are somebody else's problem after that. That is the part that matters if the device held your data.",
+      ],
+    },
+    {
+      h2: "How to hand it over",
+      body: [
+        "Send an item list, your area and a photo or two on WhatsApp. The team confirms whether the items can go in one visit, then agrees a slot. Items are counted at the doorstep and, where the device has storage, the destruction method is agreed before it leaves your hands.",
+        "For a single small item, pickup usually combines with a nearby route rather than a dedicated trip, which is why timing depends on where the vehicle already is.",
+      ],
+    },
+    {
+      h2: "What happens afterwards",
+      body: [
+        "Devices are sorted by type and data status, dismantled into fractions, and routed: boards to a refiner, metals and plastics to their own streams, batteries handled separately. Working devices can be refurbished and resold, which is where a buyback value comes from.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not accept leaking batteries without prior notice.",
+    "We do not recover data or repair devices for continued use.",
+    "CRT televisions and large appliances need two to three working days' notice.",
+  ],
+  faqs: [
+    { q: "Is e-waste recycling free in Kochi?", a: "Doorstep collection is free for eligible household items in Kochi and Ernakulam district. Out-of-district collection may carry a charge based on distance and volume, quoted before the visit." },
+    { q: "Where can I recycle batteries?", a: "Battery recycling is handled separately from general e-waste. UPS, inverter, laptop and phone batteries are collected, and lithium cells must not be mixed into a bag of cables." },
+    { q: "Can I recycle a TV?", a: "Yes — LED, LCD and older CRT sets. CRT units are heavy and fragile, so give advance notice and expect a different transport plan." },
+    { q: "What if the device no longer works?", a: "It is still collected and routed for material recovery. It simply will not earn a buyback quote, which only applies to devices that still power on." },
+  ],
+  related: [
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+    { label: "Battery recycling", path: "/battery-recycling/" },
+    { label: "TV recycling", path: "/tv-recycling-kochi/" },
+    { label: "Sell instead of recycle", path: "/sell-electronics/" },
+  ],
+  serviceType: "E-waste recycling",
+};
+---
+<PageTemplate {...page} />

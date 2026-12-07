@@ -1,0 +1,52 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/kakkanad/",
+  h1: "E-Waste Collection in Kakkanad",
+  lede:
+    "Kakkanad is the densest IT address in Kochi, which makes it the one place where a collection is more often a floor of laptops than a single television.",
+  answer:
+    "E-waste collection in Kakkanad covers homes, IT offices and apartment blocks around Infopark and SmartCity. Office batches are collected with gate passes and service lifts arranged in advance, laptops are wiped or destroyed per device, and households can book a free doorstep pickup inside the standard Kochi coverage area.",
+  takeaways: [
+    "Inside standard coverage — no feasibility check needed.",
+    "Office buildings need a gate pass and lift booking before the visit.",
+    "MDM release before pickup saves a second trip.",
+    "Apartment drives work best with one coordinator and one address.",
+  ],
+  sections: [
+    { h2: "Two very different jobs in one area",
+      body: [
+        "The first is the IT office: a refresh cycle, twenty to eighty devices, an asset register and a security desk. The second is the household: a laptop, a phone, an inverter battery and a television that has been in a spare room since Onam.",
+        "They need different planning. The office needs a maintenance window and a serial list; the household needs a slot that fits a route and a five-minute handover.",
+      ] },
+    { h2: "Access is the whole job in the park",
+      body: [
+        "Buildings around Infopark and SmartCity each have their own rules: gate pass for the vehicle, a nominated escort, a service lift booking, a loading point that is not the main entrance. Miss one and the van waits at the gate while a security desk makes calls.",
+        "Tell us the building, the floor, the lift dimensions if the batch is bulky, and who will meet the vehicle.",
+      ] },
+    { h2: "Apartment and residential blocks",
+      body: [
+        "A residents' association can book one collection for the whole building if each household's items are counted separately at handover. One coordinator, one date, one list — that is the difference between a collection and an unattended pile in the lobby.",
+      ] },
+  ],
+  limitations: [
+    "We do not enter a building without a gate pass and an escort.",
+    "We do not remove installed equipment or cabling in walls.",
+    "Batteries and CRT televisions need advance notice.",
+  ],
+  faqs: [
+    { q: "Do you collect from Infopark buildings?", a: "Yes. The building's access rules decide the plan: gate pass, escort, service lift and loading point. Send those details with the item list." },
+    { q: "Is pickup free in Kakkanad?", a: "Household collection is free for eligible items. Office batches are priced from ₹499 depending on volume and access." },
+    { q: "Can an apartment association book one pickup?", a: "Yes, with one coordinator and a per-household count. Combined lists are impossible to reconcile later." },
+    { q: "How quickly can an office batch be collected?", a: "Two to three working days for planning. A single floor is normally one visit." },
+  ],
+  related: [
+    { label: "Infopark collection", path: "/locations/infopark-kochi/" },
+    { label: "IT companies", path: "/industries/it-companies/" },
+    { label: "Office pickup", path: "/office-e-waste-pickup/" },
+    { label: "Coverage", path: "/coverage/" },
+  ],
+  serviceType: "E-waste collection in Kakkanad",
+};
+---
+<PageTemplate {...page} />

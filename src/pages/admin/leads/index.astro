@@ -1,0 +1,66 @@
+---
+export const prerender = false;
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../../lib/auth";
+import { listLeads } from "../../../lib/db";
+import { POLICY, completeness, type LeadState } from "../../../lib/ops";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const status = Astro.url.searchParams.get("status") ?? "";
+const q = Astro.url.searchParams.get("q") ?? "";
+const leads = listLeads({ status: status || undefined, q: q || undefined, limit: 200 });
+
+const states: LeadState[] = ["new", "qualifying", "needs_info", "qualified", "schedule_proposed", "approved", "scheduled", "reschedule_requested", "callback_due", "unresponsive", "escalated", "collected", "closed_won", "rejected"];
+const overdue = (nextAt: string | null) => Boolean(nextAt && new Date(nextAt.replace(" ", "T") + "Z") < new Date());
+---
+<AdminLayout title="Leads">
+  <h1>Leads</h1>
+
+  <form method="get" class="filters">
+    <input type="text" name="q" value={q} placeholder="search name, phone, ref, area, items" />
+    <select name="status">
+      <option value="">All states</option>
+      {states.map((state) => <option value={state} selected={state === status}>{state}</option>)}
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+
+  <p class="muted">{leads.length} lead(s). Owner and deadline come from the state policy; anything past its deadline is highlighted.</p>
+
+  {leads.length === 0 ? (
+    <p class="muted">No leads yet. Open the chat widget on the site and run through it, or POST to /api/chat/.</p>
+  ) : (
+    <table>
+      <thead>
+        <tr><th>Ref</th><th>Customer</th><th>Items</th><th>State</th><th>Owner</th><th>Next action</th><th>Fill</th></tr>
+      </thead>
+      <tbody>
+        {leads.map((lead) => (
+          <tr>
+            <td><a href={`/admin/leads/${lead.id}/`}>{lead.ref}</a><br /><span class="muted">{lead.channel}</span></td>
+            <td>
+              {lead.name ?? <em>no name</em>}<br />
+              <a href={`tel:${lead.phone ?? ""}`}>{lead.phone ?? "—"}</a><br />
+              <span class="muted">{lead.area ?? "no area"}</span>
+            </td>
+            <td>{lead.items_summary ?? <em>missing</em>}</td>
+            <td><span class="pill">{lead.status}</span></td>
+            <td><span class="muted">{POLICY[lead.status as LeadState]?.owner ?? lead.owner_agent}</span></td>
+            <td class={overdue(lead.next_action_at) ? "late" : ""}>
+              {lead.next_action ?? "—"}<br />
+              <span class="muted">{lead.next_action_at ?? ""}</span>
+            </td>
+            <td>{completeness(lead).score}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+
+  <style>
+    .filters { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .filters input, .filters select { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; }
+    .late { color: #b3261e; font-weight: 700; }
+  </style>
+</AdminLayout>

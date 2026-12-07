@@ -1,0 +1,48 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/sell-old-tv/",
+  h1: "Sell or Scrap an Old TV in Kochi",
+  lede:
+    "A working television is worth something; a broken one is worth its copper and its board, and neither is worth a per-kilo price.",
+  answer:
+    "Selling an old TV in Kochi depends entirely on whether it works: a working LED or LCD set can carry a small buyback value, a cracked or dead panel cannot, and a CRT is scrap value only. Send photos and the screen size, and the figure is confirmed at inspection rather than quoted over the phone.",
+  takeaways: [
+    "Working LED/LCD sets have a small resale value; cracked panels do not.",
+    "CRT televisions are scrap value only — copper yoke and wiring.",
+    "Screen size and condition decide more than the brand.",
+    "A declined price still gets a free pickup and proper recycling.",
+  ],
+  sections: [
+    { h2: "What makes a TV sellable", body: [
+      "It powers on, the panel is unmarked, the remote and stand are present. Recent smart models hold a little more; a five-year-old budget set holds almost nothing.",
+      "A cracked panel ends the conversation: the replacement part costs more than the television is worth, so it becomes recycling.",
+    ] },
+    { h2: "What a CRT is worth", body: [
+      "The copper yoke and the wiring, minus the cost of handling leaded glass. In practice that is close to zero, and often a cost rather than a value — which is why CRT collection is a service, not a purchase.",
+    ] },
+    { h2: "How to get a figure", body: [
+      "Send the screen size, the type (LED, LCD, plasma, CRT), whether it powers on, and photos of the screen with it switched on. That is enough for an indicative number; the confirmed one comes at the door.",
+    ] },
+  ],
+  limitations: [
+    "No firm price before inspection.",
+    "Cracked panels and dead boards are recycling, not buyback.",
+    "We do not repair televisions.",
+  ],
+  faqs: [
+    { q: "Can I sell a broken TV?", a: "As scrap, rarely — the value is in the copper and the board, and it is small. It is usually better to recycle it at no cost than to take a token amount." },
+    { q: "Where can I sell an old CRT TV?", a: "Realistically, nowhere at a meaningful price. CRT sets are collected for recycling, with the tube handled as leaded glass." },
+    { q: "Do you collect from home?", a: "Yes, across Kochi and Ernakulam district. CRT sets need two to three working days' notice." },
+    { q: "What if I do not accept the offer?", a: "The television is recycled instead, at no cost, and the pickup still happens." },
+  ],
+  related: [
+    { label: "Old TV scrap value", path: "/old-tv-scrap-value/" },
+    { label: "How to dispose of an old TV", path: "/disposal/old-tv/" },
+    { label: "TV recycling service", path: "/tv-recycling-kochi/" },
+    { label: "Scrap price list", path: "/scrap-price/" },
+  ],
+  serviceType: "Old TV buyback and scrap",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,75 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/best/",
+  h1: "How to Vet an E-Waste Recycler in Kochi",
+  lede:
+    "Every recycler in Kerala calls itself the best. This page is the checklist we would want you to use on us — because the useful question is not who claims the most, it is who can show you the paperwork.",
+  answer:
+    "To vet an e-waste recycler in Kochi, ask for five things: the authorisation to handle e-waste, the destination of each material fraction, the destruction method and its record, the chain-of-custody documents, and the name of the person accountable for a specific serial number. Claims without documents are marketing.",
+  takeaways: [
+    "Ask what happens to each fraction after dismantling, not just whether recycling happens.",
+    "A certificate of destruction should name serials, not a batch description.",
+    "Verify any authorisation number on the CPCB portal rather than trusting a logo.",
+    "A recycler who declines a job outside their area is more credible than one who accepts everything.",
+    "We do not claim certifications we do not hold, and we say so on every page.",
+  ],
+  sections: [
+    {
+      h2: "The five documents that matter",
+      body: [
+        "These are the artefacts that survive an audit. If a recycler cannot produce them for a previous job, they will not produce them for yours.",
+      ],
+      bullets: [
+        "Authorisation to collect and process e-waste, with a number you can verify.",
+        "A sample inventory showing serial-level capture for a past batch.",
+        "A sample destruction record naming the method used per device.",
+        "A transfer or handover receipt with both signatures and a date.",
+        "A named contact who owns the batch if something goes wrong.",
+      ],
+    },
+    {
+      h2: "What 'certified' should mean",
+      body: [
+        "Certification gets used loosely in this market. A CPCB authorisation number, an ISO certificate and a membership of a recycling association are three different things with three different scopes, and one does not imply the others.",
+        "The practical test: ask which body issued it, for which activity, and whether it can be checked independently. If the answer is a logo on a website, treat it as decoration.",
+      ],
+    },
+    {
+      h2: "Red flags worth acting on",
+      body: [
+        "A recycler who quotes a firm price for a device they have not seen, accepts material from outside their stated service area without a word about feasibility, or offers to 'take the drives out for you' without paperwork is telling you how they operate.",
+        "The other common one is refusing to put anything in writing. A WhatsApp message naming the items and the method is enough to start; refusal to send even that is a decision-maker problem.",
+      ],
+    },
+    {
+      h2: "What we claim about ourselves",
+      body: [
+        "We collect and recycle across Kochi and Ernakulam district, we document what we receive, and we destroy data-bearing devices by an agreed method. We do not publish certification badges we cannot back with a document, and we do not claim a national network we do not operate.",
+        "If you need a specific certificate for a tender or an audit, ask before the job. We will tell you whether we hold it, and if we do not, we will say so rather than lose the work quietly.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not publish certification claims we cannot evidence — ask and we will tell you what we hold.",
+    "We do not collect outside Kochi and Ernakulam district as standard; outlying districts are feasibility checks.",
+    "This page is a buyer's guide, not a legal opinion on what your audit requires.",
+  ],
+  faqs: [
+    { q: "How do I verify a CPCB authorisation number?", a: "Check it on the CPCB portal rather than on the recycler's website. A number that cannot be found there is worth questioning, and the portal is the source of truth for the category the holder is authorised in." },
+    { q: "Is ISO certification required to recycle e-waste in India?", a: "No. The regulatory requirement is authorisation under the e-waste rules; ISO is a management-system certification that some buyers require contractually. Useful, but not the same thing." },
+    { q: "What should a certificate of destruction contain?", a: "The device serials, the method used per device, the date, and the identity of the party that performed it. A certificate that says only 'X kg of e-waste destroyed' cannot be reconciled against an asset register." },
+    { q: "Why won't you quote a price before seeing the device?", a: "Because the price depends on model, condition and whether it powers on. A number given before inspection is either a guess or a number designed to be renegotiated at the doorstep." },
+  ],
+  related: [
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "How the process works", path: "/process/" },
+    { label: "IT asset disposal", path: "/it-asset-disposal/" },
+    { label: "EPR and compliance", path: "/epr/" },
+  ],
+  serviceType: "E-waste recycler vetting guidance",
+  showBooking: false,
+};
+---
+<PageTemplate {...page} />

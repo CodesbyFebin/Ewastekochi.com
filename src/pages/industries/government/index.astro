@@ -1,0 +1,60 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/government/",
+  h1: "Government Office E-Waste Disposal in Kochi",
+  lede:
+    "Public sector disposal runs on paperwork and approval chains. The recycling is the easy part; the file is what decides whether it happens this quarter.",
+  answer:
+    "Government e-waste disposal in Kochi is planned around the approval chain: a serial-level asset list, a nominated officer to release the items, collection against that list, and a disposal record that can be filed with the write-off. Public sector offices are bulk consumers under the e-waste rules, so channel and record evidence matters as much as the collection.",
+  takeaways: [
+    "The asset list and the approval come before the vehicle, every time.",
+    "A nominated officer must be present to release and sign for the items.",
+    "Bulk consumers need evidence that e-waste went to a registered channel.",
+    "Serials that cannot be read are recorded as unreadable, not omitted.",
+  ],
+  sections: [
+    {
+      h2: "The file that makes it happen",
+      body: [
+        "A government clearance needs an item list with serials, a write-off or condemnation approval, a nominated officer, and a record of what happened to the equipment. Without the approval, a collection team arriving on site is simply turned away.",
+        "The list is the part that takes longest. Offices that maintain an asset register move quickly; offices that do not need a physical count first, which is a different job.",
+      ],
+    },
+    {
+      h2: "Records for a bulk consumer",
+      body: [
+        "Under the e-waste rules, bulk consumers channel their e-waste to registered recyclers and keep records of it. That makes the inventory and disposal record the deliverable, not the pickup.",
+        "For data-bearing equipment — office PCs, printers, recorders — the destruction record should name the method per device so the file answers a question later without a follow-up letter.",
+      ],
+    },
+    {
+      h2: "Practical constraints on site",
+      body: [
+        "Government buildings usually have gate formalities, restricted loading hours and a store room that has to be cleared in a defined window. All three are solved by a site visit before the collection date, not on the day.",
+        "Old equipment in store rooms is often mixed with furniture and files. Separating electronics from the rest is a task for the office, and it is the most common reason a scheduled collection is abandoned halfway.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not participate in tenders or provide bid documentation.",
+    "We cannot collect without an authorised officer present and an approved item list.",
+    "We do not clear furniture, files or general waste.",
+  ],
+  faqs: [
+    { q: "Do you work with government departments?", a: "Yes, on the same terms as any other client: an item list, a nominated officer and a collection date. Procurement rules vary by department, so the first step is usually a conversation about what the file requires." },
+    { q: "Can you provide a disposal certificate for the file?", a: "Yes — an inventory of what was received and a destruction record for data-bearing devices. Whether it satisfies a particular department's format is a question for the officer handling the write-off, so agree the format before collection." },
+    { q: "How long does a clearance take?", a: "The collection is a day. The approval and the asset list are what determine the timeline, and that part is inside the office, not with us." },
+    { q: "Do you handle e-waste from public sector undertakings?", a: "The same process applies. PSUs often have their own vendor registration requirements, which are worth raising at the first conversation rather than at the gate." },
+  ],
+  related: [
+    { label: "Corporate collection", path: "/corporate/" },
+    { label: "EPR and compliance", path: "/epr/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Bulk pickup", path: "/bulk-e-waste-pickup/" },
+  ],
+  serviceType: "Government and public sector e-waste disposal",
+};
+---
+<PageTemplate {...page} />

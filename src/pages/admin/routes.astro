@@ -1,0 +1,75 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../lib/auth";
+import { getOverrides } from "../../lib/db";
+import { ROUTES } from "../../data/routes";
+import { loadWiki } from "../../lib/wiki";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const overrides = getOverrides();
+const wiki = loadWiki();
+const rows = ROUTES.map((route) => {
+  const override = overrides.get(route.path);
+  return {
+    path: route.path,
+    type: route.type,
+    group: route.sitemapGroup,
+    priority: override?.priority ?? route.priority,
+    indexable: override ? override.indexable === 1 : route.indexable !== false,
+    overridden: Boolean(override),
+  };
+});
+---
+<AdminLayout title="Routes">
+  <h1>Route registry</h1>
+  <p class="muted">The sitemap and llms.txt are generated as static files at build time. Changes here are stored immediately and appear in this board, but reach the sitemap on the next build.</p>
+  <p class="muted">
+    {rows.length} registered routes. Overrides are stored in SQLite and applied immediately to
+    sitemaps, content-index.json and llms.txt. Pages themselves are prerendered HTML, so a rebuild
+    is needed for a noindex tag to change in the static output.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Path</th><th>Type</th><th>Group</th><th>Priority</th><th>Indexable</th><th>Update</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <td><a href={row.path} target="_blank" rel="noopener">{row.path}</a></td>
+          <td><span class="muted">{row.type}</span></td>
+          <td><span class="muted">{row.group}</span></td>
+          <td>
+            <form class="inline" method="post" action="/api/admin/routes/">
+              <input type="hidden" name="path" value={row.path} />
+              <input type="number" name="priority" step="0.1" min="0" max="1" value={row.priority} style="width:5.5rem" />
+              <label><input type="checkbox" name="indexable" checked={row.indexable} /> index</label>
+              <button type="submit" class="ghost">Save</button>
+            </form>
+          </td>
+          <td>{row.indexable ? "yes" : "no"}{row.overridden && <span class="pill"> override</span>}</td>
+          <td>
+            {row.overridden ? (
+              <form class="inline" method="post" action="/api/admin/routes/">
+                <input type="hidden" name="path" value={row.path} />
+                <input type="hidden" name="action" value="reset" />
+                <button type="submit" class="ghost">Reset</button>
+              </form>
+            ) : (
+              <span class="muted">—</span>
+            )}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Wiki content gate</h2>
+  <p class="muted">
+    {wiki.published.length} articles published · {wiki.skipped.length} files withheld
+    (unfilled placeholders or under 300 words). Withheld files stay in content/wiki and are never
+    listed in any sitemap.
+  </p>
+</AdminLayout>

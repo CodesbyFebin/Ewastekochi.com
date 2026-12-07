@@ -1,0 +1,67 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/factories/",
+  h1: "Factory & Industrial E-Waste Disposal in Kochi",
+  lede:
+    "Plant electronics fail the usual assumptions: they are heavy, they are wired into machines, and half of them are not IT at all.",
+  answer:
+    "Industrial e-waste disposal in Kochi covers drives, control units, panels, HMIs, sensors and plant IT retired during upgrades. Units are de-energised and disconnected by your team first; collection is planned around weight, access and battery content, and each item is classified before it is moved.",
+  takeaways: [
+    "Isolation and disconnection are the plant's job, not the collector's.",
+    "Drives and controllers hold configuration and production data, not just hardware.",
+    "Weight and access decide the vehicle, so they must be stated up front.",
+    "Batteries inside panels and handhelds are separated before transport.",
+  ],
+  sections: [
+    {
+      h2: "What counts as industrial e-waste",
+      body: [
+        "Anything electronic that came out of the plant: variable frequency drives, PLCs and control panels, HMIs, weighing terminals, barcode and RFID hardware, industrial PCs, handheld terminals, and the cabling and power supplies that come with them.",
+        "Machinery itself is not e-waste. Motors, pumps and structural steel are scrap metal and follow a different route, which is why a plant clearance usually needs a site walk before anyone quotes.",
+      ],
+    },
+    {
+      h2: "Safety comes before collection",
+      body: [
+        "Nothing is disconnected by the collection team. Panels must be de-energised and isolated under the plant's own permit system, and drives must be off the machine before they are handed over.",
+        "Two safety items change the plan rather than the price: capacitors that hold charge after isolation, and lithium cells inside handhelds or backup units. Both need to be identified before the visit, not discovered in the van.",
+      ],
+    },
+    {
+      h2: "Production data lives in unexpected places",
+      body: [
+        "A drive holds motor parameters and sometimes the only copy of a machine's configuration. An HMI holds recipes and trend history. A handheld holds operator and shift data. That makes a plant clearance a data conversation as much as a weight one.",
+        "Where a unit is going to be replaced, back up the configuration before it leaves. Where it is being retired permanently, the storage is wiped or destroyed and recorded like any other data-bearing device.",
+      ],
+    },
+    {
+      h2: "Logistics that actually work",
+      body: [
+        "State the weight, the largest single item, and whether a truck can reach the loading point. A pallet of drives and a control cabinet are different jobs, and a gate that a lorry cannot pass changes the plan more than the item list does.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not de-energise, disconnect or dismantle installed equipment.",
+    "We do not handle machinery, motors, structural steel or pure metal scrap as e-waste.",
+    "Hazardous process waste and chemical residues are outside scope.",
+    "Items that cannot be safely handled on the day are left and recorded as not collected.",
+  ],
+  faqs: [
+    { q: "Do you dismantle panels on site?", a: "No. Panels are disconnected and made safe by the plant's own team under its permit system. We collect what has been removed and handed over." },
+    { q: "Can you take a whole control cabinet?", a: "Usually yes, as a single heavy item, provided the access route and lifting arrangement are agreed first. Cabinet size and doorway width decide whether it goes whole or comes out as components." },
+    { q: "What about the configuration on a drive?", a: "Back it up before the unit leaves if the machine is still in use. If it is being retired, the storage is sanitised or destroyed and the record states which." },
+    { q: "Do you buy back industrial units?", a: "Occasionally, for recent models in working condition. Most industrial retirement is disposal rather than resale, and the honest answer depends on the specific unit." },
+  ],
+  related: [
+    { label: "Server recycling in Kochi", path: "/server-recycling-kochi/" },
+    { label: "Bulk e-waste pickup", path: "/bulk-e-waste-pickup/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Corporate collection", path: "/corporate/" },
+  ],
+  serviceType: "Industrial and plant electronics disposal",
+};
+---
+<PageTemplate {...page} />

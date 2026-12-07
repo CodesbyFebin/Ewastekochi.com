@@ -1,0 +1,135 @@
+---
+// Structured blocks that make a service page genuinely useful: the steps, what
+// moves the price, what is and is not accepted, a comparison, and three worked
+// situations. Content comes from src/data/expanded.ts so pages stay short.
+import { expandedFor } from "../data/expanded";
+
+interface Props {
+  path: string;
+  accepts?: string[];
+  doesNotAccept?: string[];
+  steps?: { name: string; text: string }[];
+  priceFactors?: { factor: string; effect: string }[];
+  comparison?: { caption: string; head: string[]; rows: string[][] } | null;
+  scenarios?: { title: string; body: string }[];
+}
+
+const {
+  path,
+  accepts: acceptsProp,
+  doesNotAccept: doesNotAcceptProp,
+  steps: stepsProp,
+  priceFactors: priceFactorsProp,
+  comparison: comparisonProp,
+  scenarios: scenariosProp,
+} = Astro.props;
+
+const extra = expandedFor(path);
+const accepts = acceptsProp ?? extra?.accepts ?? [];
+const doesNotAccept = doesNotAcceptProp ?? extra?.doesNotAccept ?? [];
+const steps = stepsProp ?? extra?.steps ?? [];
+const priceFactors = priceFactorsProp ?? extra?.priceFactors ?? [];
+const comparison = comparisonProp ?? extra?.comparison ?? null;
+const scenarios = scenariosProp ?? extra?.scenarios ?? [];
+---
+{steps.length > 0 && (
+  <section>
+    <h2>Step by step</h2>
+    <ol class="step-list">
+      {steps.map((step, index) => (
+        <li>
+          <strong>{index + 1}. {step.name}</strong>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+{priceFactors.length > 0 && (
+  <section>
+    <h2>What affects the price</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">Effect on the figure</th></tr>
+        </thead>
+        <tbody>
+          {priceFactors.map((row) => (
+            <tr><th scope="row">{row.factor}</th><td>{row.effect}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{(accepts.length > 0 || doesNotAccept.length > 0) && (
+  <section>
+    <h2>What we accept, and what we do not</h2>
+    <div class="accept-grid">
+      {accepts.length > 0 && (
+        <div>
+          <h3>Accepted</h3>
+          <ul class="check-list">
+            {accepts.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )}
+      {doesNotAccept.length > 0 && (
+        <div>
+          <h3>Not accepted</h3>
+          <ul class="cross-list">
+            {doesNotAccept.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{comparison && (
+  <section>
+    <h2>{comparison.caption}</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>{comparison.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+        </thead>
+        <tbody>
+          {comparison.rows.map((row) => (
+            <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{scenarios.length > 0 && (
+  <section>
+    <h2>Three real situations</h2>
+    <div class="scenario-grid">
+      {scenarios.map((scenario) => (
+        <article class="scenario">
+          <h3>{scenario.title}</h3>
+          <p>{scenario.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .step-list { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
+  .step-list strong { display: block; margin-bottom: 0.2rem; }
+  .step-list p { margin: 0; color: var(--color-muted); }
+  .accept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+  .cross-list { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+  .cross-list li { padding-left: 1.6rem; position: relative; }
+  .cross-list li::before { content: "×"; position: absolute; left: 0; color: var(--color-danger); font-weight: 800; }
+  .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .scenario { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem 1.1rem; background: var(--color-surface); }
+  .scenario h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+  .scenario p { margin: 0; color: var(--color-muted); font-size: 0.94rem; }
+</style>

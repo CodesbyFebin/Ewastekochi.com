@@ -1,0 +1,71 @@
+---
+export const prerender = false;
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../../lib/auth";
+import { listSchedules } from "../../../lib/db";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const pending = listSchedules("proposed");
+const approved = listSchedules("approved").slice(0, 20);
+const back = "/admin/approvals/";
+---
+<AdminLayout title="Approvals">
+  <h1>Pickup approvals</h1>
+  <p class="muted">
+    Operations proposes, admin approves. Nothing is confirmed to a customer before this step —
+    a lead in <code>schedule_proposed</code> has a slot waiting here.
+  </p>
+
+  {pending.length === 0 ? (
+    <p class="muted">Nothing waiting. Proposals appear here as soon as a lead is fully qualified.</p>
+  ) : (
+    <table>
+      <thead><tr><th>Lead</th><th>Customer</th><th>Proposed slot</th><th>Zone</th><th>Decide</th></tr></thead>
+      <tbody>
+        {pending.map((row) => (
+          <tr>
+            <td><a href={`/admin/leads/${row.lead_id}/`}>{row.lead_ref}</a><br /><span class="muted">{row.created_at}</span></td>
+            <td>{row.lead_name ?? "—"}<br /><a href={`tel:${row.phone ?? ""}`}>{row.phone ?? "—"}</a><br /><span class="muted">{row.area ?? "—"}</span></td>
+            <td><strong>{row.slot_date}</strong><br />{row.slot_window}</td>
+            <td>{row.zone}</td>
+            <td>
+              <form method="post" action="/api/admin/leads/">
+                <input type="hidden" name="lead_id" value={row.lead_id} />
+                <input type="hidden" name="schedule_id" value={row.id} />
+                <input type="hidden" name="back" value={back} />
+                <input type="hidden" name="action" value="approve" />
+                <button type="submit">Approve</button>
+              </form>
+              <form method="post" action="/api/admin/leads/">
+                <input type="hidden" name="lead_id" value={row.lead_id} />
+                <input type="hidden" name="schedule_id" value={row.id} />
+                <input type="hidden" name="back" value={back} />
+                <input type="hidden" name="action" value="reject" />
+                <input type="text" name="reason" placeholder="reason" />
+                <button type="submit" class="ghost">Reject</button>
+              </form>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+
+  <h2>Approved, awaiting pickup</h2>
+  {approved.length === 0 ? <p class="muted">None.</p> : (
+    <table>
+      <thead><tr><th>Lead</th><th>Customer</th><th>Slot</th><th>Approved</th></tr></thead>
+      <tbody>
+        {approved.map((row) => (
+          <tr>
+            <td><a href={`/admin/leads/${row.lead_id}/`}>{row.lead_ref}</a></td>
+            <td>{row.lead_name ?? "—"} · {row.phone ?? "—"}</td>
+            <td>{row.slot_date} · {row.slot_window}</td>
+            <td>{row.approved_at ?? ""}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</AdminLayout>

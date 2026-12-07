@@ -1,0 +1,59 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/startups/",
+  h1: "Startup E-Waste Disposal in Kochi",
+  lede:
+    "A startup does not need a disposal programme. It needs forty laptops out of a co-working floor before the lease ends, and a number for the ones that still work.",
+  answer:
+    "Startup e-waste disposal in Kochi is usually a single clearance: laptops, monitors and peripherals collected in one visit, working devices quoted for buyback, data-bearing storage wiped or destroyed, and a short record of what left the office. No programme, no minimum volume.",
+  takeaways: [
+    "One visit is normally enough for a small office clearance.",
+    "Working devices can carry a buyback value; dead ones are recycled.",
+    "Wipe before resale — a sold laptop with a company account on it is a data incident.",
+    "The record can be as short as a serial list with outcomes.",
+  ],
+  sections: [
+    {
+      h2: "The usual shape of a startup clearance",
+      body: [
+        "It arrives all at once: a funding round replaces the fleet, a remote team never returns its monitors, or an office closes. There is rarely an asset register worth the name, and the person organising it is usually not IT.",
+        "That is fine. A count, a model list and a date is enough to plan the visit. The buyback number is confirmed on inspection because condition decides it, not the spreadsheet.",
+      ],
+    },
+    {
+      h2: "The one thing not to skip",
+      body: [
+        "Data. A resold laptop that still signs into a company Google or Microsoft account is a breach waiting to happen, and it is the most common mistake in a fast clearance. Devices need to be removed from the account and wiped before they leave the building, not after.",
+        "If the machines were managed, check whether the MDM enrolment is still active. Releasing them in bulk before pickup is much faster than doing it one device at a time afterwards.",
+      ],
+    },
+    {
+      h2: "What comes back",
+      body: [
+        "A short inventory: what was collected, what was bought back, what was recycled, and what was destroyed. For a small team that is usually enough — it satisfies a landlord, an investor's due diligence question, or a future buyer's data-room request.",
+      ],
+    },
+  ],
+  limitations: [
+    "Buyback values depend on inspection; a quote before seeing the device is only an indication.",
+    "Devices still enrolled in MDM or locked to a departed employee's account cannot be resold.",
+    "We do not provide IT support, migration or data transfer.",
+  ],
+  faqs: [
+    { q: "Is there a minimum quantity?", a: "No published minimum, but a clearance is planned as one visit. A single laptop is handled as a normal household-style pickup instead." },
+    { q: "Can you collect from a co-working space?", a: "Yes, with the space's rules in mind. Tell us the building, whether there is a loading access point, and who will be present to hand items over." },
+    { q: "Do you buy back working laptops?", a: "Yes — condition-based, confirmed after inspection. Working, unlocked devices are the ones that carry value." },
+    { q: "Can you wipe the drives but let us keep them?", a: "Drives can be removed and returned to you if that is what you want, but they leave the destruction record when they do. Most teams prefer destruction for anything that held customer data." },
+  ],
+  related: [
+    { label: "Laptop recycling", path: "/laptop-recycling/" },
+    { label: "Office e-waste pickup", path: "/office-e-waste-pickup/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Corporate collection", path: "/corporate/" },
+  ],
+  serviceType: "Startup office IT clearance",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,66 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/it-companies/",
+  h1: "E-Waste Disposal for IT Companies in Kochi",
+  lede:
+    "A software company's hardware refresh looks simple until someone asks which laptop held which client's data — and nobody has the serial list.",
+  answer:
+    "IT company e-waste disposal in Kochi follows the refresh cycle: devices are collected against the asset register, storage is sanitised or destroyed per drive, and the disposal record reconciles back to the register. MDM release and account removal happen before collection, and the batch is documented as one inventory.",
+  takeaways: [
+    "The asset register is the input — a collection without it cannot be reconciled later.",
+    "Release devices from MDM and wipe accounts before pickup, not after.",
+    "SSDs and NVMe drives need a different method from spinning disks.",
+    "One inventory covering every device in the batch, with serials.",
+  ],
+  sections: [
+    {
+      h2: "The refresh cycle is the natural trigger",
+      body: [
+        "Laptops on a three-year lease, developer machines replaced every two, servers retired when a workload moves to cloud. Each of those produces a batch with a date attached, and the disposal should be planned as part of the refresh rather than after it.",
+        "The most useful thing an IT team can hand over is the register export: serial, model, assigned user, and whether the device is leased. That single file turns a collection into a reconcilable event.",
+      ],
+    },
+    {
+      h2: "Release before collection",
+      body: [
+        "Devices still enrolled in MDM or signed into a company account cannot be resold and cannot be verified as wiped. Bulk-releasing them before pickup takes minutes; doing it one device at a time afterwards takes weeks and usually gets abandoned.",
+        "Leased devices normally go back to the lessor. Flag those separately — a leased laptop in a recycling batch is a contract problem, not a recycling one.",
+      ],
+    },
+    {
+      h2: "Storage in a developer environment",
+      body: [
+        "Developer machines carry repositories, credentials and sometimes customer data in local databases. Servers carry more. The destruction method has to match the media: controller sanitisation for working SSDs, crypto-erase where the drive supports it, physical shredding where it does not.",
+        "We do not treat 'it was encrypted' as sufficient on its own. If the key management is not documented, the claim cannot be made.",
+      ],
+    },
+    {
+      h2: "What comes back",
+      body: [
+        "An inventory of what was collected, a destruction record naming the method per drive, and a reconciliation set that matches your register. For IT parks in Kakkanad and Infopark, access and gate passes are arranged before the visit so the batch moves in one pass.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not bypass MDM enrolment or activation locks.",
+    "We do not accept leased devices without written confirmation from the lessor.",
+    "We do not provide data recovery or forensic imaging.",
+  ],
+  faqs: [
+    { q: "Can you collect from an IT park office?", a: "Yes. Tell us the building, the gate process and whether a service lift or loading bay is available. Infopark and SmartCity buildings each have their own access rules." },
+    { q: "Do you buy back working laptops?", a: "Yes, condition-based and confirmed after inspection. Working, unlocked devices carry value; devices with unverifiable data do not go to resale." },
+    { q: "How do you handle SSDs?", a: "With a controller-level sanitise command where the drive supports it, crypto-erase where it is self-encrypting, and physical shredding where neither applies. Degaussing is not offered for flash because it does not work." },
+    { q: "What if our register is incomplete?", a: "Send what you have. Serials are captured at collection and any device without a readable serial is recorded as such — an honest gap is better than a fabricated list." },
+  ],
+  related: [
+    { label: "IT asset disposal", path: "/it-asset-disposal/" },
+    { label: "Server data erasure", path: "/server-data-erasure/" },
+    { label: "SSD destruction", path: "/ssd-destruction/" },
+    { label: "Infopark collection", path: "/locations/infopark-kochi/" },
+  ],
+  serviceType: "IT company e-waste and hardware refresh disposal",
+};
+---
+<PageTemplate {...page} />

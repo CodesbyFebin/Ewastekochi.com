@@ -1,0 +1,52 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/electronic-scrap-buyers/",
+  h1: "Electronic Scrap Buyers in Kochi",
+  lede:
+    "Selling scrap and recycling it are two different transactions, and most buyers only do one of them properly.",
+  answer:
+    "Electronic scrap buyers in Kochi price a load by device, model and condition rather than by weight. A working laptop is bought against resale value; a dead one is bought at material value or recycled at no cost. Data-bearing storage is destroyed before anything is resold, and you get a list of what was bought.",
+  takeaways: [
+    "Per-device pricing beats per-kilo pricing on anything with a board in it.",
+    "Working devices carry resale value; dead ones carry material value only.",
+    "Storage is destroyed before resale — ask what happens to the drives.",
+    "You should receive a list of what was bought and what was recycled.",
+  ],
+  sections: [
+    { h2: "Why per-kilo pricing loses you money",
+      body: [
+        "A desktop tower is mostly steel and plastic by weight and mostly circuit board by value. Priced by weight, the board is worth the same as the case. Priced per device, the board, the RAM and whether the machine runs are what you are paid for.",
+        "The same applies to a mixed office lot: weight flattens the difference between a working laptop and a dead monitor. A per-item list preserves it.",
+      ] },
+    { h2: "What we buy, and what we only recycle",
+      body: [
+        "We buy working, unlocked laptops, desktops, phones, tablets, servers and networking gear, plus loose components with recoverable value — RAM, boards, graphics cards, drives.",
+        "Dead boards, cracked panels, swollen batteries and anything account-locked are recycled rather than bought. That is not a negotiating position; it is what the downstream buyer will accept.",
+      ] },
+    { h2: "The data question comes first",
+      body: [
+        "Any drive that leaves your hands should be destroyed or sanitised before resale, and you should know which. A buyer who cannot tell you what happens to the storage is selling you a data incident with a receipt.",
+      ] },
+  ],
+  limitations: [
+    "No firm price before inspection.",
+    "Locked, account-bound or MDM-enrolled devices are not bought.",
+    "We do not buy vehicle batteries, industrial scrap metal or non-electronic waste.",
+  ],
+  faqs: [
+    { q: "Do you buy scrap by weight?", a: "No. Weight tells us transport cost, not value. We price per device or per component, and we will show you the basis for a figure." },
+    { q: "Can I sell a lot of mixed office scrap?", a: "Yes. Send the list with counts and photos; working items are quoted individually and the rest are valued as material." },
+    { q: "What happens to the hard drives?", a: "They are destroyed or sanitised before anything is resold, and the method is recorded. Ask for it in writing before handover." },
+    { q: "Do you buy boards and components without a device?", a: "Yes — motherboards, RAM, graphics cards and loose drives are bought on recoverable value." },
+  ],
+  related: [
+    { label: "Scrap price list", path: "/scrap-price/" },
+    { label: "Sell electronics", path: "/sell-electronics/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Pricing", path: "/pricing/" },
+  ],
+  serviceType: "Electronic scrap buying",
+};
+---
+<PageTemplate {...page} />

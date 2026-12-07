@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/ups-recycling/",
+  h1: "UPS & Inverter Recycling in Kochi",
+  lede:
+    "A UPS is two problems in one box: electronics with a little data, and a lead-acid battery with a lot of weight.",
+  answer:
+    "UPS and inverter recycling in Kochi separates the battery from the electronics. Lead-acid units go to a lead recovery route, the inverter board and casing go to electronics recovery, and office UPS banks are collected with weight and access agreed in advance because a battery room is heavy.",
+  takeaways: [
+    "The battery is the valuable and the hazardous part — it is removed first.",
+    "Lead-acid and lithium units follow different routes.",
+    "A UPS bank is a weight and access problem: state the count and the floor.",
+    "Swollen or leaking cells need to be flagged before collection.",
+  ],
+  sections: [
+    { h2: "Why the battery decides everything",
+      body: [
+        "A domestic UPS is mostly battery by weight and mostly plastic by volume. The electronics are a small board and a transformer; the value and the risk sit in the sealed lead-acid block.",
+        "That is why a UPS is never collected with general e-waste: if a battery is crushed in a mixed load, the acid and the lead go everywhere.",
+      ] },
+    { h2: "Office UPS rooms",
+      body: [
+        "A server-room UPS bank is hundreds of kilos across several blocks. Tell us the count, the floor, the lift capacity and whether the room has a ramp — a pallet that cannot leave the room is not a collection.",
+      ] },
+    { h2: "Inverter and solar batteries",
+      body: [
+        "Inverter batteries from homes and shops are the same lead-acid stream. Solar and lithium storage units are a different chemistry and need to be identified before collection rather than discovered on site.",
+      ] },
+  ],
+  limitations: [
+    "We do not install, service or recondition UPS units.",
+    "We do not accept leaking or venting batteries without prior arrangement.",
+    "Vehicle and industrial traction batteries are a separate stream — ask first.",
+  ],
+  faqs: [
+    { q: "Is a UPS worth anything?", a: "The battery has lead value and the unit has some recoverable electronics value. Working UPS units are occasionally bought; most are recycled." },
+    { q: "Can you take a whole UPS bank?", a: "Yes, with the count, weight and access agreed in advance. It is a planned collection, not a same-day one." },
+    { q: "Do you take inverter batteries from homes?", a: "Yes, as part of a household pickup. Tell us the size — they are heavier than people expect." },
+    { q: "What about lithium UPS units?", a: "They are handled separately from lead-acid and need to be identified before collection. Lithium units are never mixed with lead-acid blocks." },
+  ],
+  related: [
+    { label: "Battery recycling", path: "/battery-recycling/" },
+    { label: "Server recycling", path: "/server-recycling-kochi/" },
+    { label: "Office pickup", path: "/office-e-waste-pickup/" },
+    { label: "What happens to material", path: "/sustainability/" },
+  ],
+  serviceType: "UPS and inverter recycling",
+};
+---
+<PageTemplate {...page} />

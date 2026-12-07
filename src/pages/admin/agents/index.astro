@@ -1,0 +1,72 @@
+---
+export const prerender = false;
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../../lib/auth";
+import { AGENTS } from "../../../lib/agents";
+import { listLeads, pipelineMetrics } from "../../../lib/db";
+import { POLICY, type LeadState } from "../../../lib/ops";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const metrics = pipelineMetrics();
+const leads = listLeads({ limit: 500 });
+
+const load = new Map<string, { owned: number; overdue: number; states: Set<string> }>();
+for (const lead of leads) {
+  const owner = POLICY[lead.status as LeadState]?.owner ?? lead.owner_agent;
+  const entry = load.get(owner) ?? { owned: 0, overdue: 0, states: new Set<string>() };
+  entry.owned += 1;
+  entry.states.add(lead.status);
+  if (lead.next_action_at && new Date(lead.next_action_at.replace(" ", "T") + "Z") < new Date()) entry.overdue += 1;
+  load.set(owner, entry);
+}
+---
+<AdminLayout title="Crew">
+  <h1>The crew</h1>
+  <p class="muted">
+    {AGENTS.length} roles. {AGENTS.filter((agent) => agent.inFlow).length} own a state in the lead pipeline and therefore
+    have an SLA and an escalation path; the rest are advisory or bench roles with no pipeline dependency.
+  </p>
+
+  <table>
+    <thead><tr><th>Role</th><th>Name</th><th>Unit</th><th>Owes</th><th>Works</th><th>SLA</th><th>In pipeline</th><th>Live queue</th></tr></thead>
+    <tbody>
+      {AGENTS.map((agent) => {
+        const stats = load.get(agent.id);
+        return (
+          <tr>
+            <td><strong>{agent.role}</strong></td>
+            <td>{agent.name}</td>
+            <td><span class="muted">{agent.unit}</span></td>
+            <td>{agent.does}</td>
+            <td><span class="muted">{agent.works}</span></td>
+            <td>{agent.slaMinutes ? `${agent.slaMinutes}m` : "—"}</td>
+            <td>{agent.inFlow ? "yes" : "no"}</td>
+            <td>
+              {stats ? (
+                <>
+                  {stats.owned} owned{stats.overdue > 0 && <strong class="late"> · {stats.overdue} overdue</strong>}
+                  <br /><span class="muted">{[...stats.states].join(", ")}</span>
+                </>
+              ) : <span class="muted">idle</span>}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+
+  <h2>Pipeline right now</h2>
+  <div class="cards">
+    {Object.entries(metrics.byStatus).map(([status, count]) => (
+      <div class="card"><b>{count}</b> {status}</div>
+    ))}
+  </div>
+
+  <style>
+    .cards { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+    .card { background: var(--color-surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; }
+    .card b { display: block; font-size: 1.5rem; }
+    .late { color: #b3261e; }
+  </style>
+</AdminLayout>

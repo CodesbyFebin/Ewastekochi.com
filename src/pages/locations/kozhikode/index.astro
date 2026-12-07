@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/kozhikode/",
+  h1: "E-Waste Collection in Kozhikode",
+  lede:
+    "Kozhikode has the state's second cluster of IT offices and a large hospital sector — both retire hardware in batches, and both need the records to go with it.",
+  answer:
+    "E-waste collection in Kozhikode is a feasibility check rather than a route. IT offices, hospitals and educational institutions with a batch of equipment are the jobs that can be planned; a single household item usually is not. Send the list, the location and the access details and the answer is a clear yes or no.",
+  takeaways: [
+    "Office and hospital batches are the workable case.",
+    "Asset registers matter here — the IT cluster tracks its hardware.",
+    "Consolidate across departments before the visit.",
+    "Household loads need pooling to be viable.",
+  ],
+  sections: [
+    { h2: "The two demand clusters",
+      body: [
+        "Cyberpark and the surrounding office belt produce refresh-cycle batches: laptops, monitors, network gear, an occasional rack. The hospital and education sector produces different loads — reporting workstations, lab machines, printers with disks.",
+        "Both need a serial list, and both need a destruction method agreed before anything moves.",
+      ] },
+    { h2: "What makes a Kozhikode job work",
+      body: [
+        "One address, one list, one handover. A business that consolidates three floors into a single store room turns a difficult trip into a straightforward one; three separate stops in one day rarely works at this distance.",
+      ] },
+    { h2: "Records for a registered office",
+      body: [
+        "Companies here are usually bulk consumers under the e-waste rules, which means channel and record evidence matters as much as the collection itself. The inventory and the destruction record should reference the same serial list.",
+      ] },
+  ],
+  limitations: [
+    "We do not run a pickup route in Kozhikode.",
+    "Scattered small pickups across the city are not viable in one trip.",
+    "We do not handle furniture or general office waste.",
+  ],
+  faqs: [
+    { q: "Do you serve Cyberpark offices?", a: "Yes, as a planned collection. Building access rules apply, so send the gate and lift details with the item list." },
+    { q: "How much notice is needed?", a: "Three to five working days for a planned trip, depending on volume and what else is scheduled in the district." },
+    { q: "Can you take a full rack?", a: "Yes, with the weight and access agreed. Rack teardown is a maintenance-window job." },
+    { q: "Is a certificate provided?", a: "For business batches, yes: an inventory and a destruction record naming each serial and the method used." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "IT companies", path: "/industries/it-companies/" },
+    { label: "Server data erasure", path: "/server-data-erasure/" },
+    { label: "ITAD", path: "/itad/" },
+  ],
+  serviceType: "E-waste collection feasibility, Kozhikode",
+};
+---
+<PageTemplate {...page} />

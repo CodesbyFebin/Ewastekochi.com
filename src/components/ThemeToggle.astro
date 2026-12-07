@@ -1,0 +1,54 @@
+---
+// Manual light/dark switch. The palette itself lives in Layout's token block;
+// this only flips `data-theme` and remembers the choice.
+---
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label="Switch colour theme"
+  aria-pressed="false"
+  title="Switch colour theme"
+>
+  <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+    <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7" />
+    </g>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+    <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z" fill="currentColor" />
+  </svg>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; min-height: 44px;
+    border: 1px solid var(--color-border); border-radius: 999px;
+    background: var(--color-surface); color: var(--color-text);
+    cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--color-line); color: var(--color-primary); }
+  .theme-toggle .icon-moon { display: none; }
+  :global([data-theme="dark"]) .theme-toggle .icon-sun { display: none; }
+  :global([data-theme="dark"]) .theme-toggle .icon-moon { display: block; }
+</style>
+
+<script>
+  const button = document.querySelector("[data-theme-toggle]");
+  if (button) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    };
+    sync();
+    button.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("ek-theme", next); } catch (e) {}
+      sync();
+    });
+  }
+</script>

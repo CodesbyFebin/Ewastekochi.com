@@ -1,0 +1,60 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/locations/wayanad/",
+  h1: "E-Waste Collection in Wayanad",
+  lede:
+    "Wayanad is not a doorstep area. It is a hill district with scattered sites, long internal travel and a lot of hospitality and plantation IT — which changes what a collection trip looks like.",
+  answer:
+    "E-waste collection in Wayanad is a feasibility-check service, not a scheduled route. Resorts, schools and hospitals with a batch of equipment are the realistic jobs; a single household device usually is not. Send the item list, the exact location and access details, and the team confirms whether a trip can be planned.",
+  takeaways: [
+    "Batch collections from resorts, schools and institutions are the workable case.",
+    "Internal travel inside the district matters as much as distance from Kochi.",
+    "Single small items are usually not viable — combine with neighbours or wait for a batch.",
+    "Batteries and data-bearing devices are separated and documented as anywhere else.",
+  ],
+  sections: [
+    {
+      h2: "What a realistic Wayanad job looks like",
+      body: [
+        "The pattern that works is a single site with enough volume to justify the trip: a resort replacing its front-office and guest-facing hardware, a school retiring a computer lab, a hospital refreshing workstations. One address, one list, one handover.",
+        "What rarely works is a handful of items spread across Sulthan Bathery, Mananthavady and Kalpetta in the same day. The district is large and the roads are slow, so two stops can consume the time one collection needs.",
+      ],
+    },
+    {
+      h2: "The equipment this district actually retires",
+      body: [
+        "Hospitality is the dominant source: reception terminals, billing machines, Wi-Fi gear, televisions and set-top hardware. Plantation and processing offices contribute older desktops and printers, and schools contribute lab machines on a predictable cycle.",
+        "Televisions and large displays are common here and need transport planning — they are bulky, fragile, and a stack of them will not fit in a car.",
+      ],
+    },
+    {
+      h2: "How to get a yes",
+      body: [
+        "Send four things: the item list with counts, the exact location and whether a vehicle can reach the loading point, whether any device stored data, and any date the site is working towards. If the answer is no, it will be a clear no rather than a scheduled visit that gets cancelled later.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not run a regular pickup route in Wayanad.",
+    "Single small household items are generally not viable on their own.",
+    "We do not collect from multiple scattered sites in one trip.",
+  ],
+  faqs: [
+    { q: "Do you charge for a Wayanad collection?", a: "Sometimes, based on distance and volume, and it is quoted before the trip rather than after. A batch that justifies the travel is often handled differently from a small mixed load." },
+    { q: "Can we bring items to Kochi instead?", a: "Yes, if you are travelling anyway. Confirm before you load the vehicle — the Thrippunithura office takes drop-offs by prior arrangement, and office hours alone are not a booking." },
+    { q: "What about resort televisions?", a: "They are collected, but tell us the count and size first. Displays need a vehicle and padding, and a large batch may need to be split across visits." },
+    { q: "Is data destruction available there?", a: "Yes, as part of the same job. Drives are removed and either destroyed on site or sealed for transport, and the record is issued the same way it is in Kochi." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Bulk e-waste pickup", path: "/bulk-e-waste-pickup/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Corporate collection", path: "/corporate/" },
+  ],
+  serviceType: "E-waste collection feasibility, Wayanad",
+  showBooking: true,
+};
+---
+<PageTemplate {...page} />

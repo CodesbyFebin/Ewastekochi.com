@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/printer-recycling/",
+  h1: "Printer Recycling in Kochi",
+  lede:
+    "The printer is the most commonly missed data-bearing device in an office. It has a disk, and it has been scanning everything for years.",
+  answer:
+    "Printer recycling in Kochi covers inkjet, laser, multifunction and large-format devices. Multifunction printers are treated as data-bearing because most contain a hard disk with stored scans, so the drive is removed and destroyed or sanitised, and cartridges are separated before the chassis is dismantled.",
+  takeaways: [
+    "Multifunction printers usually contain a hard disk — treat them as data-bearing.",
+    "Toner and ink cartridges are separated, not sent with the chassis.",
+    "Large floor-standing copiers need access and weight planning.",
+    "Working printers can carry buyback value; most do not.",
+  ],
+  sections: [
+    { h2: "Why printers matter more than people think",
+      body: [
+        "A multifunction device scans, copies and faxes, and most models keep a copy of recent jobs on an internal disk. That disk is rarely encrypted and almost never wiped when the device is retired.",
+        "It is the single most common data leak in an office clearance, and it is entirely avoidable.",
+      ] },
+    { h2: "What we do with them",
+      body: [
+        "The drive is located and removed first, then destroyed or sanitised with the method recorded. Cartridges are separated — toner is a consumable stream, not electronics — and the chassis is dismantled into metal, plastic and boards.",
+      ] },
+    { h2: "Offices and print rooms",
+      body: [
+        "A floor-standing copier is heavy and needs a doorway, a lift or a loading bay. Tell us the model and the floor before the visit; a machine that will not fit through the door is a wasted trip.",
+      ] },
+  ],
+  limitations: [
+    "We do not repair printers or supply consumables.",
+    "We do not remove devices that are still under a managed print contract — check with the provider first.",
+    "Floor-standing copiers need access details before the visit.",
+  ],
+  faqs: [
+    { q: "Do printers really have hard drives?", a: "Many multifunction and office laser models do. It is worth checking the model before disposal; if it has one, it needs the same treatment as a laptop drive." },
+    { q: "What happens to the toner?", a: "Cartridges are separated from the device and routed to a consumables stream. They are not crushed with the chassis." },
+    { q: "Can I recycle a home inkjet?", a: "Yes, as part of a household pickup. Most inkjets have no storage, so it is a straightforward recycling item." },
+    { q: "Do you buy working printers?", a: "Occasionally, for recent office models. Most printers are recycled rather than bought." },
+  ],
+  related: [
+    { label: "Computer recycling", path: "/computer-recycling/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Office pickup", path: "/office-e-waste-pickup/" },
+    { label: "Monitor recycling", path: "/monitor-recycling/" },
+  ],
+  serviceType: "Printer and copier recycling",
+};
+---
+<PageTemplate {...page} />

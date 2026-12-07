@@ -1,0 +1,49 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/battery-disposal/",
+  h1: "Battery Disposal in Kochi: Lithium, Lead-Acid and Dry Cells",
+  lede:
+    "Three chemistries, three routes, one rule: none of them go in the bin, and the swollen ones do not wait in a drawer.",
+  answer:
+    "Battery disposal in Kochi separates lithium from lead-acid from dry cells. UPS and inverter batteries go to lead recovery, phone and laptop cells to a lithium processor, and alkaline cells to a dry-cell route. Collection is part of a household pickup, and swollen or leaking cells must be flagged before the visit.",
+  takeaways: [
+    "Lithium, lead-acid and alkaline are three different streams.",
+    "A swollen lithium cell is a fire risk — isolate it outdoors now.",
+    "Tape the terminals on loose cells before transport.",
+    "Never burn or puncture a battery to 'discharge' it.",
+  ],
+  sections: [
+    { h2: "Which battery do you have", body: [
+      "Lead-acid: UPS blocks, inverter batteries, vehicle batteries. Heavy, valuable, leaks acid if crushed.",
+      "Lithium-ion: phones, laptops, power banks, e-scooters. High energy density, ignites when damaged.",
+      "Alkaline and coin cells: remotes, clocks, small devices. Low value, low risk, still not household waste.",
+    ] },
+    { h2: "The swollen cell problem", body: [
+      "A swollen lithium cell has already begun the reaction that ends in a fire. Do not charge it, do not puncture it, do not store it indoors. Put it outside on a non-flammable surface and tell the collector before they arrive.",
+    ] },
+    { h2: "What happens after collection", body: [
+      "Lead plates and plastic are separated at a lead recovery facility and the acid is neutralised. Lithium cells are discharged, sorted and sent to a processor equipped for them. Alkaline cells go to a dry-cell route. None of it is landfilled.",
+    ] },
+  ],
+  limitations: [
+    "We do not accept leaking or venting cells without prior arrangement.",
+    "We do not handle vehicle or industrial traction batteries as standard.",
+    "We do not recondition or repair batteries.",
+  ],
+  faqs: [
+    { q: "Where can I dispose of lithium batteries in Kochi?", a: "Through a household e-waste collection. Lithium cells are separated from the rest of the load and sent to a processor equipped for them." },
+    { q: "Can I put batteries in the bin?", a: "No. A lithium cell in a collection truck is a fire risk, and lead-acid units leak acid when crushed." },
+    { q: "How do I store batteries before pickup?", a: "Cool, dry, away from anything flammable, terminals taped on loose cells. Swollen cells go outside, on a non-flammable surface." },
+    { q: "Do you pay for old batteries?", a: "Lead-acid batteries have material value. Lithium and alkaline cells are collected for safe recycling rather than bought." },
+  ],
+  related: [
+    { label: "Battery recycling", path: "/battery-recycling/" },
+    { label: "UPS battery disposal", path: "/disposal/ups-battery/" },
+    { label: "Battery waste vs e-waste", path: "/blog/battery-waste-vs-e-waste/" },
+    { label: "What happens to material", path: "/sustainability/" },
+  ],
+  serviceType: "Battery disposal",
+};
+---
+<PageTemplate {...page} />

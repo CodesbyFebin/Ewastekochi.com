@@ -1,0 +1,93 @@
+---
+title: "Server Decommissioning Checklist for Kochi Data Centres and Offices"
+description: "Server decommissioning checklist — data sanitisation, physical retirement, chain of custody, and disposal paperwork for Kochi offices and data centres."
+slug: "server-decommissioning-checklist"
+dateUpdated: "2026-09-23"
+cluster: "blog"
+mergedFrom: "ewaste-kochi-main"
+---
+
+Decommissioning a server (or a whole rack, or a small server room) is more than 'shut it down and haul it away' — there's data sanitisation, chain of custody, physical retirement, asset write-off paperwork, and disposal documentation to line up. This checklist walks a Kochi-based team through the actual sequence, what documentation to demand from the disposal partner, and how to avoid the usual gaps (a forgotten drive, an unreconciled certificate, a missing pickup acknowledgement) that surface later in audit.
+
+## Why sanitisation happens BEFORE de-racking
+
+A common sequencing mistake: pull the servers, ship them to the ITAD provider, wait for the certificates to come back later. That leaves your drives outside your custody with residual data on them, in transit, for hours or days.
+
+The right sequencing: sanitise (or physically destroy) the drives in-house before the server leaves your premises. Alternatively, arrange for on-site witnessed shredding — the ITAD provider brings the shredder to your office / data centre, drives are destroyed there, only the emptied server chassis leaves the building.
+
+Which route depends on volume, budget, and data sensitivity:
+
+In-house software sanitisation is cheapest and fine for standard business data — provided your team has the equipment and the process is documented.
+
+On-site witnessed shredding is the highest-assurance option — costs more, gives you a signed chain of custody from rack to destruction.
+
+Off-site processing (drives shipped intact to the provider) is fastest for your team but weakest for chain of custody — only appropriate for low-sensitivity data or with an established, trusted vendor relationship.
+
+## Chain of custody — the piece that gets missed
+
+Every handoff of a drive or a server between the moment it leaves the rack and the moment it's sanitised is a chain-of-custody event. In practice:
+
+From the rack to a staging area — who moved it, when, count against the inventory sheet.
+
+From staging to the sanitisation workstation — who processed each drive, which sanitisation tier was applied.
+
+From sanitisation to the ITAD pickup — count, itemisation, pickup acknowledgement.
+
+From ITAD pickup to the disposal facility — the ITAD provider's own chain of custody, which they should document.
+
+For high-sensitivity environments (financial services, healthcare, legal, government), every one of these handoffs is signed off in writing. For typical corporate environments, the first three are internal (a single operations team) and only the last two produce external paperwork.
+
+## Certificates that actually stand up in audit
+
+A certificate that just says 'we sanitised 20 drives from your pickup on this date' is not audit-ready — you can't map it to your asset register.
+
+What an audit-ready sanitisation certificate lists:
+
+Drive serial number (not just capacity / make).
+
+Sanitisation method (which NIST tier, which tool if software-based).
+
+Date and location of sanitisation.
+
+Operator name or ID.
+
+Any anomalies (a drive that failed to sanitise cleanly and was routed to physical destruction instead, for example).
+
+For physical destruction (shredding), the certificate lists the same drive serial plus the destruction method (shred, disintegration, incineration) and the shred size / equipment used.
+
+Insist on this level of detail up-front. Providers set up for enterprise ITAD produce it as standard; providers new to that segment sometimes push back — that's a signal to reconsider the choice.
+
+## Related pages
+
+- <a href="/server-recycling-kochi/">Server recycling</a>
+- <a href="/itad/">ITAD for offices</a>
+- <a href="/it-asset-disposal/">IT asset disposal</a>
+- <a href="/data-destruction/">Data destruction</a>
+- <a href="/hard-drive-shredding/">Hard drive shredding</a>
+- <a href="/corporate-e-waste-recycling/">Corporate e-waste recycling</a>
+
+## Questions
+
+### How long does a typical server decommissioning take?
+
+Depends on scale. A single-server retirement can be done in a day if drives are sanitised in parallel. A rack of 20-40 servers is typically a week's work including inventory, sanitisation, de-racking, pickup, and certificate reconciliation. A full server room (100+ units) is a multi-week planned project.
+
+### Do you handle on-site shredding in Kochi?
+
+For qualifying enterprise pickups — yes, on-site shredding can be arranged with advance scheduling. Requires site access for the shredder unit and a nominated witness from your side. Not standard for small batches; standard for high-sensitivity or high-volume decommissioning.
+
+### What about servers with RAID — do drives need to be broken out of the array first?
+
+Yes. RAID configurations can leave data striped across multiple drives; each drive needs to be sanitised individually. Break the array, mount drives on the sanitisation workstation one at a time, apply the chosen NIST tier per drive.
+
+### Who reconciles the certificates against my asset register?
+
+You do, in-house. The ITAD provider issues the certificates; the reconciliation is your team's audit trail. If the volume is large enough, we can pre-format certificates to match your asset register schema (CSV, Excel, or JSON) — flag the format when booking.
+
+### What happens to the empty server chassis after sanitisation?
+
+Goes to material recovery — steel and aluminium chassis, copper wiring, PSU components, any residual boards. All the standard e-waste recovery streams. Nothing lands in general waste. Certificate of Destruction available on request if the disposal itself needs documenting.
+
+### Can you handle a mixed pickup — servers plus laptops plus desktops?
+
+Yes. Mixed corporate pickups are routine — mixing servers, laptops, desktops, monitors, and networking gear in one scheduled ITAD collection. Each drive category still gets per-drive sanitisation and certification. Combined pickup acknowledgement lists all items.

@@ -1,0 +1,80 @@
+---
+import Hero from "../../../components/Hero.astro";
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../../components/DirectAnswer.astro";
+import UgcBlock from "../../../components/UgcBlock.astro";
+import CtaBar from "../../../components/CtaBar.astro";
+import SlotPicker from "../../../components/SlotPicker.astro";
+import { SITE_URL } from "../../../data/site";
+import { loadWiki } from "../../../lib/wiki";
+import { marked } from "marked";
+
+export function getStaticPaths() {
+  const { published } = loadWiki();
+  return published.map((article) => ({
+    params: { category: article.category, slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const body = marked.parse(article.body, { async: false }) as string;
+const canonicalUrl = new URL(article.path, SITE_URL).toString();
+
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Knowledge base", path: "/wiki/" },
+  { name: article.title, path: article.path },
+];
+
+const jsonLd = [
+  {
+    "@type": "Article",
+    "@id": `${canonicalUrl}#article`,
+    headline: article.title,
+    description: article.description,
+    url: canonicalUrl,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    ...(article.updated ? { dateModified: article.updated } : {}),
+  },
+];
+---
+<Layout title={article.title} description={article.description} path={article.path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <article class="wiki-article">
+    <Hero h1={article.title} lede={article.description} path={article.path} />
+
+    <DirectAnswer>
+      <p>{article.description}</p>
+    </DirectAnswer>
+
+    <SlotPicker source={article.path} />
+
+    <CtaBar whatsappMessage={`Hi, I read the guide on ${article.title} and have a question:`} />
+
+    <div class="prose" set:html={body} />
+
+    <footer>
+      <p><small>{article.words} words{article.updated ? ` · last updated ${article.updated}` : ""}</small></p>
+      <div class="link-row">
+        <a href="/wiki/">All articles</a>
+        <a href="/data-destruction/">Data destruction</a>
+        <a href="/itad/">IT asset disposal</a>
+        <a href="/services/">All services</a>
+      </div>
+    </footer>
+  </article>
+
+  <UgcBlock path={article.path} />
+</Layout>
+
+<style>
+  .wiki-article .prose :global(h2) { margin-top: 2rem; }
+  .wiki-article .prose :global(h3) { margin-top: 1.5rem; }
+  .wiki-article .prose :global(table) { width: 100%; border-collapse: collapse; }
+  .wiki-article .prose :global(th),
+  .wiki-article .prose :global(td) { border: 1px solid var(--color-border); padding: 0.5rem 0.6rem; text-align: left; }
+  .wiki-article footer { margin-top: 2.5rem; border-top: 1px solid var(--color-border); padding-top: 1rem; }
+</style>

@@ -1,0 +1,48 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/old-tv-scrap-value/",
+  h1: "Old TV Scrap Value in Kochi",
+  lede:
+    "What is actually inside a television that anyone will pay for, and why the number is usually smaller than people expect.",
+  answer:
+    "Old TV scrap value in Kochi is small: an LED or LCD set yields a board, a power supply and some aluminium, typically worth ₹100–400 depending on size, while a CRT adds a copper yoke worth a few hundred rupees but carries the cost of leaded-glass handling. Working sets are worth more as resale than as scrap.",
+  takeaways: [
+    "Flat panels: board, power supply and aluminium — modest value.",
+    "CRT: copper yoke and wiring, offset by glass handling costs.",
+    "A working set is worth more sold than scrapped.",
+    "Per-kilo pricing hides all of this; ask for a per-item figure.",
+  ],
+  sections: [
+    { h2: "What is inside", body: [
+      "A flat panel has one or two circuit boards, a power supply, an aluminium frame and a plastic casing. The panel itself is a cost to process, not a value.",
+      "A CRT has a copper deflection yoke, a heavy transformer, wiring and a leaded-glass tube. The copper is the only part anyone wants.",
+    ] },
+    { h2: "Why the number is small", body: [
+      "Televisions are built from cheap materials by weight. There is no gold in a TV board worth chasing and no precious-metal density comparable to a phone. The value in e-waste sits in IT equipment, not in displays.",
+    ] },
+    { h2: "The better question", body: [
+      "If the set works, ask what it is worth as a working television rather than as scrap — the difference is usually several times the scrap figure. If it does not, the honest answer is that recycling is a service, not a payday.",
+    ] },
+  ],
+  limitations: [
+    "Scrap figures are indicative and depend on size and model.",
+    "Cracked panels carry no value.",
+    "We do not pay for CRT glass.",
+  ],
+  faqs: [
+    { q: "How much is a scrap TV worth in Kochi?", a: "Typically ₹100–400 for a flat panel depending on size, and a few hundred rupees of copper in a CRT offset by handling costs." },
+    { q: "Is it worth selling a broken TV?", a: "Rarely. The scrap value is small and the handling cost is real; recycling at no cost is usually the better outcome." },
+    { q: "Do you buy working TVs?", a: "Sometimes, for recent working sets. Send photos and the size for an indicative figure." },
+    { q: "What about the remote and stand?", a: "Include them — a set with its accessories is easier to resell." },
+  ],
+  related: [
+    { label: "Sell an old TV", path: "/sell-old-tv/" },
+    { label: "Scrap price list", path: "/scrap-price/" },
+    { label: "How to dispose of an old TV", path: "/disposal/old-tv/" },
+    { label: "TV recycling service", path: "/tv-recycling-kochi/" },
+  ],
+  serviceType: "Old TV scrap valuation",
+};
+---
+<PageTemplate {...page} />

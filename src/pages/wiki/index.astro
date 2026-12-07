@@ -1,0 +1,72 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import { SITE_URL } from "../../data/site";
+import { getRoute } from "../../data/routes";
+import { loadWiki } from "../../lib/wiki";
+
+const path = "/wiki/";
+const route = getRoute(path)!;
+const { published } = loadWiki();
+
+const byCategory = new Map<string, typeof published>();
+for (const article of published) {
+  byCategory.set(article.category, [...(byCategory.get(article.category) ?? []), article]);
+}
+const categories = [...byCategory.entries()].sort((a, b) => b[1].length - a[1].length);
+
+const label = (category: string) =>
+  category.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Knowledge base", path }];
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+];
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Knowledge Base" lede="Reference material on handling, destruction standards, ITAD process and Indian compliance —
+    written for people who have to make a decision, not for a keyword." path="/wiki/" />
+
+  <DirectAnswer>
+    <p>
+      This knowledge base holds {published.length} reference articles on e-waste handling, data
+      destruction methods, IT asset disposition and compliance in India. Each article is reviewed
+      before publication; anything still in draft stays out of the index and out of the sitemap.
+    </p>
+  </DirectAnswer>
+
+  {categories.map(([category, articles]) => (
+    <section>
+      <h2>{label(category)}</h2>
+      <ul class="check-list">
+        {articles.map((article) => (
+          <li>
+            <a href={article.path}>{article.title}</a>
+            <br />
+            <small>{article.description}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section>
+    <h2>Looking for something specific?</h2>
+    <p>
+      The service pages explain how a job actually runs: <a href="/data-destruction/">data destruction</a>,{" "}
+      <a href="/itad/">IT asset disposal</a> and <a href="/services/">all services</a>.
+    </p>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

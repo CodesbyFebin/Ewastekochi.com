@@ -1,0 +1,86 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import { SITE_URL, whatsappLink } from "../../data/site";
+import { childrenOf, getRoute } from "../../data/routes";
+
+const path = "/industries/";
+const route = getRoute(path)!;
+const children = childrenOf(path);
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Industries", path }];
+const jsonLd = [{
+  "@type": "CollectionPage",
+  "@id": new URL(path, SITE_URL).toString(),
+  name: route.title,
+  description: route.description,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+}];
+
+const faqs = [
+  { q: "Why does the sector matter if the equipment is the same?", a: "Because approval, records and timing are not the same. A bank branch needs sign-off and serial-level records; a startup needs a quick clearance and a buyback number; a factory needs transport for heavy units; a clinic needs storage-bearing machines handled before anything else." },
+  { q: "What if my sector is not listed?", a: "The four pages here are the ones with a genuinely different process. Schools, hospitals, hotels and government offices are already covered as guides in the knowledge base, and everything else runs through corporate collection or ITAD." },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/industries/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Disposal by Industry" lede="Four sectors where the disposal process genuinely differs — in approval chain, records and
+    transport — rather than four pages with the same text and a different noun." path="/industries/" />
+
+  <DirectAnswer>
+    <p>
+      E-waste disposal for businesses in Kochi is shaped by how each sector approves a write-off and
+      what it has to prove afterwards. Banks need serial-level records per branch, startups need a
+      fast clearance and a buyback figure, factories need heavy-unit transport, and clinics need
+      data-bearing machines handled before anything else.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, we're a business looking for e-waste disposal — our sector is:" />
+
+  <section>
+    <h2>Sector pages</h2>
+    <div class="cluster-grid">
+      {children.map((child) => (
+        <article class="cluster-card">
+          <h3><a href={child.path}>{child.title.split("|")[0].trim()}</a></h3>
+          <p>{child.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>What stays the same across all of them</h2>
+    <p>
+      The equipment is broadly identical everywhere: laptops, desktops, monitors, printers, network
+      gear, UPS units and the occasional server. What changes is the constraint — a gate pass, an
+      auditor, a lease return date, a floor that has to be empty by Friday.
+    </p>
+    <p>
+      Whatever the sector, three things are agreed before pickup: the item list, the destruction
+      method for anything with storage, and the format of the record that comes back.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <UgcBlock path={path} />
+</Layout>

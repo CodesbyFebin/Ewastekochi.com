@@ -1,0 +1,59 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/locations/idukki/",
+  h1: "E-Waste Collection in Idukki",
+  lede:
+    "Idukki is hill terrain with long internal drives and a spread of resorts, plantations and small towns. Access, not volume, is usually the deciding factor.",
+  answer:
+    "E-waste collection in Idukki is a feasibility check. Travel time and access are reviewed before volume: a resort or institution with a consolidated batch is workable, while scattered small pickups across the district generally are not. Send the exact location, the item list and how a vehicle reaches the loading point.",
+  takeaways: [
+    "Access and travel time are checked before quantity.",
+    "Resorts, plantations and institutions are the usual sources.",
+    "A vehicle that cannot reach the door changes the plan entirely.",
+    "Large displays and appliances need to be listed with size, not just type.",
+  ],
+  sections: [
+    {
+      h2: "What decides yes or no here",
+      body: [
+        "In a hill district the constraint is rarely the equipment. It is whether a collection vehicle can reach the site, turn around, and load without a long carry. A resort at the end of a narrow approach road is a different job from one on a main road, even with identical equipment.",
+        "State the largest single item and the access route. Those two facts decide more than the item count does.",
+      ],
+    },
+    {
+      h2: "Typical sources",
+      body: [
+        "Resorts and homestays retire televisions, set-top boxes, reception terminals and networking gear. Plantation and processing offices retire older desktops and printers. Schools and small hospitals retire labs and workstations on a cycle.",
+        "Televisions are the recurring bulky item, and a stack of them needs padding and a vehicle with height. That is a planning detail, not a reason to refuse.",
+      ],
+    },
+    {
+      h2: "Data and batteries in a resort batch",
+      body: [
+        "Reception terminals and office machines hold guest and billing data, so drives are removed and destroyed or sanitised with the method recorded. Inverter and UPS batteries from a resort's power backup are separated before transport, and swollen cells are flagged before the visit.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not run a pickup route in Idukki.",
+    "Sites a collection vehicle cannot reach are not collectable without an agreed handover point.",
+    "Scattered small pickups across the district are not viable in one trip.",
+  ],
+  faqs: [
+    { q: "Can we meet the vehicle at the main road?", a: "That is often the practical answer for an awkward access route. Items are handed over at an agreed point and the count is recorded there." },
+    { q: "Do you collect televisions from resorts?", a: "Yes, with the count and sizes stated in advance. A large batch may need to be split across visits or loaded in stages." },
+    { q: "Is there a charge for Idukki?", a: "Possibly, depending on distance, access and volume, and it is quoted before the trip. Nothing is added after the fact." },
+    { q: "What if we only have a few items?", a: "Pool them with a neighbouring site or bring them to Kochi by prior arrangement. A handful of items rarely justifies the journey." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Bulk e-waste pickup", path: "/bulk-e-waste-pickup/" },
+    { label: "Server recycling in Kochi", path: "/server-recycling-kochi/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+  ],
+  serviceType: "E-waste collection feasibility, Idukki",
+};
+---
+<PageTemplate {...page} />

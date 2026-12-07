@@ -1,0 +1,65 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/tv-recycling-kochi/",
+  h1: "Old TV Recycling & Pickup in Kochi",
+  lede:
+    "A television is the bulkiest thing most households ever try to get rid of, and the one most likely to end up on a roadside because nobody will take it.",
+  answer:
+    "Old TV recycling in Kochi covers LED, LCD and CRT televisions. Pickup is available across Kochi and Ernakulam, CRT sets need two to three working days' notice because of weight and glass handling, and the screen, the boards and the casing are separated before material recovery.",
+  takeaways: [
+    "LED, LCD and CRT televisions are all accepted.",
+    "CRT sets are heavy and fragile — advance notice changes the vehicle and the plan.",
+    "Screens are separated from boards and casings before recovery.",
+    "A TV that still works may carry a small buyback value; a cracked panel does not.",
+  ],
+  sections: [
+    {
+      h2: "Why televisions need a separate plan",
+      body: [
+        "A 32-inch LED set is awkward; a 29-inch CRT is around 35 kg of glass and metal in a case that was never designed to be carried by one person. Both need a vehicle that can take the height and a route that ends at a loading point.",
+        "Older CRT glass is leaded in the funnel section, which is why it cannot be mixed with ordinary screen glass or sent through the same recovery line.",
+      ],
+    },
+    {
+      h2: "What we need to know",
+      body: [
+        "How many sets, what type (CRT, LCD, LED, plasma), the screen size, and whether there is a lift or stairs. A single 55-inch set is a different job from six 24-inch monitors from an office.",
+        "If a set still powers on, say so — working televisions can be resold rather than dismantled, and that may be worth something.",
+      ],
+    },
+    {
+      h2: "What happens to it",
+      body: [
+        "The back cover comes off, the boards and cables are removed, the panel and glass are separated, and the plastics go into their own stream. Working sets are tested first and routed to refurbishment instead.",
+      ],
+    },
+    {
+      h2: "Offices, hotels and hostels",
+      body: [
+        "A room-by-room replacement produces a stack of televisions with nowhere to put them. Tell us the count and the floor, and the collection is planned as a single load rather than a series of trips.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not repair televisions.",
+    "We do not remove wall-mounted sets from brackets — the set must be taken down first.",
+    "CRT collections need advance notice; we will not take one on a same-day single-item route.",
+  ],
+  faqs: [
+    { q: "Will you take a TV with a cracked screen?", a: "Yes, as recycling. It will not earn a buyback quote, and if the panel is shattered it should be taped and handled carefully so glass does not spread in the vehicle." },
+    { q: "Do you collect from an apartment?", a: "Yes. Tell us the floor, whether there is a lift, and where a vehicle can stop — a CRT set down three flights of stairs is a two-person job." },
+    { q: "Can I just leave it outside for pickup?", a: "No. Televisions left outside become general waste, get damaged, and are a liability for whoever owns the building. Handover is in person." },
+    { q: "What about the old remote and cables?", a: "Send them with the set. Cables, remotes and set-top boxes are all part of the same electronics stream." },
+  ],
+  related: [
+    { label: "E-waste recycling", path: "/recycling/" },
+    { label: "Monitor recycling", path: "/computer-recycling/" },
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+    { label: "Bulk pickup", path: "/bulk-e-waste-pickup/" },
+  ],
+  serviceType: "Television recycling and pickup",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,48 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/solar-panel-recycling/",
+  h1: "Solar Panel Recycling & Disposal in Kochi",
+  lede:
+    "A solar panel is glass, aluminium, silicon and a junction box — and after twenty years of rooftop service, nobody wants it back.",
+  answer:
+    "Solar panel disposal in Kochi covers rooftop and small commercial arrays. Panels are collected intact, the aluminium frame and junction box are separated, and the glass and laminate go to a specialist route rather than general glass recycling. Inverters and batteries from the same system are handled as separate streams.",
+  takeaways: [
+    "Panels are not ordinary glass — the laminate and silicon need a specialist route.",
+    "Aluminium frames and junction boxes carry the recoverable value.",
+    "Inverters are e-waste; batteries are a separate stream.",
+    "Roof access and panel size decide the collection plan.",
+  ],
+  sections: [
+    { h2: "Why a panel is not just glass", body: [
+      "A module is a sandwich: tempered glass, an encapsulant, silicon cells, a backsheet and an aluminium frame. Separating those layers is a specialist process, and crushing the whole thing produces a mixed glass that nobody can use.",
+      "That is why solar panels sit outside both ordinary glass recycling and ordinary e-waste handling.",
+    ] },
+    { h2: "The rest of the system", body: [
+      "An inverter is electronics and goes into the e-waste stream. Batteries from a hybrid system are a separate chemistry again. Cabling is copper. A decommissioned rooftop system is therefore three or four collections, not one.",
+    ] },
+    { h2: "Removal and access", body: [
+      "Panels are removed from the mounting structure by the installer or the owner's team — we do not work at height. Tell us the count, the dimensions and where the panels will be stacked, and the collection is planned around that.",
+    ] },
+  ],
+  limitations: [
+    "We do not remove panels from roofs or work at height.",
+    "We do not refurbish or test panels for reuse.",
+    "Large utility-scale arrays need a project discussion, not a pickup.",
+  ],
+  faqs: [
+    { q: "Do you buy old solar panels?", a: "No. There is no resale market for end-of-life modules in Kerala; collection is a disposal service, and the value sits in the aluminium frame." },
+    { q: "What happens to the glass?", a: "It goes to a specialist route for laminated glass, not to ordinary glass recycling, because the encapsulant has to be dealt with first." },
+    { q: "Can you take the inverter too?", a: "Yes, as e-waste, in the same job. It is separated from the panels and processed as electronics." },
+    { q: "How many panels is a collection?", a: "A rooftop array is normally one collection. State the count and whether they are already removed from the structure." },
+  ],
+  related: [
+    { label: "Battery recycling", path: "/battery-recycling/" },
+    { label: "Electronic scrap buyers", path: "/electronic-scrap-buyers/" },
+    { label: "What happens to material", path: "/sustainability/" },
+    { label: "Bulk pickup", path: "/bulk-e-waste-pickup/" },
+  ],
+  serviceType: "Solar panel disposal",
+};
+---
+<PageTemplate {...page} />

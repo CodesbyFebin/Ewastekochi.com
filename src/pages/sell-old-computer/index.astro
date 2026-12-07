@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/sell-old-computer/",
+  h1: "Sell Your Old Computer in Kochi",
+  lede:
+    "A desktop is worth more in parts than as a box, and more again if it still runs. Knowing which of those you have is the whole negotiation.",
+  answer:
+    "To sell an old computer in Kochi, send the specification — processor, RAM, storage, graphics card — plus photos and whether it boots. Working desktops and components are bought at a condition-based price confirmed at inspection; incomplete or dead machines are recycled at no cost.",
+  takeaways: [
+    "RAM, SSD and graphics card hold value even when the machine does not.",
+    "A missing drive or a dead board changes the price to material value.",
+    "Office lots are priced per unit against the asset list.",
+    "Data is destroyed before anything is resold.",
+  ],
+  sections: [
+    { h2: "Complete machine or parts",
+      body: [
+        "A working desktop with an SSD, 8 GB or more of RAM and a recent processor is a resale item. The same tower with a dead board is a parts lot: the RAM, the card, the drive and the case have separate values.",
+        "That is why a buyer asking only “how old is it?” is not going to give you a useful number.",
+      ] },
+    { h2: "Office and lab clearances",
+      body: [
+        "A lab of twenty identical machines is easier to price than twenty different ones. Send the asset list, note which units power on, and the quote is per unit with the non-working ones recycled.",
+      ] },
+    { h2: "Data before money",
+      body: [
+        "Drives are destroyed or sanitised before resale, and the method is recorded. If you are selling a working machine, that is also what makes it safe to pass on.",
+      ] },
+  ],
+  limitations: [
+    "No price before inspection.",
+    "Dead boards and incomplete machines are recycled, not bought.",
+    "We do not repair or upgrade machines before buying them.",
+  ],
+  faqs: [
+    { q: "Is an old desktop worth anything?", a: "Often yes, in parts — RAM, storage and a graphics card can outweigh the value of the tower itself." },
+    { q: "Do you buy without the hard drive?", a: "Yes. If you keep the drive, the price drops, and the machine is sold without storage." },
+    { q: "Can you collect a lab of computers?", a: "Yes, with the count and access agreed. One visit is normal for a school or office lab." },
+    { q: "What about monitors?", a: "They can go in the same collection. Working monitors have a small value; cracked panels do not." },
+  ],
+  related: [
+    { label: "Computer recycling", path: "/computer-recycling/" },
+    { label: "Sell old laptop", path: "/sell-old-laptop/" },
+    { label: "Scrap price", path: "/scrap-price/" },
+    { label: "Schools programme", path: "/industries/schools/" },
+  ],
+  serviceType: "Desktop computer buyback",
+};
+---
+<PageTemplate {...page} />

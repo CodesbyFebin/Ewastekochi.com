@@ -1,0 +1,66 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/sell-old-mobile/",
+  h1: "Sell Your Old Mobile Phone in Kochi",
+  lede:
+    "A phone loses value faster than anything else you own. The difference between a good price and a bad one is usually condition, the box, and whether the account is still on it.",
+  answer:
+    "To sell an old mobile in Kochi, send the model, storage size, battery health and photos of the screen and body. A condition-based estimate is given first, confirmed at inspection, and payment is made at handover — after the device is reset and released from your account.",
+  takeaways: [
+    "Screen condition and battery health drive most of the value.",
+    "Original box and charger add a small premium; a cracked back panel removes more.",
+    "Sign out of iCloud or Google before handover — a locked phone cannot be resold.",
+    "Water-damaged and swollen-battery phones are recycled, not bought.",
+  ],
+  sections: [
+    {
+      h2: "What decides the price",
+      body: [
+        "Four things, in order: the model and storage size, whether the screen is original and uncracked, battery health, and whether the device has been opened for repair. Everything else is a small adjustment.",
+        "Accessories matter less than people expect. A box and a cable help; they do not rescue a phone with a failing display.",
+      ],
+    },
+    {
+      h2: "Before you hand it over",
+      body: [
+        "Back up what you need, sign out of the account, disable Find My or the equivalent, and factory reset. A phone that still shows someone else's account is not sellable, and no reputable buyer will take it.",
+        "If the device is managed by an employer, it is not yours to sell — that is an IT asset, and it belongs in the disposal process, not the buyback one.",
+      ],
+    },
+    {
+      h2: "Phones that cannot be sold",
+      body: [
+        "Water damage, a swollen battery, a dead board or a shattered display usually means recycling rather than resale. The materials are still recovered, and the battery is removed and handled separately.",
+        "A swollen phone should not be charged, should not be stored in a drawer next to paper, and should be handed over promptly.",
+      ],
+    },
+    {
+      h2: "Batch and office handsets",
+      body: [
+        "For a set of company handsets, send the model list and count. Released, working devices are quoted per unit; the rest are recycled, and the record covers the whole batch.",
+      ],
+    },
+  ],
+  limitations: [
+    "No price before inspection.",
+    "Account-locked or MDM-enrolled phones are not bought.",
+    "We do not repair phones before buying them.",
+  ],
+  faqs: [
+    { q: "What is my old phone worth?", a: "Model, storage, screen condition and battery health decide it. Send photos and those details for an indicative figure; the confirmed price is set at inspection." },
+    { q: "Do you buy phones with a swollen battery?", a: "No — a swollen cell is a safety item. The phone is recycled and the battery handled separately, at no cost to you." },
+    { q: "Can I sell a phone that still has my account on it?", a: "No. Sign out first. A locked device cannot be verified, so it cannot be resold." },
+    { q: "Do you take tablets too?", a: "Yes, on the same basis: model, screen condition, battery health and whether the account is released." },
+  ],
+  related: [
+    { label: "Sell electronics", path: "/sell-electronics/" },
+    { label: "Mobile data wiping", path: "/mobile-data-wiping/" },
+    { label: "Marketplace", path: "/marketplace/" },
+    { label: "Battery recycling", path: "/battery-recycling/" },
+  ],
+  serviceType: "Mobile phone buyback",
+};
+---
+<PageTemplate {...page} />

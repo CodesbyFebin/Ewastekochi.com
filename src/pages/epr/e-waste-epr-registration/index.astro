@@ -1,0 +1,71 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/epr/e-waste-epr-registration/",
+  h1: "E-Waste EPR Registration: How the CPCB Process Runs",
+  lede:
+    "Registration happens on a single portal, in a category you choose at the start. Choosing the wrong category is the most common reason an application stalls.",
+  answer:
+    "E-waste EPR registration is filed on the CPCB EPR portal: create an account, select the stakeholder category that matches your role, submit company and product details, and respond to CPCB queries until the registration is granted. The category determines the targets that follow, so it has to match what the business actually does.",
+  takeaways: [
+    "The stakeholder category is chosen up front and drives everything after it.",
+    "One company can need more than one category — for example producer and importer.",
+    "Registration is granted by CPCB; it is not automatic on submission.",
+    "Registration does not create recycling certificates or discharge a target.",
+    "Keep the portal credentials and the granted certificate number under document control.",
+  ],
+  sections: [
+    {
+      h2: "The sequence",
+      body: [
+        "The portal workflow is broadly consistent across categories, though the fields differ. Expect to create an account against your organisation's details, select the category, and then complete a form that describes your products and volumes.",
+      ],
+      bullets: [
+        "Create the organisation account on the CPCB EPR portal.",
+        "Select the stakeholder category: producer, importer, brand owner, refurbisher or recycler.",
+        "Enter company details, GST and contact information as required by the form.",
+        "Describe the covered equipment and the quantities placed on the market.",
+        "Submit and respond to any CPCB clarification requests.",
+        "Receive the registration and record the number against your compliance file.",
+      ],
+    },
+    {
+      h2: "Where applications stall",
+      body: [
+        "The recurring problems are administrative rather than technical: a category that does not match the business model, quantities that do not reconcile with what the company actually sells, and contact details that nobody monitors so CPCB queries go unanswered.",
+        "An importer that also brands its own products, or a company that refurbishes and resells, often needs two categories. Filing as one and discovering the gap a year later means re-filing against a deadline.",
+      ],
+    },
+    {
+      h2: "What registration gives you, and what it does not",
+      body: [
+        "It gives you a recognised position on the portal and the ability to report against targets in your category. It does not give you certificates, and it does not by itself mean your obligations for the year are met.",
+        "The target side of the obligation is covered on the compliance page, because it runs on a different clock — annual, measured in certificates, and audited against the quantities you declared at registration.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not file registrations on your behalf.",
+    "We cannot advise which category your business belongs in — that is a legal and tax-position question.",
+    "Portal fields and document requirements change; always follow the current CPCB instructions.",
+  ],
+  faqs: [
+    { q: "How long does registration take?", a: "It depends on how quickly queries are answered rather than on a fixed processing time. Applications that respond to CPCB clarifications promptly move faster than ones that sit." },
+    { q: "Can one company register in two categories?", a: "Yes, and some businesses need to. An importer that also sells under its own brand is the common example." },
+    { q: "Is GST required?", a: "The portal asks for business identifiers as part of the organisation record. Follow the current field requirements on the portal rather than a summary written elsewhere." },
+    { q: "Does registering mean we can trade EPR certificates?", a: "No. Certificates are generated against recycling by registered recyclers. Registration in a producer or importer category does not make you a certificate issuer." },
+  ],
+  sources: [
+    { label: "CPCB E-Waste EPR Portal", href: "https://eprewaste.cpcb.nic.in/" },
+    { label: "CPCB — Central Pollution Control Board", href: "https://cpcb.nic.in/" },
+  ],
+  related: [
+    { label: "EPR overview", path: "/epr/" },
+    { label: "EPR compliance and targets", path: "/epr/e-waste-epr-compliance/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+  ],
+  showBooking: false,
+};
+---
+<PageTemplate {...page} />

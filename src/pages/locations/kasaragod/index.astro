@@ -1,0 +1,59 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/locations/kasaragod/",
+  h1: "E-Waste Collection in Kasaragod",
+  lede:
+    "Kasaragod is the northernmost district and the longest trip from Kochi. That single fact decides almost everything about whether a collection can happen.",
+  answer:
+    "E-waste collection in Kasaragod is handled as a feasibility check. Because it is the farthest district from the Kochi facility, only a substantial batch — an institution, a hospital, a campus or a multi-branch business — is likely to justify the trip. Send the list and location and the team will say plainly whether it can be planned.",
+  takeaways: [
+    "Distance is the binding constraint here, more than item type.",
+    "One large site is far more workable than several small ones.",
+    "Institutional batches (campus, hospital, government office) are the usual fit.",
+    "If a trip cannot be justified, a Kochi drop-off can be arranged instead.",
+  ],
+  sections: [
+    {
+      h2: "Why this district is different",
+      body: [
+        "For most of Kerala the question is volume and access. In Kasaragod the question is whether the trip can be justified at all: it is at the far northern end of the state, and a collection visit consumes a full working day before any handling begins.",
+        "That does not mean nothing gets collected. It means the jobs that happen are the ones where a single site has enough equipment to make the journey sensible.",
+      ],
+    },
+    {
+      h2: "The jobs that fit",
+      body: [
+        "A college or school lab refresh, a hospital replacing workstations, a government office clearing a store room, or a business with several branches in the north that can consolidate equipment at one location first.",
+        "Consolidation is the single most useful thing a customer can do: gather the equipment at one address, with one list, and the trip becomes plannable.",
+      ],
+    },
+    {
+      h2: "If a collection is not possible",
+      body: [
+        "Ask about a drop-off at the Thrippunithura office if you or your transporter are travelling south anyway, and confirm before loading. For data-bearing devices, a sealed and recorded handover works the same whether the items travel in our vehicle or yours.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not run a pickup route in Kasaragod.",
+    "Small or scattered loads are unlikely to be feasible.",
+    "Drop-offs at the office require prior arrangement, not just arrival during office hours.",
+  ],
+  faqs: [
+    { q: "Will you travel this far for one office?", a: "It depends on volume. A single office with a handful of items is unlikely to justify it; a floor clearance or a consolidated multi-branch batch is a different conversation." },
+    { q: "Can several offices pool their equipment?", a: "Yes, and it is the most practical route. Consolidate at one address, produce one list with serials where available, and the trip becomes a single job instead of several." },
+    { q: "How does data destruction work at this distance?", a: "Drives are removed and either destroyed at collection or sealed and transported for destruction, with the same per-serial record. Sealed transport is what keeps the chain intact over a long distance." },
+    { q: "Do you serve nearby areas across the state border?", a: "Ask with the specifics. Collection outside Kerala is not a standard service and is decided case by case, usually only for a substantial batch." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "IT asset disposal", path: "/it-asset-disposal/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Bulk e-waste pickup", path: "/bulk-e-waste-pickup/" },
+  ],
+  serviceType: "E-waste collection feasibility, Kasaragod",
+};
+---
+<PageTemplate {...page} />

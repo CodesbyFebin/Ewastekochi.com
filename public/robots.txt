@@ -1,0 +1,31 @@
+# https://www.ewastekochi.com/robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# AI search / user-fetch agents — allowed: these drive live citations.
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+
+# Training-only agents — allowed by default. Change to `Disallow: /` if you
+# want to keep this content out of future training sets. Blocking these does
+# not affect Search rankings; blocking the user-fetch agents above does.
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.ewastekochi.com/sitemap-index.xml

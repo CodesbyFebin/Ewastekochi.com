@@ -1,0 +1,56 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/certificate-of-destruction/",
+  h1: "Certificate of Destruction in Kochi",
+  lede:
+    "A certificate is only worth what it names. One that says “X kg destroyed” cannot be reconciled against anything; one that names serials can.",
+  answer:
+    "A certificate of destruction in Kochi should name each device by serial, state the method used per device, give the date and identify who performed the work. We issue it for business batches alongside the collection inventory, so the two documents reference the same serial list.",
+  takeaways: [
+    "Serial-level, not weight-level — otherwise it cannot be reconciled.",
+    "One method per device: sanitised and verified, or physically destroyed.",
+    "Issued as a set with the collection receipt, referencing the same list.",
+    "Gaps are recorded as gaps — an unreadable serial is stated, not invented.",
+  ],
+  sections: [
+    { h2: "What a usable certificate contains",
+      body: [
+        "The serial or asset tag, the device type, the method applied, the date, and the party that performed it. Anything less and the document cannot answer the only question anyone asks later: what happened to this specific machine?",
+        "For a mixed batch, that means a line per device. It is more work to produce and it is the entire point.",
+      ] },
+    { h2: "Where certificates go wrong",
+      body: [
+        "The common failures are a batch description instead of a list, a method stated generically as “data destroyed”, and a date that does not match the collection receipt. Each one turns a compliance document into decoration.",
+        "The other failure is issuing one certificate for devices processed by two different parties. A certificate covers what the issuer did.",
+      ] },
+    { h2: "How we produce it",
+      body: [
+        "Serials are captured at handover, in front of the person releasing the items. Processing is recorded per device as it happens. The certificate is generated from those records — which is why an unreadable serial appears as an exception rather than disappearing.",
+      ] },
+    { h2: "For audits and tenders",
+      body: [
+        "If your auditor or tender needs a specific format, send it before the first pickup. Retro-fitting a template onto records captured differently is where most of the friction appears.",
+      ] },
+  ],
+  limitations: [
+    "We certify what we received and processed, not devices handled by others.",
+    "We do not provide legal advice on whether a record satisfies a specific regulator.",
+    "A certificate cannot be issued for a device that was never handed over.",
+  ],
+  faqs: [
+    { q: "Is a certificate of destruction the same as chain of custody?", a: "No. The certificate is the final statement about a device. Chain of custody is the sequence — collection, transport, processing — that makes the certificate credible." },
+    { q: "Can I get one for a single laptop?", a: "Yes, on request. It is usually a line item rather than a full document, but it names the serial and the method." },
+    { q: "What if a drive fails during sanitisation?", a: "It is destroyed instead, and the certificate says destroyed rather than sanitised. That is the honest record, and it is why the method column exists." },
+    { q: "How quickly is it issued?", a: "For a business batch, within a day of processing. The collection inventory is issued at handover, and both reference the same serial list." },
+  ],
+  related: [
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "IT asset disposal", path: "/itad/" },
+    { label: "EPR compliance", path: "/epr/" },
+  ],
+  serviceType: "Certificate of destruction",
+};
+---
+<PageTemplate {...page} />

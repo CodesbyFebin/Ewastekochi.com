@@ -1,0 +1,60 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/locations/infopark-kochi/",
+  h1: "E-Waste Collection at Infopark, Kochi",
+  lede:
+    "Infopark buildings have their own access rules, and a collection that ignores them turns into a van waiting at a gate while a security desk makes phone calls.",
+  answer:
+    "E-waste collection at Infopark Kochi is booked with the building's access rules built in: gate pass, service lift, loading bay and a named contact at the desk. Batches are collected during office hours or an approved after-hours window, and devices are released from MDM before the visit so the batch leaves in one pass.",
+  takeaways: [
+    "Arrange the gate pass and loading access before the collection date.",
+    "Service lifts have weight limits — state the heaviest single item.",
+    "Release MDM enrolment before pickup, not after.",
+    "One inventory per company, even when several floors are involved.",
+  ],
+  sections: [
+    {
+      h2: "Access is the whole job",
+      body: [
+        "A campus building typically needs a gate pass for the vehicle, a nominated person to escort, a service lift booking, and a loading point that is not the main entrance. Each is small; missing any one of them stops the collection.",
+        "Tell us the building, the floor, the lift dimensions if the batch is bulky, and who will meet the vehicle. With those four facts a collection is planned properly the first time.",
+      ],
+    },
+    {
+      h2: "The batches Infopark produces",
+      body: [
+        "Laptops from a refresh, monitors from a floor move, networking gear from a server room change, UPS batteries from a power upgrade, and the occasional rack. The mix matters because it decides the vehicle and the handling.",
+        "Companies in the park often share a building and sometimes a floor. If two teams are clearing at once, keep the inventories separate — merged lists are impossible to reconcile against two asset registers.",
+      ],
+    },
+    {
+      h2: "Data handling on campus",
+      body: [
+        "Developer and support machines carry source code, credentials and sometimes customer data. Drives are sanitised or destroyed with the method agreed before collection, and the record names each serial.",
+        "For after-hours collections, the same rule applies: the batch is counted and signed for at handover, not left with security to be collected later.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not enter a building without a gate pass and an escort.",
+    "We do not collect from an unattended floor or leave items for later pickup.",
+    "We do not handle furniture, cabling in walls or general office waste.",
+  ],
+  faqs: [
+    { q: "Can you collect after office hours?", a: "Yes, where the building permits it and an authorised person is present. The pass and lift booking still apply, and the handover is signed at the same time." },
+    { q: "Do you cover SmartCity as well?", a: "Yes — the same planning applies. Both are inside the standard Kochi coverage area, so the only variables are the building's rules and the batch size." },
+    { q: "What is the largest batch you can take in one visit?", a: "A floor's worth of laptops and monitors is routine. Racks, UPS banks and large volumes need the vehicle and access agreed in advance, and may be split across visits." },
+    { q: "Do you buy back working laptops from companies here?", a: "Yes, condition-based and confirmed after inspection. Working, unlocked devices carry value; devices with unverifiable data are destroyed instead." },
+  ],
+  related: [
+    { label: "IT companies", path: "/industries/it-companies/" },
+    { label: "IT asset disposal", path: "/itad/" },
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Office pickup", path: "/office-e-waste-pickup/" },
+  ],
+  serviceType: "E-waste collection at Infopark Kochi",
+};
+---
+<PageTemplate {...page} />

@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/monitor-recycling/",
+  h1: "Monitor Recycling in Kochi",
+  lede:
+    "Monitors are the heaviest thing in an office clearance and the least valuable per kilo. That combination is why they get left in corridors.",
+  answer:
+    "Monitor recycling in Kochi covers LCD, LED, plasma and CRT displays. Panels are separated from boards and casings before recovery, CRT units are handled as leaded glass with advance notice, and office clearances are collected in one visit where access allows.",
+  takeaways: [
+    "LCD panels contain backlights and boards that must be separated before recovery.",
+    "CRT monitors carry leaded glass and need separate handling.",
+    "Working monitors can carry a small buyback value; cracked panels cannot.",
+    "Office clearances need lift or loading-bay details in advance.",
+  ],
+  sections: [
+    { h2: "What is inside a monitor",
+      body: [
+        "A flat panel has a display assembly, a backlight, one or two circuit boards, a power supply and a plastic or metal casing. Each goes to a different stream, which is why a monitor cannot simply be crushed with mixed e-waste.",
+        "Older CRT units are different: thick leaded glass in the funnel, a heavy transformer, and a discharge risk if opened carelessly. They are handled as a separate stream.",
+      ] },
+    { h2: "Office clearances",
+      body: [
+        "Forty monitors on a floor is a volume and access problem, not a value problem. Tell us the count, the floor, and whether a service lift is available; a clearance that ignores the lift becomes a morning of carrying.",
+      ] },
+    { h2: "What happens to them",
+      body: [
+        "Working units are tested and can be resold; dead ones are dismantled, the panel separated, and the boards and metals recovered. Cracked panels are recycling only.",
+      ] },
+  ],
+  limitations: [
+    "We do not repair monitors.",
+    "We do not remove wall-mounted or bracket-mounted screens.",
+    "CRT collections need advance notice.",
+  ],
+  faqs: [
+    { q: "Do you take monitors with cracked screens?", a: "Yes, as recycling. They carry no buyback value and should be handled carefully so glass does not spread in the vehicle." },
+    { q: "Can you collect a whole floor of monitors?", a: "Yes, with the count and access details agreed first. One visit is normal for a floor if a service lift is available." },
+    { q: "Are old CRT monitors accepted?", a: "Yes, with advance notice. They are heavy and carry leaded glass, so they go on a different route." },
+    { q: "Do monitors have data on them?", a: "Normally no — a monitor is a display, not a computer. The exception is an all-in-one, which is treated as a computer with storage." },
+  ],
+  related: [
+    { label: "Computer recycling", path: "/computer-recycling/" },
+    { label: "TV recycling", path: "/tv-recycling-kochi/" },
+    { label: "Office pickup", path: "/office-e-waste-pickup/" },
+    { label: "Printer recycling", path: "/printer-recycling/" },
+  ],
+  serviceType: "Monitor and display recycling",
+};
+---
+<PageTemplate {...page} />

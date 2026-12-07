@@ -1,0 +1,68 @@
+---
+export const prerender = false;
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../../lib/auth";
+import { listCallbacks, pipelineMetrics, recentEvents } from "../../../lib/db";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const metrics = pipelineMetrics();
+const callbacks = listCallbacks("open");
+const events = recentEvents(25);
+---
+<AdminLayout title="Ops">
+  <h1>Operations</h1>
+
+  <div class="cards">
+    <div class="card"><b>{metrics.total}</b> leads</div>
+    <div class="card"><b>{metrics.pendingApprovals}</b> awaiting approval</div>
+    <div class="card"><b>{metrics.slaBreaches}</b> past SLA</div>
+    <div class="card"><b>{metrics.openCallbacks}</b> callbacks due</div>
+    <div class="card"><b>{metrics.collectedThisWeek}</b> collected (7d)</div>
+    <div class="card"><b>{metrics.images}</b> photos</div>
+  </div>
+
+  <h2>Run the SLA sweep</h2>
+  <p class="muted">
+    Nudges quiet customers, opens callbacks, and escalates anything that has sat past its deadline.
+    Idempotent — running it twice does not double-message anyone. Point a cron at it:
+  </p>
+  <pre>curl -X POST -H "x-sweep-token: $SWEEP_TOKEN" {Astro.url.origin}/api/ops/sweep/</pre>
+  <form method="post" action="/api/ops/sweep/">
+    <button type="submit">Run sweep now</button>
+  </form>
+
+  <h2>Callbacks due</h2>
+  {callbacks.length === 0 ? <p class="muted">None open.</p> : (
+    <table>
+      <thead><tr><th>Due</th><th>Lead</th><th>Customer</th><th>Reason</th></tr></thead>
+      <tbody>
+        {callbacks.map((row) => (
+          <tr>
+            <td>{row.due_at}</td>
+            <td><a href={`/admin/leads/${row.lead_id}/`}>{row.lead_ref}</a></td>
+            <td>{row.lead_name ?? "—"} · {row.phone ?? "—"}</td>
+            <td>{row.reason}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+
+  <h2>Recent activity</h2>
+  <table>
+    <thead><tr><th>When</th><th>Agent</th><th>Action</th><th>Detail</th></tr></thead>
+    <tbody>
+      {events.map((event) => (
+        <tr><td>{event.created_at}</td><td>{event.agent}</td><td>{event.action}</td><td>{event.detail}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <style>
+    .cards { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); margin-bottom: 1rem; }
+    .card { background: var(--color-surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; }
+    .card b { display: block; font-size: 1.5rem; }
+    pre { background: #0f1c15; color: #d7f0e2; padding: 0.8rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</AdminLayout>

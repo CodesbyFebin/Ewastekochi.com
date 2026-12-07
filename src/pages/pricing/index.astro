@@ -1,0 +1,109 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../../data/site";
+import { PICKUP_PLANS } from "../../data/prices";
+import { getRoute } from "../../data/routes";
+
+const path = "/pricing/";
+const route = getRoute(path)!;
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Pricing", path }];
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+];
+
+const faqs = [
+  { q: "Is household pickup really free?", a: "Yes, for eligible household collections inside Kochi and Ernakulam district. Out-of-district collection can carry a charge based on distance and volume, quoted before the visit." },
+  { q: "What does the ₹499 business pickup cover?", a: "A scheduled collection for an office batch, with an inventory and a destruction record. Volume, access and distance can change the figure, and the quote is confirmed before the visit." },
+  { q: "Do you charge for data destruction?", a: "Wiping and shredding are included in a business or ITAD job. For a single household device, ask — it depends on the device and the method." },
+  { q: "Are there hidden charges?", a: "No. If something changes the price — a CRT television, a fifth-floor walk-up with no lift, a batch larger than described — it is said before the work, not added after." },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/pricing/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Pricing for Pickup, Recycling &amp; ITAD" lede="Four ways to work with us, and what each one costs. Household collection is free; business work is
+    priced by volume and by the records you need." path="/pricing/" />
+
+  <DirectAnswer>
+    <p>
+      Household e-waste pickup in Kochi and Ernakulam is free for eligible items. Business collection
+      starts at ₹499 per pickup and depends on volume, access and distance; ITAD projects and
+      multi-site corporate work are quoted per project. Any charge is confirmed before the visit.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'd like a quote for my pickup — here are the details:" />
+
+  <section>
+    <h2>Plans</h2>
+    <div class="cluster-grid">
+      {PICKUP_PLANS.map((plan) => (
+        <article class="cluster-card plan">
+          <h3>{plan.name}</h3>
+          <p class="plan-price">{plan.price}</p>
+          <p>{plan.detail}</p>
+          <ul class="check-list">
+            {plan.includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>What changes the figure</h2>
+    <ul class="check-list">
+      <li><strong>Volume.</strong> A laptop bag and a floor clearance are different jobs.</li>
+      <li><strong>Access.</strong> A service lift and a loading bay cost nothing; four flights of stairs cost time.</li>
+      <li><strong>Item type.</strong> CRT televisions and heavy appliances need a different vehicle.</li>
+      <li><strong>Distance.</strong> Outside Ernakulam district, travel is quoted rather than absorbed.</li>
+      <li><strong>Records.</strong> Serial-level inventory and destruction certificates take time to produce, and that time is in the price.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What is always included</h2>
+    <p>
+      A feasibility check before a date is promised, separation of data-bearing devices, an agreed
+      destruction method, and a record of what was collected. Buyback is separate: if a device still
+      works, its value comes off the cost — it is not a discount invented at the door.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section>
+    <h2>Ask for a figure</h2>
+    <p>
+      Send the item list, the area and the access details. You get a number before anyone drives out.
+      Call <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or message on{" "}
+      <a href={whatsappLink("Hi, I'd like a quote — items, area and access details:")}>WhatsApp</a>.
+    </p>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

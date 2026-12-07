@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/aluva/",
+  h1: "E-Waste Collection in Aluva",
+  lede:
+    "Aluva mixes older houses with new apartment blocks along the river, so the load is usually household — appliances, batteries and a decade of small electronics.",
+  answer:
+    "E-waste collection in Aluva covers households, shops and small offices inside the standard Kochi and Ernakulam coverage area. Inverter batteries, televisions and appliances are the common items, collection is free for eligible household loads, and bulky items like CRT televisions need two to three working days' notice.",
+  takeaways: [
+    "Standard coverage — household pickup is free for eligible items.",
+    "Inverter and UPS batteries are the most common Aluva load.",
+    "Large appliances and CRT sets change the vehicle, so give notice.",
+    "Shops and small offices are priced as business batches.",
+  ],
+  sections: [
+    { h2: "What Aluva households actually hand over",
+      body: [
+        "Inverter batteries first — a failed unit sits under the stairs for a monsoon or two before anyone deals with it. Then televisions, washing machines, mixers, and the drawer of phones and chargers.",
+        "The batteries are the safety item. A leaking lead-acid block damages the floor and the air around it, and a swollen lithium cell should not wait in a cupboard.",
+      ] },
+    { h2: "Houses, apartments and the riverfront",
+      body: [
+        "Independent houses usually have space to stage items near the gate, which makes the visit quick. Apartment blocks need the floor, the lift and the parking position agreed in advance — the same rules as anywhere else in the district.",
+      ] },
+    { h2: "Shops and small offices",
+      body: [
+        "A shop refit produces counters, printers, a CCTV recorder and a UPS. That is a business batch rather than a household one, priced by volume, with an inventory and a destruction record for the recorder and the billing machine.",
+      ] },
+  ],
+  limitations: [
+    "We do not handle furniture, general shop waste or construction debris.",
+    "We do not remove wall-mounted units or installed cabling.",
+    "CRT televisions and large appliances need advance notice.",
+  ],
+  faqs: [
+    { q: "Do you collect inverter batteries in Aluva?", a: "Yes, as part of a household pickup. Tell us the size — they are heavier than people expect — and whether there are stairs." },
+    { q: "Is there a charge?", a: "Household collection is free for eligible items inside Kochi and Ernakulam district. Business batches start at ₹499." },
+    { q: "Can you take a washing machine or fridge?", a: "Yes, as an appliance. List it with its size, because it changes the vehicle requirement." },
+    { q: "How much notice do you need?", a: "One working day for a small load, two to three for bulky items or a full cleanout." },
+  ],
+  related: [
+    { label: "Battery recycling", path: "/battery-recycling/" },
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+    { label: "Coverage", path: "/coverage/" },
+    { label: "TV recycling", path: "/tv-recycling-kochi/" },
+  ],
+  serviceType: "E-waste collection in Aluva",
+};
+---
+<PageTemplate {...page} />

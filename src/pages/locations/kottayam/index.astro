@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/kottayam/",
+  h1: "E-Waste Collection in Kottayam",
+  lede:
+    "Kottayam retires a lot of equipment in bursts — a college lab, a hospital block, a printing press — and very little of it in single items.",
+  answer:
+    "E-waste collection in Kottayam is a feasibility-check service: institutions, hospitals, schools and presses with a batch of equipment are the workable jobs, while a single household device rarely justifies the trip. Send the item list, the exact location and access details for a clear answer.",
+  takeaways: [
+    "Batch collections from institutions are the realistic case.",
+    "Medical and printing equipment both carry data-bearing hardware.",
+    "Consolidating at one address is what makes a trip plannable.",
+    "Single small items are usually better brought to Kochi.",
+  ],
+  sections: [
+    { h2: "Why the demand here is institutional",
+      body: [
+        "Kottayam's economy runs on publishing, rubber, healthcare and education, and each of those retires electronics in cycles rather than one at a time: a press replacing its pre-press machines, a college retiring a lab, a hospital refreshing reporting workstations.",
+        "That suits a planned trip. Tell us roughly when the cycle lands and it can be scheduled with others in the district rather than as an emergency.",
+      ] },
+    { h2: "The data question in a hospital or press",
+      body: [
+        "A reporting workstation holds patient records; a pre-press machine holds job files and customer artwork; the multifunction printer in either holds a copy of everything scanned. All three are data-bearing, and all three are routinely left out of a disposal list.",
+      ] },
+    { h2: "What to send",
+      body: [
+        "The item list with counts, the exact location and whether a vehicle can reach the loading point, whether any device holds data, and any deadline — a lease end, an inspection, a shifting date.",
+      ] },
+  ],
+  limitations: [
+    "We do not run a pickup route in Kottayam.",
+    "Single household items are generally not viable on their own.",
+    "We do not handle furniture, files or general institutional waste.",
+  ],
+  faqs: [
+    { q: "Do you collect from Kottayam colleges?", a: "Yes, as a planned batch. Lab clearances are the typical job — send the machine count and the date the room has to be empty." },
+    { q: "Is there a charge?", a: "Outside Kochi and Ernakulam district a charge may apply depending on distance and volume, quoted before the trip rather than after." },
+    { q: "Can a hospital book a departmental collection?", a: "Yes, department by department with its own list. A combined list for a whole hospital cannot be reconciled against its asset registers." },
+    { q: "What about a single laptop?", a: "Bring it to Kochi by prior arrangement, or pool it with a nearby office. One device rarely justifies the journey." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Hospitals", path: "/industries/hospitals/" },
+    { label: "Schools", path: "/industries/schools/" },
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+  ],
+  serviceType: "E-waste collection feasibility, Kottayam",
+};
+---
+<PageTemplate {...page} />

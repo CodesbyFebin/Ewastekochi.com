@@ -1,0 +1,16 @@
+---
+import Hero from "../components/Hero.astro";
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Page not found | Ewaste Kochi" description="That page does not exist. Find e-waste pickup, data destruction and ITAD services in Kochi." path="/404/" noindex>
+  <Hero h1="That page does not exist" lede="The link may be old, or the page may have moved. These are the pages people usually want:" path="/404.astro/" />
+  <div class="link-row">
+    <a href="/services/">All services</a>
+    <a href="/home-e-waste-pickup/">Home pickup</a>
+    <a href="/data-destruction/">Data destruction</a>
+    <a href="/itad/">ITAD for business</a>
+    <a href="/coverage/">Coverage</a>
+    <a href="/wiki/">Knowledge base</a>
+    <a href="/contact/">Contact</a>
+  </div>
+</Layout>

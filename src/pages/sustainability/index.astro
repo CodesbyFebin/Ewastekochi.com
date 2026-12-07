@@ -1,0 +1,68 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/sustainability/",
+  h1: "What Happens to the Material",
+  lede:
+    "Recycling is a chain of handoffs. This page describes where each fraction goes after a device is dismantled — and which claims we are not willing to make about it.",
+  answer:
+    "After collection, devices are sorted, data-bearing storage is destroyed or sanitised, and the remainder is dismantled into fractions: ferrous and non-ferrous metals, circuit boards, plastics, glass and batteries. Each fraction goes to a downstream processor; the recovery rate depends on the mix, not on a slogan.",
+  takeaways: [
+    "The value sits in circuit boards, metals and batteries — not in the plastic casing.",
+    "Batteries are the one fraction that must never be mixed with general scrap.",
+    "Material recovery rates depend on the device mix, so we quote them per batch, not as a badge.",
+    "We do not claim 'zero landfill' as a certification; we describe the route each fraction takes.",
+  ],
+  sections: [
+    {
+      h2: "The journey after collection",
+      body: [
+        "Collected equipment is sorted by type and by whether it holds data. Devices with storage are separated first — that is a data decision, not a recycling one — and only then does the hardware move into dismantling.",
+        "Dismantling separates the material streams: steel and aluminium, copper and brass, circuit boards, cables, plastics, glass from monitors, and batteries. Each stream has a different downstream buyer and a different recovery value.",
+      ],
+    },
+    {
+      h2: "Where the value actually is",
+      body: [
+        "The economics of e-waste come from circuit boards, connectors and batteries. A desktop tower is mostly steel and plastic by weight, and mostly circuit board by value. That is why a mixed load is priced on its boards and its working devices, not on its kilograms.",
+        "Precious-metal recovery happens at a refiner, not at a collection site. Anyone claiming to extract gold in a warehouse in Kochi is describing something else, usually with acid.",
+      ],
+    },
+    {
+      h2: "The fractions that need care",
+      body: [
+        "Batteries are the safety-critical stream: lithium cells can ignite if punctured or crushed, and lead-acid units need separate handling. They are removed before anything is baled or crushed, and swollen cells are flagged at collection.",
+        "Monitors and televisions carry glass that needs separate processing, and older CRT units carry leaded glass that must not be mixed with ordinary screen glass. This is why CRT televisions need advance notice — the transport and the route are different.",
+      ],
+    },
+    {
+      h2: "What we will not claim",
+      body: [
+        "Zero landfill is a strong claim that depends on every downstream partner, on every fraction, on every day. We describe the route each fraction takes and we will tell you which processor it goes to if you ask. We do not put a zero-landfill badge on the site, because we cannot audit our partners' entire operation.",
+        "Similarly, we do not publish a recovery percentage as a fixed number. Ask for a batch and we will tell you what that batch yielded, which is a fact rather than a slogan.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not claim zero-landfill certification or a fixed material-recovery percentage.",
+    "We do not refine precious metals ourselves; boards go to a refiner.",
+    "We do not accept hazardous process waste, chemicals or biomedical waste.",
+  ],
+  faqs: [
+    { q: "How much of a laptop is actually recycled?", a: "By weight, most of it: metals, plastics and boards all have downstream routes. By value, the circuit board dominates. The honest answer for a specific batch is a number we can give after processing, not a marketing figure." },
+    { q: "Do you recover gold and silver yourselves?", a: "No. Boards and connectors go to a refiner that does. Recovery at that scale needs processes and licences that a collection and dismantling operation does not have." },
+    { q: "What happens to the plastic?", a: "Plastic fractions are baled and sold into recycling streams where a buyer exists for that polymer. Mixed and contaminated plastics are the hardest fraction, and pretending otherwise would be misleading." },
+    { q: "Can I see where my batch went?", a: "For business batches, yes — the inventory and destruction record name what was received, and we can tell you which downstream route the fractions took." },
+  ],
+  related: [
+    { label: "How the process works", path: "/process/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "EPR and compliance", path: "/epr/" },
+    { label: "Vetting a recycler", path: "/best/" },
+  ],
+  serviceType: "E-waste material recovery and routing",
+  showBooking: false,
+};
+---
+<PageTemplate {...page} />

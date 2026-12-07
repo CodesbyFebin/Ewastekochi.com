@@ -1,0 +1,200 @@
+---
+// The single <head> component. Every page renders exactly one of these, fed by
+// the route registry (src/data/routes.ts) rather than titles typed into pages.
+//
+// Structured data policy for this site:
+//  - One @graph per page: LocalBusiness + WebSite + the page's own nodes.
+//  - No aggregateRating: this business has no reviewed rating feed wired up, and
+//    inventing one is a manual-action risk, not an optimisation.
+//  - No hasCredential / certification claims: src/data/site.ts documents the
+//    policy ("available-on-request-without-structured-claim"). Add them only
+//    when the certificates exist and have been reviewed.
+import { SITE_URL, BUSINESS } from "../data/site";
+import { resolveSeoMetadata } from "../data/seoOverrides";
+import { sanitizeJsonLdBlocks } from "../lib/schemaSafety";
+import { getRoute } from "../data/routes";
+
+interface HreflangEntry {
+  lang: string;
+  href: string;
+}
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: Record<string, unknown>[];
+  hreflang?: HreflangEntry[];
+  imageAlt?: string;
+  breadcrumbs?: Crumb[];
+  noindex?: boolean;
+  image?: string;
+}
+
+const {
+  title: inputTitle,
+  description: inputDescription,
+  path,
+  jsonLd = [],
+  hreflang = [],
+  imageAlt,
+  breadcrumbs,
+  noindex = false,
+  image,
+} = Astro.props;
+
+const canonicalUrl = new URL(path, SITE_URL).toString();
+const { title, description } = resolveSeoMetadata(path, inputTitle, inputDescription);
+const route = getRoute(path);
+const isArticle = route?.sitemapGroup === "wiki" || route?.type === "legal" || jsonLd.some((b) => b["@type"] === "Article");
+const ogImage = new URL(image ?? "/img/og-cover.jpg", SITE_URL).toString();
+// Alt text for the share card. Describes the photograph, not the page, because
+// that is what a screen reader announces when the card is read aloud.
+const ogImageAlt =
+  imageAlt ??
+  "The Ewaste Kochi collection team and a branded truck outside the facility in Thrippunithura, Kochi";
+const robots = noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1";
+
+// Site-level nodes, identical on every page so the entity is stable.
+const organizationNode = {
+  "@type": "LocalBusiness",
+  "@id": `${SITE_URL}/#organization`,
+  name: BUSINESS.name,
+  legalName: BUSINESS.legalName,
+  url: SITE_URL,
+  telephone: BUSINESS.phone,
+  email: BUSINESS.email,
+  image: ogImage,
+  logo: new URL("/favicon.svg", SITE_URL).toString(),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: BUSINESS.address.streetAddress,
+    addressLocality: BUSINESS.address.addressLocality,
+    addressRegion: BUSINESS.address.addressRegion,
+    postalCode: BUSINESS.address.postalCode,
+    addressCountry: BUSINESS.address.addressCountry,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: BUSINESS.geo.latitude,
+    longitude: BUSINESS.geo.longitude,
+  },
+  knowsAbout: [
+    "E-waste recycling",
+    "IT asset disposition",
+    "Data destruction",
+    "Hard drive shredding",
+    "Extended Producer Responsibility",
+    "E-Waste (Management) Rules 2022",
+    "Battery recycling",
+  ],
+  areaServed: [
+    { "@type": "City", name: "Kochi" },
+    { "@type": "AdministrativeArea", name: "Ernakulam" },
+    { "@type": "State", name: "Kerala" },
+  ],
+  openingHours: BUSINESS.hours,
+  sameAs: [...BUSINESS.sameAs],
+};
+
+const websiteNode = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: BUSINESS.name,
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  inLanguage: "en-IN",
+};
+
+const SPEAKABLE = {
+  "@type": "SpeakableSpecification",
+  cssSelector: ["h1", ".direct-answer p", ".takeaways li", "[data-speakable]"],
+};
+
+// Site-level nodes are emitted once, below, with stable @ids. Pages that also
+// declare their own LocalBusiness/Organization/WebSite would create a second
+// entity with the same @id, so those are dropped here.
+const SITE_LEVEL = new Set(["LocalBusiness", "Organization", "WebSite"]);
+const pageNodes = jsonLd
+  .filter((block) => !SITE_LEVEL.has(String(block["@type"])))
+  .map((block) => {
+  // Articles get the same speakable hint as pages: h1, direct answer, footer note.
+  if (["Article", "BlogPosting", "CollectionPage"].includes(String(block["@type"]))) {
+    return { ...block, speakable: SPEAKABLE };
+  }
+  if (block["@type"] === "WebPage") {
+    return {
+      ...block,
+      "@id": canonicalUrl,
+      url: canonicalUrl,
+      name: title,
+      description,
+      // Speakable marks the two elements an assistant should read aloud: the H1
+      // and the direct-answer paragraph. It is a hint, not a ranking factor.
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", ".direct-answer p", ".takeaways li", "[data-speakable]"],
+      },
+    };
+  }
+  return block;
+});
+
+const hasBreadcrumb = pageNodes.some((block) => block["@type"] === "BreadcrumbList");
+const breadcrumbNode =
+  breadcrumbs && breadcrumbs.length && !hasBreadcrumb
+    ? {
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#breadcrumb`,
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: new URL(crumb.path, SITE_URL).toString(),
+        })),
+      }
+    : null;
+
+const graph = sanitizeJsonLdBlocks([
+  organizationNode,
+  websiteNode,
+  ...pageNodes,
+  ...(breadcrumbNode ? [breadcrumbNode] : []),
+] as Record<string, unknown>[]);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={robots} />
+{hreflang.length
+    ? hreflang.map((entry) => <link rel="alternate" hreflang={entry.lang} href={entry.href} />)
+    : [
+        <link rel="alternate" hreflang="en-IN" href={canonicalUrl} />,
+        <link rel="alternate" hreflang="x-default" href={canonicalUrl} />,
+      ]}
+
+<meta property="og:type" content={isArticle ? "article" : "website"} />
+<meta property="og:site_name" content={BUSINESS.name} />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+{route?.lastReviewed && <meta property="article:modified_time" content={route.lastReviewed} />}
+
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />

@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/e-waste/",
+  h1: "What Is E-Waste? A Kochi Guide",
+  lede:
+    "Anything with a plug, a battery or a circuit board that has stopped being useful — and the reason it cannot go in the bin.",
+  answer:
+    "E-waste is discarded electrical and electronic equipment: laptops, phones, televisions, printers, batteries, appliances and the cables between them. In Kochi it is collected separately from household waste because it contains recoverable metals and hazardous materials, and because devices with storage carry data that must be destroyed first.",
+  takeaways: [
+    "If it has a plug, a battery or a board, it is e-waste.",
+    "Recoverable metals make it valuable; lead, mercury and lithium make it hazardous.",
+    "Data-bearing devices are a separate problem from material recovery.",
+    "Kochi and Ernakulam district have free household collection.",
+  ],
+  sections: [
+    { h2: "The five families", body: [
+      "IT and telecom equipment — computers, servers, routers, phones. Consumer electronics — televisions, audio, cameras. Batteries and power backup — UPS, inverter, lithium cells. Home appliances — refrigerators, washing machines, air conditioners. Small electrical items — cables, chargers, bulbs, switches.",
+    ] },
+    { h2: "Why it cannot go in household waste", body: [
+      "A laptop in general waste loses its copper, aluminium and gold to a landfill, and releases lead, mercury and brominated flame retardants on the way. A lithium cell in a collection truck is a fire risk.",
+      "Burning cable to recover copper — still done — releases dioxins and is both illegal and dangerous.",
+    ] },
+    { h2: "The data layer", body: [
+      "Every device with storage holds a copy of something: documents, photographs, patient records, transaction logs, scans. That is why e-waste handling starts with a data decision rather than a weight.",
+    ] },
+    { h2: "What happens in Kochi", body: [
+      "Doorstep collection across Kochi and Ernakulam district, separation of storage and batteries, dismantling into fractions, and a record for business batches. The process page covers each step, and the coverage page lists where collection runs.",
+    ] },
+  ],
+  limitations: [
+    "We do not handle biomedical, chemical or hazardous process waste.",
+    "We do not accept leaking batteries without prior arrangement.",
+    "We do not recover data from devices.",
+  ],
+  faqs: [
+    { q: "Is a broken device still e-waste?", a: "Yes — more so. A device that does not work has no resale value but still contains recoverable material and, often, intact storage." },
+    { q: "Are cables e-waste?", a: "Yes. Copper cable is one of the most recycled fractions, and burning it to recover the copper is illegal." },
+    { q: "What about a fridge or washing machine?", a: "Yes, as an appliance. They need to be listed with their size because they change the vehicle." },
+    { q: "How do I get rid of it?", a: "Book a collection with the item list and your area. Household pickup is free for eligible items in Kochi and Ernakulam district." },
+  ],
+  related: [
+    { label: "How recycling works", path: "/process/" },
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+    { label: "Knowledge base", path: "/wiki/" },
+    { label: "Blog", path: "/blog/" },
+  ],
+  serviceType: "E-waste information",
+};
+---
+<PageTemplate {...page} />

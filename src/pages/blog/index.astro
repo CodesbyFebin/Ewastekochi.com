@@ -1,0 +1,61 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import { SITE_URL } from "../../data/site";
+import { getRoute } from "../../data/routes";
+import { loadBlog } from "../../lib/wiki";
+
+const path = "/blog/";
+const route = getRoute(path);
+const { published } = loadBlog();
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Blog", path }];
+const jsonLd = [
+  {
+    "@type": "Blog",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: "E-Waste Blog — Ewaste Kochi",
+    description: "Guides on e-waste handling, data destruction and compliance in Kochi and Kerala.",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    blogPost: published.slice(0, 20).map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: new URL(post.path, SITE_URL).toString(),
+    })),
+  },
+];
+---
+<Layout title={route?.title ?? "E-Waste Blog | Ewaste Kochi"} description={route?.description ?? "Guides on e-waste handling, data destruction and compliance in Kochi and Kerala."} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Blog" lede="Guides on handling, destruction and compliance — written for people who have to decide something." path="/blog/" />
+
+  <DirectAnswer>
+    <p>
+      {published.length} articles on e-waste handling, data destruction and Indian compliance, each
+      reviewed before publication. Every article links to the service that acts on it.
+    </p>
+  </DirectAnswer>
+
+  <section>
+    <ul class="check-list">
+      {published.map((post) => (
+        <li>
+          <a href={post.path}>{post.title}</a><br />
+          <small>{post.description}</small>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Looking for something else?</h2>
+    <p>
+      The <a href="/wiki/">knowledge base</a> has reference material, and <a href="/services/">services</a>{" "}
+      explains how a job actually runs.
+    </p>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

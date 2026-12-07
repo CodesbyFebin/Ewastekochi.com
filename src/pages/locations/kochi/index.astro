@@ -1,0 +1,103 @@
+---
+import UgcBlock from "../../../components/UgcBlock.astro";
+import Hero from "../../../components/Hero.astro";
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../../components/DirectAnswer.astro";
+import CtaBar from "../../../components/CtaBar.astro";
+import BookingForm from "../../../components/BookingForm.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../../../data/site";
+import { ROUTES, getRoute } from "../../../data/routes";
+
+const path = "/locations/kochi/";
+const route = getRoute(path)!;
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Coverage", path: "/coverage/" },
+  { name: "Kochi", path },
+];
+
+const neighbourhoods = ROUTES.filter(
+  (r) => r.type === "location" && ["/locations/kakkanad/", "/locations/aluva/", "/locations/ernakulam-south/", "/locations/infopark-kochi/"].includes(r.path),
+);
+
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: new URL(item.path, SITE_URL).toString(),
+    })),
+  },
+];
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Collection in Kochi" lede="The city is the standard service area, not a feasibility check: collection runs here every week,
+    and the only question is which slot fits your area." path="/locations/kochi/" />
+
+  <DirectAnswer>
+    <p>
+      E-waste collection in Kochi is a standard doorstep service: households book a free pickup for
+      eligible items, offices book a scheduled batch from ₹499, and the whole city plus Ernakulam
+      district is covered. Areas outside the district are feasibility checks, which is why they sit on
+      a separate page.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'm in Kochi and need a pickup — here are the items:" />
+
+  <section>
+    <h2>Neighbourhood pages</h2>
+    <p>Areas with enough local detail to be worth their own page:</p>
+    <ul class="check-list">
+      {neighbourhoods.map((item) => (
+        <li><a href={item.path}>{item.title.split("|")[0].trim()}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>What is covered, and what is not</h2>
+    <p>
+      Kochi city, the Ernakulam suburbs and the surrounding panchayats are standard coverage.
+      Thiruvananthapuram, Kozhikode, Thrissur, Kottayam, Kollam, Palakkad, Alappuzha, Pathanamthitta,
+      Idukki, Wayanad and Kasaragod are handled as feasibility checks — volume, access and route are
+      reviewed before a date is agreed.
+    </p>
+    <p>
+      The distinction matters because a promise of same-day service in Kasaragod would be a lie. The
+      <a href="/coverage/">coverage page</a> explains how a feasibility check actually works.
+    </p>
+  </section>
+
+  <section>
+    <h2>How a Kochi pickup runs</h2>
+    <p>
+      Send the item list and area; the team confirms whether it fits one visit. Items are counted at
+      handover, data-bearing devices are separated, and the destruction method is agreed before they
+      leave your hands. Business batches get an inventory and a record.
+    </p>
+    <p>
+      Call <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or message on{" "}
+      <a href={whatsappLink("Hi, I'm in Kochi and need a pickup:")}>WhatsApp</a>.
+    </p>
+  </section>
+
+  <section id="book">
+    <h2>Book a Kochi pickup</h2>
+    <BookingForm sourcePath={path} />
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

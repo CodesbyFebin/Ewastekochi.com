@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/sell-old-laptop/",
+  h1: "Sell Your Old Laptop in Kochi",
+  lede:
+    "Laptops are the best-value item in household e-waste, and the one where condition matters most. Two machines of the same age can be worth three times different amounts.",
+  answer:
+    "To sell an old laptop in Kochi, send the model, processor, RAM, storage, battery health and photos of the screen and body. A condition-based estimate is given first and confirmed at inspection; working, unlocked machines are bought, and dead or account-locked ones are recycled at no cost.",
+  takeaways: [
+    "SSD, RAM and battery health decide more of the price than the year.",
+    "A cracked screen usually means recycling, not buyback.",
+    "Remove the account and any company enrolment before handover.",
+    "Business-grade machines hold value longer than consumer models.",
+  ],
+  sections: [
+    { h2: "What raises the price",
+      body: [
+        "An SSD rather than a spinning disk, 8 GB of RAM or more, a battery that still holds a charge, and an intact screen. A business model — ThinkPad, Latitude, EliteBook, MacBook — is worth more than a consumer laptop of the same age because it is built to be repaired.",
+        "Original charger and box help a little; they do not rescue a failing hinge.",
+      ] },
+    { h2: "What kills the value",
+      body: [
+        "A cracked panel, liquid damage, a dead board, or a device locked to an account. Each of those turns a buyback into a recycling job, because the repair cost exceeds the resale value.",
+      ] },
+    { h2: "The handover",
+      body: [
+        "Back up, sign out, reset, and bring the charger. The device is inspected at your door, the figure is confirmed, and payment is made on the spot. If the figure is not acceptable, the laptop is recycled instead — the pickup still happens.",
+      ] },
+  ],
+  limitations: [
+    "No firm price before inspection.",
+    "Locked or MDM-enrolled laptops are not bought.",
+    "We do not repair devices before buying them.",
+  ],
+  faqs: [
+    { q: "How much is my laptop worth?", a: "Send the model, specs, battery health and photos. The band is wide until someone sees the screen and the keyboard; that is why the confirmed figure comes at inspection." },
+    { q: "Do you buy laptops that do not power on?", a: "Rarely — usually they are recycled at no cost. A dead board has material value, not resale value." },
+    { q: "Can I sell a company laptop?", a: "Only if the company has written it off and released it. Otherwise it is an asset disposal, not a sale." },
+    { q: "Do you take MacBooks?", a: "Yes. They hold value well, but a locked Apple ID makes the device unsellable." },
+  ],
+  related: [
+    { label: "Sell electronics", path: "/sell-electronics/" },
+    { label: "Laptop recycling", path: "/laptop-recycling/" },
+    { label: "Scrap price", path: "/scrap-price/" },
+    { label: "IT asset disposal", path: "/itad/" },
+  ],
+  serviceType: "Laptop buyback",
+};
+---
+<PageTemplate {...page} />

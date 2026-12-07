@@ -1,0 +1,75 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/chain-of-custody/",
+  h1: "Chain of Custody for IT Disposal",
+  lede:
+    "Chain of custody is not a certificate you buy at the end. It is the record of who held what, from the moment the device left your desk to the moment it stopped existing.",
+  answer:
+    "Chain of custody for IT disposal in Kochi is a documented sequence: a serial-level inventory at collection, sealed containers where transport is involved, signed transfer at each handover, and a destruction or sanitisation record that references the same serials. Each step is recorded at the time, not reconstructed afterwards.",
+  takeaways: [
+    "The inventory is created at collection, in front of the person handing the items over.",
+    "Serials that cannot be read are recorded as unreadable — not omitted.",
+    "Sealed transport is what makes an unbroken handover claim credible.",
+    "The final record must reference the same serial list as the first receipt.",
+  ],
+  sections: [
+    {
+      h2: "The four records that matter",
+      body: [
+        "A defensible chain of custody has four artefacts, and each one has a job. If any is missing, the rest are weaker than they look.",
+      ],
+      bullets: [
+        "Collection receipt — item count, serials, date, and who handed over and who received.",
+        "Transport record — container seal numbers where the batch is sealed for movement.",
+        "Processing record — per device, the method applied and the outcome.",
+        "Final certificate — references the same serials, not a batch description.",
+      ],
+    },
+    {
+      h2: "Where chains usually break",
+      body: [
+        "The common failures are mundane. A box is packed by one team and collected by another with no list. Serials are captured from a spreadsheet rather than the devices, so the record describes what was supposed to be there. Devices are split across two visits and only one receipt exists.",
+        "None of these are dramatic, and all of them make the record unverifiable at exactly the moment someone asks about a specific machine.",
+      ],
+    },
+    {
+      h2: "What we record at handover",
+      body: [
+        "Items are counted and serials captured on site, with the person handing over present. Where a serial is worn, damaged or missing, the record states that and describes the device instead. The count is signed at both ends before the items leave.",
+        "For batches that need transport, containers are sealed and the seal numbers are written onto the receipt so the receiving end can confirm the same seals arrived.",
+      ],
+    },
+    {
+      h2: "What the final document contains",
+      body: [
+        "The closing record lists each serial with the method used — sanitised and verified, or destroyed — and the date. It is issued as a set with the collection receipt so the two can be read together, and it does not claim anything about devices that were not received.",
+        "If your auditor needs a specific format, say so before the first pickup. Retro-fitting a template onto records that were captured differently is where most of the friction appears.",
+      ],
+    },
+  ],
+  limitations: [
+    "We document what we receive. Devices not handed over are not covered by the record.",
+    "We do not certify destruction of devices processed by another vendor.",
+    "We do not provide legal advice on whether your records satisfy a specific regulator — that is your auditor's call.",
+  ],
+  faqs: [
+    { q: "Is a certificate of destruction the same as chain of custody?", a: "No. The certificate is the final statement about destruction. Chain of custody is the whole sequence that makes the certificate trustworthy — collection, transport, processing and the records at each step." },
+    { q: "Can you work with our asset register format?", a: "Yes, if the required fields are agreed before collection. Send the template and the serial list, and the inventory is captured to match rather than converted afterwards." },
+    { q: "What if serials are missing on some devices?", a: "They are recorded as unreadable or absent, with a description of the device. An honest gap in the record is better than a fabricated serial, and auditors generally accept a documented exception over a suspiciously perfect list." },
+    { q: "Do you seal containers?", a: "For batches that are transported after collection, yes — seals are applied and the numbers recorded on the receipt so the receiving end can verify them." },
+  ],
+  sources: [
+    { label: "NIST SP 800-88 Rev.1 — Guidelines for Media Sanitization", href: "https://csrc.nist.gov/pubs/sp/800/88/r1/final" },
+  ],
+  related: [
+    { label: "IT asset disposal", path: "/it-asset-disposal/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Server data erasure", path: "/server-data-erasure/" },
+    { label: "Corporate collection", path: "/corporate/" },
+  ],
+  serviceType: "Chain of custody documentation for IT disposal",
+};
+---
+<PageTemplate {...page} />

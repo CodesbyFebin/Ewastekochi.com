@@ -1,0 +1,49 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/pickup/",
+  h1: "Book an E-Waste Pickup in Kochi",
+  lede:
+    "Four things decide whether a pickup can be confirmed today: what the items are, where you are, how the vehicle gets to the door, and whether anything holds data.",
+  answer:
+    "To book an e-waste pickup in Kochi, send the item list with counts, your area, a photo of the pile and whether any device holds data. Household collection inside Kochi and Ernakulam district is free for eligible items; business batches start at ₹499, and out-of-district requests are feasibility checks.",
+  takeaways: [
+    "Item list, area, photo, data question — that is the whole request.",
+    "Free household pickup inside Kochi and Ernakulam district.",
+    "Business batches from ₹499 with an inventory and record.",
+    "CRT televisions and heavy appliances need advance notice.",
+  ],
+  sections: [
+    { h2: "What to send", body: [
+      "A list with rough counts — “two laptops, a printer, an inverter battery” is enough to start. A photo of the pile saves a round of questions. Your area and building name, and whether there is a lift or a gate pass.",
+      "The one question people forget: does anything hold data? A laptop, phone, printer, CCTV recorder or billing machine does, and that changes how the items are handled at handover.",
+    ] },
+    { h2: "What happens next", body: [
+      "The team checks the route and volume, then confirms a slot or explains why a different plan is needed. Items are counted at your door, and data-bearing devices are separated before anything leaves your hands.",
+      "You can decline a buyback figure and still have the items recycled at no cost. The pickup does not depend on the sale.",
+    ] },
+    { h2: "Timing", body: [
+      "A small item can sometimes join a route that is already nearby within a working day. Clearouts, CRT televisions and large appliances usually need two to three days because the vehicle changes.",
+    ] },
+  ],
+  limitations: [
+    "We cannot block a main road for loading — a side access point is needed.",
+    "We do not dismantle or degas installed equipment.",
+    "We do not collect outside Kochi and Ernakulam district as standard.",
+  ],
+  faqs: [
+    { q: "Is pickup free?", a: "For eligible household collections inside Kochi and Ernakulam district, yes. Business batches start at ₹499 depending on volume and access." },
+    { q: "Can I get same-day pickup?", a: "Sometimes, for a small item when a route is already passing. A planned slot is usually one to three working days." },
+    { q: "Do I need to be present?", a: "Yes. Items are counted at handover and data-bearing devices are agreed on the spot, so somebody has to be there to confirm." },
+    { q: "What if I have a television?", a: "It is collected, but a CRT set needs two to three days' notice and a two-person lift. A flat panel is simpler." },
+  ],
+  related: [
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+    { label: "Pricing", path: "/pricing/" },
+    { label: "Coverage", path: "/coverage/" },
+    { label: "Contact", path: "/contact/" },
+  ],
+  serviceType: "E-waste pickup booking",
+};
+---
+<PageTemplate {...page} />

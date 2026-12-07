@@ -1,0 +1,68 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+
+const page = {
+  path: "/donate-electronics/",
+  h1: "Donating Old Computers and Phones in Kochi",
+  lede:
+    "Donation only works when the device is wiped, the recipient can actually use it, and nobody is left holding a machine with someone else's data on it.",
+  answer:
+    "Donating electronics in Kochi starts with two questions: does the device still work, and has its data been removed? Working laptops, desktops and phones can be routed to refurbishment and offered to schools or NGOs where a recipient is arranged; anything that does not work is recycled instead, and locked devices are never passed on.",
+  takeaways: [
+    "Working devices with removed accounts can be refurbished and passed on.",
+    "A device still signed into an account cannot be donated — it must be released first.",
+    "Broken devices are recycled, not donated; a dead laptop is not a gift.",
+    "Ask for the serial list of what was donated, so the trail exists.",
+  ],
+  sections: [
+    {
+      h2: "What makes a device donatable",
+      body: [
+        "It powers on, it holds a charge or runs from mains, and it can complete a factory reset. Accessories help — a charger and a working keyboard turn an unusable desktop into a usable one.",
+        "Age matters less than function. A five-year-old laptop that runs is more useful to a school than a two-year-old one with a dead board.",
+      ],
+    },
+    {
+      h2: "The account problem",
+      body: [
+        "Most donated devices fail here, not on hardware. A laptop still signed into a personal Microsoft or Google account, or enrolled in a company MDM, cannot be handed to anyone — the previous owner can still see it, and the next user cannot set it up.",
+        "Removing the account and the enrolment is the donor's job, because only the account holder can do it. If that is not possible, the device is recycled rather than passed on.",
+      ],
+    },
+    {
+      h2: "Where donated devices go",
+      body: [
+        "Working devices are refurbished and then offered to a recipient — a school lab, a small NGO, a training centre — arranged case by case. We do not run a standing donation programme with a published waiting list, so a specific recipient is agreed before a batch is committed.",
+        "If you already have a recipient in mind, say so: it is much easier to prepare devices for a named school than to hold stock waiting for one.",
+      ],
+    },
+    {
+      h2: "What we cannot do",
+      body: [
+        "We cannot issue a valuation certificate for a tax deduction, guarantee a device will be accepted by a specific institution, or take devices that still hold data you have not authorised us to destroy.",
+        "And we will not pass on a locked device to anyone, however good the intention. That is a data incident waiting for a date.",
+      ],
+    },
+  ],
+  limitations: [
+    "No tax-deduction valuation certificates are issued.",
+    "Locked or account-bound devices are recycled, never donated.",
+    "We do not run a standing donation waiting list; recipients are arranged per batch.",
+    "Broken devices are recycled rather than repaired for donation.",
+  ],
+  faqs: [
+    { q: "Do you take old phones for donation?", a: "Working, unlocked phones can go to refurbishment. Phones that are locked, water-damaged or have swollen batteries are recycled, and the battery is handled separately." },
+    { q: "Can a company donate its old laptops?", a: "Yes, if the devices are released from MDM and the accounts are removed. Company devices usually need an internal write-off approval first, and the inventory we produce helps with that." },
+    { q: "Will you wipe the device before donating it?", a: "We verify the reset and remove anything left behind. But the account release has to happen first — we cannot bypass an activation lock, and we will not try." },
+    { q: "Can I choose the school that receives my devices?", a: "Yes, and it is the better route. Tell us the institution and we will prepare the batch for them rather than holding it." },
+  ],
+  related: [
+    { label: "Laptop recycling", path: "/laptop-recycling/" },
+    { label: "Mobile data wiping", path: "/mobile-data-wiping/" },
+    { label: "Schools programme", path: "/industries/schools/" },
+    { label: "How the process works", path: "/process/" },
+  ],
+  serviceType: "Electronics donation and refurbishment",
+};
+---
+<PageTemplate {...page} />

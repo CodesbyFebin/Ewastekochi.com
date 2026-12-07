@@ -1,0 +1,162 @@
+---
+export const prerender = false;
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../../lib/auth";
+import { getLead, getScheduleForLead, listCallbacks, listEvents, listImages, listMessages } from "../../../lib/db";
+import { POLICY, completeness, canSchedule, zoneForArea, type LeadState } from "../../../lib/ops";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const id = Number(Astro.params.id);
+const lead = Number.isInteger(id) ? getLead(id) : undefined;
+if (!lead) return Astro.redirect("/admin/leads/", 303);
+
+const messages = listMessages(lead.id);
+const events = listEvents(lead.id);
+const images = listImages(lead.id);
+const schedule = getScheduleForLead(lead.id);
+const callbacks = listCallbacks("open").filter((row) => row.lead_id === lead.id);
+const policy = POLICY[lead.status as LeadState];
+const gate = canSchedule(lead);
+const fill = completeness(lead);
+const back = `/admin/leads/${lead.id}/`;
+---
+<AdminLayout title={lead.ref}>
+  <h1>{lead.name ?? "Unnamed lead"} <span class="pill">{lead.status}</span></h1>
+  <p class="muted">
+    {lead.ref} · {lead.channel} · created {lead.created_at} · owner {policy?.owner ?? lead.owner_agent} · fill {fill.score}%
+    {fill.missing.length > 0 && <> · missing: {fill.missing.join(", ")}</>}
+  </p>
+
+  <div class="cards">
+    <div class="card"><b>{lead.phone ?? "—"}</b> phone</div>
+    <div class="card"><b>{lead.area ?? "—"}</b> area ({zoneForArea(lead.area)})</div>
+    <div class="card"><b>{lead.data_bearing ? "yes" : "no"}</b> data-bearing</div>
+    <div class="card"><b>{lead.preferred_date ?? "—"}</b> preferred date</div>
+  </div>
+
+  <h2>Item list</h2>
+  <p>{lead.items_summary ?? "—"}</p>
+  <p class="muted">Indicative band: {lead.value_band ?? "not set"}</p>
+
+  <h2>Photos ({images.length})</h2>
+  {images.length === 0 ? <p class="muted">No photos attached.</p> : (
+    <div class="thumbs">
+      {images.map((image) => (
+        <a href={`/api/uploads/view/?f=${image.filename}`} target="_blank" rel="noopener">
+          <img src={`/api/uploads/view/?f=${image.filename}`} alt={`Item photo for ${lead.ref}`} width="160" height="120" loading="lazy" />
+        </a>
+      ))}
+    </div>
+  )}
+
+  <h2>Schedule</h2>
+  {schedule ? (
+    <p>
+      <span class="pill">{schedule.status}</span> {schedule.slot_date} · {schedule.slot_window} · zone {schedule.zone}
+      <br /><span class="muted">proposed by {schedule.proposed_by}{schedule.approved_by ? `, approved by ${schedule.approved_by}` : ""}</span>
+    </p>
+  ) : (
+    <p class="muted">No slot proposed yet.</p>
+  )}
+
+  {lead.status === "schedule_proposed" && schedule && (
+    <div class="actions">
+      <form method="post" action="/api/admin/leads/">
+        <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="schedule_id" value={schedule.id} />
+        <input type="hidden" name="back" value={back} /><input type="hidden" name="action" value="approve" />
+        <button type="submit">Approve pickup schedule</button>
+      </form>
+      <form method="post" action="/api/admin/leads/">
+        <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="schedule_id" value={schedule.id} />
+        <input type="hidden" name="back" value={back} /><input type="hidden" name="action" value="reject" />
+        <input type="text" name="reason" placeholder="reason" />
+        <button type="submit" class="ghost">Reject</button>
+      </form>
+    </div>
+  )}
+
+  <h2>Actions</h2>
+  <div class="actions">
+    {lead.status === "qualified" && (
+      <form method="post" action="/api/admin/leads/">
+        <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="back" value={back} />
+        <input type="hidden" name="action" value="propose" />
+        <button type="submit">Propose a slot {gate.ok ? "" : `(blocked: ${gate.missing.join(", ")})`}</button>
+      </form>
+    )}
+    {["approved", "scheduled"].includes(lead.status) && (
+      <form method="post" action="/api/admin/leads/">
+        <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="back" value={back} />
+        <input type="hidden" name="action" value="collected" />
+        <button type="submit">Mark collected</button>
+      </form>
+    )}
+    <form method="post" action="/api/admin/leads/">
+      <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="back" value={back} />
+      <input type="hidden" name="action" value="reschedule" />
+      <input type="text" name="note" placeholder="new date / reason" />
+      <button type="submit" class="ghost">Reschedule</button>
+    </form>
+    <form method="post" action="/api/admin/leads/">
+      <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="back" value={back} />
+      <input type="hidden" name="action" value="callback" />
+      <input type="number" name="hours" value="4" min="1" max="72" style="width:4.5rem" />
+      <input type="text" name="reason" placeholder="callback reason" />
+      <button type="submit" class="ghost">Schedule callback</button>
+    </form>
+    <form method="post" action="/api/admin/leads/">
+      <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="back" value={back} />
+      <input type="hidden" name="action" value="escalate" />
+      <button type="submit" class="ghost">Escalate</button>
+    </form>
+    <form method="post" action="/api/admin/leads/">
+      <input type="hidden" name="lead_id" value={lead.id} /><input type="hidden" name="back" value={back} />
+      <input type="hidden" name="action" value="close" />
+      <button type="submit" class="ghost">Close as won</button>
+    </form>
+  </div>
+
+  <h2>Conversation</h2>
+  <div class="transcript">
+    {messages.map((message) => (
+      <div class={`msg ${message.role}`}>
+        <span class="who">{message.role}{message.agent ? ` · ${message.agent}` : ""} · {message.created_at}</span>
+        {message.body}
+      </div>
+    ))}
+  </div>
+
+  {callbacks.length > 0 && (
+    <>
+      <h2>Open callbacks</h2>
+      <ul>{callbacks.map((row) => <li>{row.due_at} — {row.reason}</li>)}</ul>
+    </>
+  )}
+
+  <h2>Audit trail</h2>
+  <table>
+    <thead><tr><th>When</th><th>Agent</th><th>Action</th><th>Detail</th></tr></thead>
+    <tbody>
+      {events.map((event) => (
+        <tr><td>{event.created_at}</td><td>{event.agent}</td><td>{event.action}</td><td>{event.detail}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <style>
+    .cards { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-bottom: 1rem; }
+    .card { background: var(--color-surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; }
+    .card b { display: block; font-size: 1.05rem; }
+    .thumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .thumbs img { border-radius: 8px; border: 1px solid var(--line); object-fit: cover; }
+    .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin: 0.5rem 0 1rem; }
+    .actions form { display: inline-flex; gap: 0.3rem; align-items: center; background: var(--color-surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.35rem 0.5rem; }
+    .transcript { display: grid; gap: 0.5rem; max-height: 26rem; overflow-y: auto; background: var(--color-surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem; }
+    .msg { padding: 0.5rem 0.7rem; border-radius: 10px; max-width: 42rem; }
+    .msg.customer { background: #e7f2eb; justify-self: end; }
+    .msg.agent { background: #f3f6f4; }
+    .msg.system { background: #fdf3e3; font-style: italic; }
+    .msg .who { display: block; font-size: 0.7rem; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.15rem; }
+  </style>
+</AdminLayout>

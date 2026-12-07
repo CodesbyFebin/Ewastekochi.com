@@ -1,0 +1,124 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import { BUSINESS, SITE_URL } from "../../data/site";
+
+const title = "About Ewaste Kochi | E-Waste Recycling & ITAD in Kerala";
+const description =
+  "Ewaste Kochi collects, recycles, and securely destroys data on old electronics across Kochi and Kerala, serving households, offices, and IT parks.";
+const lastUpdated = "2026-07-18";
+
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about/" },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/about/`,
+    name: title,
+    description,
+    dateModified: lastUpdated,
+  },
+];
+---
+
+<Layout title={title} description={description} path="/about/" jsonLd={jsonLd}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="About Ewaste Kochi" lede="We're a Kochi-based e-waste recycling and IT asset disposition service,
+    working with households, offices, and IT parks across Ernakulam district
+    and wider Kerala." path="/about/" />
+
+  <DirectAnswer>
+    <p>{description}</p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I have a question about Ewaste Kochi's services." />
+
+  <section>
+    <h2>What we do</h2>
+    <p>
+      We collect old electronics and IT equipment directly from homes and
+      offices, then route them to the right outcome — recycling, resale
+      through our <a href="/services/">marketplace</a>, or secure
+      <a href="/data-destruction/">data destruction</a> — depending on the
+      device and what you need. For businesses, our <a href="/itad/">ITAD
+      service</a> handles larger decommissioning projects with inventory and
+      compliance reporting.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why doorstep collection</h2>
+    <p>
+      Most people and offices don't have time to find and travel to a
+      drop-off point for old electronics, so we built the service around
+      doorstep pickup instead — you tell us what you have, we come to you.
+    </p>
+  </section>
+
+  <section>
+    <h2>Compliance</h2>
+    <p>
+      Our recycling and data destruction process follows documented
+      environmental handling practices, with pickup, sorting and
+      documentation support depending on the service type. If you need
+      compliance documentation for business or ITAD work, contact us
+      before pickup so the required handling process can be confirmed —
+      see our <a href="/contact/">contact page</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Business details</h2>
+    <p>
+      Ewaste Kochi can be reached by phone at
+      <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or by
+      email at <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
+      Our listed business address is {BUSINESS.address.streetAddress},
+      {BUSINESS.address.addressLocality}, {BUSINESS.address.addressRegion}
+      {BUSINESS.address.postalCode}. Standard enquiry hours are
+      {BUSINESS.hoursDisplay}.
+    </p>
+  </section>
+
+  <section>
+    <h2>How we publish service information</h2>
+    <p>
+      The guides on this site are written for people making real recycling,
+      resale, pickup, and data-destruction decisions in Kochi and Kerala.
+      We avoid fabricated reviews, fake ratings, invented certificate
+      numbers, and unsupported "authorized" claims. When a page discusses
+      regulations such as the E-Waste Rules, CPCB, DPDP, or data wiping
+      methods, the copy is treated as practical guidance and should be
+      confirmed with your own compliance advisor for formal business
+      decisions.
+    </p>
+  </section>
+
+  <section>
+    <h2>Where we operate</h2>
+    <p>
+      Our base is in {BUSINESS.address.addressLocality}, and we run pickups
+      across Kakkanad, Edappally, Aluva, Vyttila, Infopark, and 25+ other
+      neighborhoods in Kochi and Ernakulam district, with wider service
+      across Kerala. See the full <a href="/coverage/">locations
+      directory</a>.
+    </p>
+  </section>
+
+  <p class="updated">Last updated: <time datetime={lastUpdated}>{lastUpdated}</time></p>
+
+  <UgcBlock path="/about/" />
+</Layout>
+
+<style>
+  .lede { font-size: 1.1rem; color: var(--color-muted); max-width: 46rem; }
+  .updated { font-size: 0.8rem; color: var(--color-muted); }
+</style>

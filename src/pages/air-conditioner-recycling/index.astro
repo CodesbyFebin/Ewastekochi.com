@@ -1,0 +1,50 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/air-conditioner-recycling/",
+  h1: "Air Conditioner Scrap & Recycling in Kochi",
+  lede:
+    "An air conditioner is mostly metal, refrigerant and a compressor — which makes it a dismantling and degassing job before it is a recycling one.",
+  answer:
+    "Air conditioner disposal in Kochi covers split and window units. Refrigerant must be recovered by a technician before the unit is moved, the compressor and copper are separated for metal recovery, and the circuit boards go into the electronics stream. Pickup is planned around weight and access.",
+  takeaways: [
+    "Refrigerant recovery comes first — a unit is not e-waste until it is degassed.",
+    "Copper and the compressor carry the scrap value.",
+    "A split unit is two parts in two places: indoor and outdoor.",
+    "Working units can be resold; old ones are dismantled.",
+  ],
+  sections: [
+    { h2: "Why a technician comes first",
+      body: [
+        "Refrigerant has to be recovered, not vented. That is a licensed job, and it is the step most scrap buyers skip. A unit that has not been degassed should not be punctured or crushed.",
+      ] },
+    { h2: "What the value is",
+      body: [
+        "Copper in the coils and lines, the compressor, and the aluminium and steel of the casing. The electronics are a small part. That is why air conditioners are priced as appliance scrap rather than as e-waste.",
+      ] },
+    { h2: "Removal and access",
+      body: [
+        "The indoor unit and the outdoor unit are two collections in one job, and the outdoor unit is heavy and often on a bracket three floors up. Tell us the floor, the bracket situation and whether a technician is removing it or you are.",
+      ] },
+  ],
+  limitations: [
+    "We do not degas, remove or install air conditioners — that needs a refrigeration technician.",
+    "We do not buy units that have not been degassed.",
+    "Bracket and wall removal is not part of the collection.",
+  ],
+  faqs: [
+    { q: "Do you remove the AC from the wall?", a: "No. A technician removes and degasses the unit; we collect what has been taken down." },
+    { q: "Is an old AC worth money?", a: "Yes, as appliance scrap — copper, compressor and metals. The figure depends on the tonnage and the model." },
+    { q: "Can you take a window AC?", a: "Yes. It is a single heavy unit and easier to move than a split system." },
+    { q: "What about the gas?", a: "It must be recovered by a technician before the unit moves. Venting it is illegal and dangerous." },
+  ],
+  related: [
+    { label: "Electronic scrap buyers", path: "/electronic-scrap-buyers/" },
+    { label: "Scrap price", path: "/scrap-price/" },
+    { label: "Bulk pickup", path: "/bulk-e-waste-pickup/" },
+    { label: "What happens to material", path: "/sustainability/" },
+  ],
+  serviceType: "Air conditioner scrap and recycling",
+};
+---
+<PageTemplate {...page} />

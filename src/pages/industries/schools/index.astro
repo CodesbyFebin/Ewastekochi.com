@@ -1,0 +1,60 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/schools/",
+  h1: "School & College E-Waste Collection in Kochi",
+  lede:
+    "A computer lab retirement is a calendar problem before it is a recycling problem: the room has to be empty before the new machines arrive, and the old ones cannot sit in a corridor for a term.",
+  answer:
+    "School e-waste collection in Kochi covers computer labs, office IT and classroom electronics. Labs are cleared in one scheduled visit during holidays or between terms, serials are captured for the school's asset register, data-bearing machines are wiped or destroyed, and the room is handed back empty on the agreed date.",
+  takeaways: [
+    "Book around the term calendar, not the other way round.",
+    "Serial lists match what the school's asset register already holds.",
+    "Lab machines with student data are wiped before anything leaves.",
+    "Projectors, printers and UPS batteries are part of the same clearance.",
+  ],
+  sections: [
+    {
+      h2: "What a lab clearance involves",
+      body: [
+        "Typically 20 to 60 machines, monitors, a printer or two, projectors, and the UPS units nobody has looked at in years. The visit is planned so the room is emptied in one pass rather than over several days that disrupt classes.",
+        "Serial numbers are captured on site. Schools usually have an asset register for insurance or management reporting, and matching it makes the write-off straightforward.",
+      ],
+    },
+    {
+      h2: "The timing that actually works",
+      body: [
+        "Onam and mid-year breaks, plus the gap between academic years, are when labs are empty and staff are available to sign off. A clearance during term time needs a room that can be taken out of service, which is rare.",
+        "If the school is also receiving new machines, sequence the collection first. Old equipment stored in corridors becomes a safety issue and a fire load.",
+      ],
+    },
+    {
+      h2: "Data on school machines",
+      body: [
+        "Lab machines hold student records, staff documents and sometimes exam material. Any machine with a drive is treated as data-bearing: wiped or destroyed with the method agreed before collection, and listed in the record.",
+        "Shared logins and old admin accounts do not make a machine safe to pass on. A reset that leaves an account behind is the common failure, and it is why the release step comes first.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not repair machines for continued school use.",
+    "We do not remove equipment from a room that is still in service.",
+    "Biomedical or chemical waste from labs is outside scope — electronics only.",
+  ],
+  faqs: [
+    { q: "Can a school get a record for its asset register?", a: "Yes. The inventory lists what was collected with serials where legible, and the destruction record covers the machines that held data. Both are produced from the same list." },
+    { q: "Do you buy back working lab machines?", a: "Sometimes, for recent models in working condition. Most lab clearances are disposal rather than buyback, and the honest answer depends on the machines." },
+    { q: "How much notice does a lab clearance need?", a: "Two to three working days for planning, and a date that fits the school calendar. A 40-machine room is one visit if access and parking are arranged." },
+    { q: "Can parents donate old devices at the same time?", a: "Yes, if the school organises a single drop-off point and one coordinator. That is the difference between a collection and a pile of unattended equipment." },
+  ],
+  related: [
+    { label: "Donate electronics", path: "/donate-electronics/" },
+    { label: "Computer recycling", path: "/computer-recycling/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Corporate collection", path: "/corporate/" },
+  ],
+  serviceType: "School and college e-waste collection",
+};
+---
+<PageTemplate {...page} />

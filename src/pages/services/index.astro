@@ -1,0 +1,179 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import BookingForm from "../../components/BookingForm.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../../data/site";
+import { ROUTES, getRoute } from "../../data/routes";
+
+const path = "/services/";
+const route = getRoute(path)!;
+// Every service route in the registry, grouped. Anything that matches no group
+// falls into the last one, so the hub cannot silently omit a page.
+const GROUPS: { title: string; blurb: string; match: RegExp }[] = [
+  {
+    title: "Collection & pickup",
+    blurb: "Doorstep collection for homes, apartments and offices, plus the near-me and centre pages.",
+    match: /^\/(home-e-waste-pickup|bulk-e-waste-pickup|office-e-waste-pickup|recycling|recycling-centres-near-me|donate-electronics|services\/electronics-recycling-near-me)\//,
+  },
+  {
+    title: "Data destruction & chain of custody",
+    blurb: "The outcome first: data made unrecoverable, with the method and the record to prove it.",
+    match: /^\/(data-destruction|hard-drive-shredding|ssd-destruction|server-data-erasure|mobile-data-wiping|chain-of-custody|certificate-of-destruction)\//,
+  },
+  {
+    title: "ITAD & corporate",
+    blurb: "Asset disposition for businesses: inventory, destruction, value recovery and reconciliation.",
+    match: /^\/(itad|it-asset-disposal|corporate|corporate-e-waste-recycling)\//,
+  },
+  {
+    title: "Devices & equipment",
+    blurb: "One page per item type, because a fridge and a hard drive have nothing in common beyond the word disposal.",
+    match: /^\/(computer-recycling|laptop-recycling|mobile-phone-recycling|printer-recycling|monitor-recycling|tv-recycling-kochi|network-equipment-recycling|ups-recycling|air-conditioner-recycling|server-recycling-kochi|solar-panel-recycling|data-centre-recycling|disposal|industries)\//,
+  },
+  {
+    title: "Buyback, prices & marketplace",
+    blurb: "What working equipment is worth, and what the bands actually mean.",
+    match: /^\/(sell-electronics|sell-old-laptop|sell-old-mobile|sell-old-computer|sell-old-tv|marketplace|scrap-price|e-waste-scrap-prices-kochi|old-tv-scrap-value|electronic-scrap-buyers|pricing)\//,
+  },
+];
+
+const serviceRoutes = ROUTES.filter((route) => route.type === "service" && route.indexable !== false);
+const grouped = GROUPS.map((group) => ({
+  title: group.title,
+  blurb: group.blurb,
+  routes: serviceRoutes.filter((route) => group.match.test(route.path)),
+}));
+const claimed = new Set(grouped.flatMap((group) => group.routes.map((route) => route.path)));
+const leftovers = serviceRoutes.filter((route) => !claimed.has(route.path));
+if (leftovers.length) grouped.push({ title: "More services", blurb: "Everything else in the registry.", routes: leftovers });
+const total = serviceRoutes.length;
+
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Services", path },
+];
+
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+  {
+    "@type": "ItemList",
+    "@id": `${new URL(path, SITE_URL)}#services`,
+    name: "E-waste and IT asset services in Kochi",
+    numberOfItems: total,
+    itemListElement: serviceRoutes.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: service.title.split("|")[0].trim(),
+      url: new URL(service.path, SITE_URL).toString(),
+    })),
+  },
+];
+
+const faqs = [
+  {
+    q: "Which service do I need if I just want old electronics collected?",
+    a: "Home e-waste pickup. It covers households and apartments: laptops, phones, cables, batteries, TVs and appliances. Send the item list and area on WhatsApp and the team confirms a slot.",
+  },
+  {
+    q: "Which service handles office IT that has to be decommissioned?",
+    a: "ITAD. It covers inventory, data-bearing hardware, resale where possible, and disposal documentation — for a single office or a multi-site refresh.",
+  },
+  {
+    q: "What is the difference between data destruction and hard drive shredding?",
+    a: "Data destruction is the outcome — the data is unrecoverable. Hard drive shredding is one method, used where a drive is failed, encrypted in an unknown way, or policy requires physical destruction. Wiping and degaussing are alternatives for working drives.",
+  },
+  {
+    q: "Do you cover areas outside Kochi?",
+    a: "Kochi and Ernakulam district are standard coverage. Outlying Kerala districts are handled as feasibility checks: volume, access and route are reviewed before a date is agreed.",
+  },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/services/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste &amp; IT Asset Services in Kochi" lede="Everything the business does, in one place: household pickup, device recycling, secure data
+    destruction, and corporate IT asset disposition — each with the limits stated on the page." path="/services/" />
+
+  <DirectAnswer>
+    <p>
+      Ewaste Kochi runs three service lines across Kochi and Ernakulam district: doorstep e-waste
+      pickup for homes and offices, secure data destruction for storage media, and IT asset disposal
+      for businesses retiring hardware. Pickup is confirmed after the item list, area and route are
+      reviewed, and every request is answered on WhatsApp or by phone.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I need help choosing a service — here is what I have:" />
+
+  <section>
+    <h2>All {total} services</h2>
+    <p>Grouped by what they do. Every service page in the build appears here.</p>
+    {grouped.map((group) => (
+      <div class="service-group">
+        <h3>{group.title} <span class="group-count">{group.routes.length}</span></h3>
+        <p class="group-blurb">{group.blurb}</p>
+        <ul class="check-list">
+          {group.routes.map((route) => (
+            <li><a href={route.path}>{route.title.split("|")[0].trim()}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2>Not sure which one fits?</h2>
+    <p>
+      Describe the items, the quantity and whether any of them stored company or personal data.
+      That is enough to route the request correctly — a mixed batch usually needs pickup plus a
+      separate data-destruction step, and both can happen in the same visit.
+    </p>
+    <p>
+      Call <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or message on{" "}
+      <a href={whatsappLink("Hi, I need help choosing the right service:")}>WhatsApp</a>.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section id="book">
+    <h2>Send the item list</h2>
+    <p>The form below goes straight to the operations inbox. WhatsApp is faster for photos.</p>
+    <BookingForm sourcePath={path} />
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>
+
+<style>
+  .service-group { margin: 1.75rem 0; }
+  .service-group h3 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.2rem; }
+  .group-count {
+    font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 999px;
+    background: var(--color-surface-strong); color: var(--color-primary);
+  }
+  .group-blurb { margin: 0 0 0.6rem; color: var(--color-muted); font-size: 0.92rem; }
+</style>

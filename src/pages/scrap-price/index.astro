@@ -1,0 +1,118 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import PriceTable from "../../components/PriceTable.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../../data/site";
+import { getRoute } from "../../data/routes";
+
+const path = "/scrap-price/";
+const route = getRoute(path)!;
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }, { name: "Scrap price", path }];
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${new URL("/scrap-price/", SITE_URL)}#faq`,
+    mainEntity: [
+      { q: "How is e-waste scrap price calculated in Kochi?", a: "By item type, model, condition and whether it powers on. A working laptop is priced against resale value; a dead one is priced as material. Weight alone is the worst way to value a load." },
+      { q: "Why is the price a range and not a fixed number?", a: "Because a photo cannot show battery health, a failing hinge or a dead drive. The range narrows to a figure at inspection, and that figure is what gets paid." },
+      { q: "Do you buy broken devices?", a: "Sometimes, at material value. Devices that do not power on are usually recycled rather than bought, and the pickup still happens at no cost." },
+    ],
+  },
+];
+
+const faqs = [
+  { q: "How is scrap price calculated?", a: "Item type, model, condition and whether it powers on. A working laptop is priced against what it can be resold for; a dead one is priced as material. Weight is the least useful input." },
+  { q: "Is this price list guaranteed?", a: "No. It is an indicative band, not an offer. The confirmed figure is set at inspection, and you can decline it — the pickup still happens and the items are recycled." },
+  { q: "Do you buy batteries?", a: "Lead-acid UPS and inverter batteries have material value. Lithium cells from phones and laptops are collected for safe recycling rather than bought individually." },
+  { q: "What about bulk office lots?", a: "A mixed office lot is priced per item where possible and as a lot where not. Send the asset list and photos and you get a band before the visit." },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/scrap-price/", SITE_URL)}#faq`,
+  mainEntity: jsonLd.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Scrap Price in Kochi" lede="What old electronics are actually worth here, in bands rather than promises — and the four things
+    that decide where in the band your device lands." path="/scrap-price/" />
+
+  <DirectAnswer>
+    <p>
+      E-waste scrap prices in Kochi range from about ₹150 for a hard drive to ₹25,000 for a server,
+      depending on the item, its model and whether it still works. The bands below are indicative: the
+      confirmed figure is set at inspection, and a device that does not power on is recycled at no cost
+      rather than bought.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'd like a scrap price for these items — photos attached:" />
+
+  <section>
+    <h2>Indicative buyback bands</h2>
+    <p>
+      These are the ranges the business quotes for typical items in working condition. A device at the
+      top of a band is recent, complete and powers on; one at the bottom is old, incomplete or has a
+      fault that shows.
+    </p>
+    <PriceTable />
+  </section>
+
+  <section>
+    <h2>What moves a device up or down</h2>
+    <ul class="check-list">
+      <li><strong>Model and generation.</strong> A business laptop with an SSD holds value long after a consumer model of the same age.</li>
+      <li><strong>Condition.</strong> Screen cracks, dead keyboards and failing hinges remove more than age does.</li>
+      <li><strong>Battery health.</strong> On laptops and phones this is the single most expensive thing to replace, so it is priced.</li>
+      <li><strong>Completeness.</strong> Drives, caddies, chargers and original boxes all help; a missing drive can halve a server's value.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why weight is the wrong measure</h2>
+    <p>
+      A desktop tower is mostly steel and plastic by weight and mostly circuit board by value. Priced
+      per kilo, it is worth very little; priced on its board, its RAM and whether the machine runs, it
+      is worth more. That is why a scrap buyer who quotes per kilo and a recycler who quotes per device
+      give numbers that do not look like they describe the same object.
+    </p>
+    <p>
+      It is also why the honest answer to "how much per kilo?" is that the question is wrong for
+      anything with a circuit board in it.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section>
+    <h2>Get a number</h2>
+    <p>
+      Send photos of each item, the model if it is readable, and whether it powers on. That is enough
+      for a band; the confirmed figure comes at the door. Call{" "}
+      <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or message on{" "}
+      <a href={whatsappLink("Hi, I'd like a scrap price for these items:")}>WhatsApp</a>.
+    </p>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

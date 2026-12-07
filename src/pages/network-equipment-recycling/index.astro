@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/network-equipment-recycling/",
+  h1: "Network Equipment Recycling in Kochi",
+  lede:
+    "Switches and routers are the quiet data problem in a rack: they hold configurations, credentials and logs long after they stop passing traffic.",
+  answer:
+    "Network equipment recycling in Kochi covers switches, routers, firewalls, access points and rack hardware. Configuration and credentials are cleared or the flash is destroyed before resale, serials are captured for the asset register, and rack teardown is planned around access and weight.",
+  takeaways: [
+    "Configs and credentials live in flash — clearing the config is not enough for resale.",
+    "Serials matter: network gear is usually on a support contract and an asset register.",
+    "Rack teardown needs a maintenance window, not a lunch break.",
+    "Working gear can carry buyback value; end-of-support units rarely do.",
+  ],
+  sections: [
+    { h2: "What is in a switch that nobody thinks about",
+      body: [
+        "A configuration file with management credentials, VLANs and sometimes a TACACS or RADIUS secret. Logs. A management IP and often a certificate. None of it is data in the customer-records sense, and all of it is useful to somebody who should not have it.",
+        "For resale, the configuration has to be wiped and the device factory-reset, or the flash destroyed. A “delete config” command is not that.",
+      ] },
+    { h2: "Racks and comms rooms",
+      body: [
+        "Rack teardown is a maintenance window job: cables out, units out, rails and PDUs separated. If the room has no lift and the rack is on the third floor, that is the plan, not a surprise.",
+      ] },
+    { h2: "Asset registers and support contracts",
+      body: [
+        "Network gear is usually tracked. We capture serials at handover so the disposal record reconciles against the register, and we flag anything that looks leased or still under a support contract before it is collected.",
+      ] },
+  ],
+  limitations: [
+    "We do not decommission live equipment — it must be removed from service first.",
+    "We do not handle structured cabling inside walls.",
+    "Leased or contract-bound units need the provider's release before collection.",
+  ],
+  faqs: [
+    { q: "Do switches hold sensitive data?", a: "They hold configurations, credentials and logs. That is not customer data, but it is enough to matter if the device is resold." },
+    { q: "Can you take a full rack?", a: "Yes, with a maintenance window, access details and the weight agreed. Racks are planned collections." },
+    { q: "Do you buy working switches?", a: "Sometimes, for models still in support with a resale market. End-of-support units are recycled." },
+    { q: "What about the cables?", a: "Patch cables and power leads go with the batch. Structured cabling inside walls is a building job, not an e-waste one." },
+  ],
+  related: [
+    { label: "Server recycling", path: "/server-recycling-kochi/" },
+    { label: "IT asset disposal", path: "/itad/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "IT companies", path: "/industries/it-companies/" },
+  ],
+  serviceType: "Network equipment recycling",
+};
+---
+<PageTemplate {...page} />

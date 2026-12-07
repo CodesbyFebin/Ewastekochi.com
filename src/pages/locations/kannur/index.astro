@@ -1,0 +1,49 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/kannur/",
+  h1: "E-Waste Collection in Kannur",
+  lede:
+    "The northernmost district is the longest trip from Kochi, which makes the load — not the request — the thing that decides whether a collection happens.",
+  answer:
+    "E-waste collection in Kannur is a feasibility check, not a doorstep route. Offices, hospitals, colleges and institutions with a consolidated batch can be planned around a trip; a single household item usually cannot justify the distance. Send the list, the exact location and the access details for a clear answer.",
+  takeaways: [
+    "Feasibility check — no guaranteed doorstep visit.",
+    "Batch collections from institutions are the workable case.",
+    "Consolidate at one address before booking.",
+    "Batteries and CRT sets need advance notice anywhere in the district.",
+  ],
+  sections: [
+    { h2: "What makes a Kannur job work", body: [
+      "One address, one list, one handover. A hospital, a college or an office clearing a floor produces enough volume to justify the journey; three scattered small stops on the same day rarely do.",
+      "If the equipment is spread across branches, consolidate it first. A single collection point turns a marginal trip into a straightforward one.",
+    ] },
+    { h2: "What the district retires", body: [
+      "Kannur has a strong public-sector and education presence alongside a growing IT and hospitality base. That produces lab clearances, departmental write-offs and hotel refits — each with its own paperwork.",
+      "Anything with storage is a data problem first: reporting workstations, billing machines, CCTV recorders and multifunction printers all hold something.",
+    ] },
+    { h2: "Records for a public institution", body: [
+      "A department needs an inventory that reconciles against its asset register and a destruction record for anything with a drive. Both are issued against the same serial list, so the file closes in one place.",
+    ] },
+  ],
+  limitations: [
+    "We do not run a pickup route in Kannur.",
+    "Single household items are generally not viable on their own.",
+    "We do not participate in tenders or prepare bid documents.",
+  ],
+  faqs: [
+    { q: "Do you collect from Kannur?", a: "As a feasibility check, yes — when the load and access justify the trip. Send the item list, exact location and whether a vehicle can reach the loading point." },
+    { q: "Is there a charge?", a: "Outside Kochi and Ernakulam district a charge may apply, quoted before the visit based on distance and volume." },
+    { q: "How long does it take to arrange?", a: "Three to five working days, depending on volume and whether other sites in the district are being collected in the same trip." },
+    { q: "Can a college book a lab clearance?", a: "Yes. Send the machine count, whether monitors and printers are included, and the date the room must be empty." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Kerala overview", path: "/locations/kerala/" },
+    { label: "Schools", path: "/industries/schools/" },
+    { label: "Government offices", path: "/industries/government/" },
+  ],
+  serviceType: "E-waste collection feasibility, Kannur",
+};
+---
+<PageTemplate {...page} />

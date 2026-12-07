@@ -1,0 +1,85 @@
+---
+import UgcBlock from "../../../components/UgcBlock.astro";
+import Hero from "../../../components/Hero.astro";
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../../components/DirectAnswer.astro";
+import CtaBar from "../../../components/CtaBar.astro";
+import { SITE_URL } from "../../../data/site";
+import { ROUTES, getRoute } from "../../../data/routes";
+
+const path = "/locations/kerala/";
+const route = getRoute(path)!;
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Coverage", path: "/coverage/" },
+  { name: "Kerala", path },
+];
+const standard = ROUTES.filter((r) => ["/locations/kochi/", "/locations/ernakulam/"].includes(r.path));
+const feasibility = ROUTES.filter((r) => r.type === "location" && !["/locations/kochi/", "/locations/ernakulam/", "/locations/kerala/"].includes(r.path));
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+];
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Collection Across Kerala" lede="Two service tiers, stated plainly: standard collection in Ernakulam district, feasibility checks
+    everywhere else." path="/locations/kerala/" />
+
+  <DirectAnswer>
+    <p>
+      E-waste collection across Kerala runs at two levels. Kochi and Ernakulam district are standard,
+      with regular doorstep collection. The other districts — Thiruvananthapuram, Kollam,
+      Pathanamthitta, Alappuzha, Kottayam, Idukki, Thrissur, Palakkad, Malappuram, Kozhikode, Wayanad,
+      Kannur and Kasaragod — are feasibility checks, planned when a batch justifies the trip.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'm outside Kochi — can you check feasibility for my location?" />
+
+  <section>
+    <h2>Standard coverage</h2>
+    <ul class="check-list">
+      {standard.map((item) => (
+        <li><a href={item.path}>{item.title.split("|")[0].trim()}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>How a feasibility check is decided</h2>
+    <p>
+      Three inputs, in this order. What the load is — a floor of office equipment is a different
+      proposition from a single television. Where exactly it is, because a district name is not an
+      address and the last ten kilometres decide the day. And whether other work is already scheduled
+      nearby, which is what turns a marginal trip into a viable one.
+    </p>
+    <p>
+      A clear yes comes with a date and a quoted charge. A clear no comes with the reason. What we try
+      not to do is the third answer — a vague maybe that leaves a pile of equipment waiting in a
+      corridor for a month.
+    </p>
+  </section>
+
+  <section>
+    <h2>Feasibility check</h2>
+    <p>
+      A feasibility check is not a soft no. It is a question with three inputs: what the load is, where
+      exactly it is, and whether other work is scheduled nearby. Institutions, hospitals and offices
+      with a real batch are usually workable; a single household item at distance usually is not.
+    </p>
+    <ul class="check-list">
+      {feasibility.map((item) => (
+        <li><a href={item.path}>{item.title.split("|")[0].trim()}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

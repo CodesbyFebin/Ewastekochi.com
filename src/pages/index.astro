@@ -1,0 +1,167 @@
+---
+import UgcBlock from "../components/UgcBlock.astro";
+import Hero from "../components/Hero.astro";
+import Layout from "../layouts/Layout.astro";
+import DirectAnswer from "../components/DirectAnswer.astro";
+import CtaBar from "../components/CtaBar.astro";
+import Faq from "../components/Faq.astro";
+import BookingForm from "../components/BookingForm.astro";
+import { BUSINESS, SITE_URL, whatsappLink } from "../data/site";
+import { getRoute } from "../data/routes";
+
+const path = "/";
+const route = getRoute(path)!;
+
+const services = [
+  { path: "/home-e-waste-pickup/", label: "Home e-waste pickup", note: "Households and apartments, free collection for eligible items." },
+  { path: "/computer-recycling/", label: "Computer recycling", note: "Desktops, workstations and all-in-ones, with data handled first." },
+  { path: "/laptop-recycling/", label: "Laptop recycling", note: "Condition-based buyback where the device still works." },
+  { path: "/itad/", label: "ITAD for business", note: "Inventory, destruction and disposal records for IT retirement." },
+  { path: "/data-destruction/", label: "Data destruction", note: "Wiping, degaussing or shredding, chosen per device." },
+  { path: "/bulk-e-waste-pickup/", label: "Bulk pickup", note: "Offices, apartments and clearouts on a scheduled visit." },
+];
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": SITE_URL,
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+  {
+    "@type": "Service",
+    "@id": `${SITE_URL}/#service`,
+    name: "E-Waste Collection and IT Asset Disposal, Kochi",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: [
+      { "@type": "City", name: "Kochi" },
+      { "@type": "AdministrativeArea", name: "Ernakulam" },
+      { "@type": "State", name: "Kerala" },
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: "How do I book a pickup in Kochi?",
+    a: "Send the item list, your area and photos on WhatsApp, or use the form on this page. The team confirms feasibility against the current route schedule, then agrees a doorstep slot. Small single-item pickups usually combine with a nearby route rather than a dedicated visit.",
+  },
+  {
+    q: "Is pickup free?",
+    a: "Doorstep collection is free for eligible household collections in Kochi and Ernakulam. Buyback quotes depend on the device, its condition and whether it still powers on — a non-working item is still collected, it just does not earn a quote.",
+  },
+  {
+    q: "What happens to the data on my old laptop?",
+    a: "Data-bearing devices are separated before material recovery. Depending on the device you can ask for wiping, degaussing or physical shredding, and the method is agreed before the item leaves your hands. Businesses can request a record of what was destroyed.",
+  },
+  {
+    q: "Do you collect batteries and old TVs?",
+    a: "Yes, but they are handled differently. Batteries are separated from general e-waste, and swollen or leaking cells need to be flagged before pickup. CRT televisions need advance planning because of size and weight — give two to three working days.",
+  },
+  {
+    q: "Which areas do you cover?",
+    a: "Kochi city and Ernakulam district as standard. Other Kerala districts are treated as feasibility checks: volume, access and travel are reviewed before a date is confirmed.",
+  },
+];
+
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd}>
+  <section class="hero">
+    <Hero h1="E-Waste Recycling in Kochi, With the Data Problem Solved First" lede="Doorstep collection for households, secure destruction for anything that stored data, and
+      documented IT asset disposal for offices across Kochi and Ernakulam district." path="/" image="hero-primary" />
+  </section>
+
+  <DirectAnswer>
+    <p>
+      Ewaste Kochi collects e-waste across Kochi and Ernakulam district and handles secure data
+      destruction and IT asset disposal for businesses. Send the item list, area and photos on
+      WhatsApp; the team confirms feasibility and a slot. Office: {BUSINESS.address.streetAddress},{" "}
+      {BUSINESS.address.addressLocality}, open {BUSINESS.hoursDisplay}.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'd like to book an e-waste pickup — here are the items and address:" />
+
+  <section>
+    <h2>What can be collected</h2>
+    <p>
+      Laptops, desktops, monitors, printers, phones, tablets, servers, networking equipment, UPS and
+      inverter batteries, cables, small appliances and televisions. Anything with a plug, a battery
+      or a circuit board is in scope — the question is only how it is transported and what happens to
+      its storage.
+    </p>
+    <div class="cluster-grid">
+      {services.map((service) => (
+        <article class="cluster-card">
+          <h3><a href={service.path}>{service.label}</a></h3>
+          <p>{service.note}</p>
+        </article>
+      ))}
+    </div>
+    <p><a href="/services/">See all services</a></p>
+  </section>
+
+  <section>
+    <h2>How a request actually runs</h2>
+    <ol class="check-list">
+      <li><strong>Item list and area.</strong> Photos help — model, condition, and whether the device still powers on.</li>
+      <li><strong>Feasibility check.</strong> The team checks item type, quantity, access and the current route before promising a date.</li>
+      <li><strong>Data decision.</strong> Any device with storage gets a destruction method agreed before pickup: wipe, degauss or shred.</li>
+      <li><strong>Collection.</strong> Items are counted and weighed at handover; buyback, where applicable, is confirmed at that point.</li>
+      <li><strong>Record.</strong> Businesses receive the inventory and destruction documentation for the batch.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Two different customers, two different processes</h2>
+    <p>
+      A household clearing a cupboard needs one thing: a free, reliable collection that keeps a laptop
+      with family photos out of general waste. An office retiring forty laptops needs something else
+      entirely — an inventory that reconciles against its asset register, a destruction method that
+      satisfies its auditors, and paperwork that survives the next review.
+    </p>
+    <p>
+      The pages on this site are split along that line. Consumer pickup and device recycling sit under{" "}
+      <a href="/services/">services</a>; inventory, destruction and disposal records sit under{" "}
+      <a href="/itad/">ITAD</a> and <a href="/data-destruction/">data destruction</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Coverage, stated honestly</h2>
+    <p>
+      Kochi and Ernakulam district are standard coverage — Kakkanad, Edappally, Kalamassery, Vyttila,
+      Thrippunithura, Aluva, Fort Kochi and the surrounding panchayats. Other Kerala districts are
+      not doorstep areas. They are handled as feasibility checks, and the <a href="/coverage/">coverage
+      page</a> explains what that means in practice rather than pretending the whole state is the
+      same service.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section id="book">
+    <h2>Request a pickup</h2>
+    <p>
+      Prefer WhatsApp? Message <a href={whatsappLink("Hi, I'd like to book an e-waste pickup:")}>here</a>{" "}
+      or call <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a>. The form below works too
+      and lands in the same inbox.
+    </p>
+    <BookingForm sourcePath={path} />
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

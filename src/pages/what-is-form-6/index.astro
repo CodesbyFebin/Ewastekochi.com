@@ -1,0 +1,49 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/what-is-form-6/",
+  h1: "What Is Form 6 in E-Waste Compliance?",
+  lede:
+    "Form 6 is the record that ties a batch of e-waste to the person who handed it over and the facility that processed it. It is the document an auditor asks for.",
+  answer:
+    "Form 6 is the record-keeping instrument under India's e-waste rules: it records who handed over a quantity of e-waste, who received it, when, how much, and where it went. The useful version names devices by serial rather than describing a weight, because a weight cannot be reconciled against an asset register.",
+  takeaways: [
+    "It is a handover record, not an invoice.",
+    "Serials and quantities both matter; a total alone answers nothing.",
+    "Both parties sign at handover, not afterwards.",
+    "It should reference the same list as the destruction record.",
+  ],
+  sections: [
+    { h2: "What belongs on it", body: [
+      "Who handed the material over and who received it, the date, the quantity by count and weight, the type of equipment with serials where readable, the destination facility and its authorisation reference, and signatures from both sides.",
+      "A line that says “e-waste, 40 kg, disposed” satisfies a form and answers no question.",
+    ] },
+    { h2: "Why the invoice is not the record", body: [
+      "An invoice proves money moved. It does not prove a specific laptop was destroyed, that its drive was wiped, or that the material reached a registered facility rather than a scrap yard.",
+    ] },
+    { h2: "How we produce it", body: [
+      "The inventory is created at handover, in front of the person releasing the items, and the destruction record is generated from the same list. The two documents are issued as a set so they reconcile without a second spreadsheet.",
+      "If your compliance team needs a specific statutory format, send the template before the first pickup.",
+    ] },
+  ],
+  limitations: [
+    "We do not file returns or provide legal advice on your obligations.",
+    "We record what was received, not what was supposed to be there.",
+    "A record cannot be issued for devices that were never handed over.",
+  ],
+  faqs: [
+    { q: "Is Form 6 the same as a certificate of destruction?", a: "No. Form 6 records a handover; the certificate records what was done to each device afterwards. Both reference the same serials." },
+    { q: "Do households need it?", a: "No. It is a business and bulk-consumer record. Households can request a destruction record for a specific device if they want one." },
+    { q: "What if serials are missing?", a: "They are recorded as unreadable, with a description of the device. A documented gap is better than an invented serial." },
+    { q: "Can you match our asset register format?", a: "Yes, if the fields are agreed before collection. Send the template." },
+  ],
+  related: [
+    { label: "Chain of custody", path: "/chain-of-custody/" },
+    { label: "Certificate of destruction", path: "/certificate-of-destruction/" },
+    { label: "EPR compliance", path: "/epr/e-waste-epr-compliance/" },
+    { label: "ITAD", path: "/itad/" },
+  ],
+  serviceType: "E-waste compliance records",
+};
+---
+<PageTemplate {...page} />

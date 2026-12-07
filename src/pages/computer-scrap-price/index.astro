@@ -1,0 +1,114 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Faq from "../../components/Faq.astro";
+import PriceTable from "../../components/PriceTable.astro";
+import { SITE_URL, BUSINESS, whatsappLink } from "../../data/site";
+import { getRoute } from "../../data/routes";
+
+const path = "/computer-scrap-price/";
+const route = getRoute(path)!;
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+  { name: "Computer scrap price", path },
+];
+
+const faqs = [
+  { q: "How much is an old computer worth in Kochi?", a: "A working desktop typically ₹800–2,500; a server ₹5,000–25,000. Components like RAM, SSD and graphics cards are priced separately when the machine is dead." },
+  { q: "Do you buy computers without a hard drive?", a: "Yes, at a lower price. Keeping the drive is often the right call for a business — the data stays with you." },
+  { q: "Can I sell a computer that does not boot?", a: "As parts, sometimes. Usually it is recycled at no cost instead." },
+  { q: "Do you collect a whole lab?", a: "Yes. Send the count and the access details; one visit is normal for a school or office lab." },
+];
+
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: route.title,
+    description: route.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${new URL("/computer-scrap-price/", SITE_URL)}#faq`,
+    mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
+  },
+];
+
+jsonLd.push({
+  "@type": "FAQPage",
+  "@id": `${new URL("/computer-scrap-price/", SITE_URL)}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+});
+
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Computer Scrap Price in Kochi" lede="What a used computer is actually worth here — as a working machine, as parts, and as metal — and why
+    those are three different numbers." path="/computer-scrap-price/" />
+
+  <DirectAnswer>
+    <p>
+      Computer scrap prices in Kochi run from about ₹150 for a hard drive and ₹300 for a motherboard to
+      ₹2,500 for a working desktop and ₹25,000 for a server, depending on model, condition and whether
+      it powers on. Bands are indicative; the confirmed figure is set at inspection.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I'd like a price for this computer — photos attached:" />
+
+  <section>
+    <h2>Three numbers, one machine</h2>
+    <p>
+      As a working computer, a desktop is priced against what it can be resold for. As parts, the RAM,
+      storage and graphics card are priced separately. As metal, the case and power supply are worth
+      very little.
+    </p>
+    <p>
+      Which number applies depends entirely on whether it boots — and that is the first question any
+      honest buyer asks.
+    </p>
+  </section>
+
+  <section>
+    <h2>The bands</h2>
+    <p>Indicative ranges for typical items in working condition:</p>
+    <PriceTable caption="Indicative computer scrap bands" />
+  </section>
+
+  <section>
+    <h2>What moves a computer up or down</h2>
+    <p>
+      Processor generation, RAM and an SSD decide most of it. A missing drive or a dead board turns the
+      machine into a parts lot. Cosmetic wear matters less than people expect.
+    </p>
+    <p>
+      Call <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> or send photos and the spec on{" "}
+      <a href={whatsappLink("Hi, I'd like a price for this computer:")}>WhatsApp</a> for a band before the visit.
+    </p>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section>
+    <h2>Related</h2>
+    <div class="link-row">
+      <a href="/scrap-price/">Full price list</a>
+      <a href="/sell-old-computer/">Sell an old computer</a>
+      <a href="/computer-recycling/">Computer recycling</a>
+      <a href="/electronic-scrap-buyers/">Scrap buyers</a>
+    </div>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

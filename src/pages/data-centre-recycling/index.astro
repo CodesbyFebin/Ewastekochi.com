@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/data-centre-recycling/",
+  h1: "Data Centre Decommissioning & Recycling in Kochi",
+  lede:
+    "A data centre retirement is a storage project with a logistics problem attached: racks, PDUs, switches and hundreds of drives, all under a change window.",
+  answer:
+    "Data centre decommissioning in Kochi covers racks, servers, storage arrays, switches, PDUs and cabling. Every drive is mapped, sanitised or destroyed and recorded by serial, the rack is torn down in a maintenance window, and the asset register is reconciled against what was actually removed.",
+  takeaways: [
+    "Drive mapping comes before anything is unracked.",
+    "Controller caches and boot devices are storage too.",
+    "Rack teardown is a maintenance-window job with a nominated escort.",
+    "The reconciliation set is the deliverable, not the pickup.",
+  ],
+  sections: [
+    { h2: "The drive map is the project", body: [
+      "An array hides its members: hot spares, parity disks, cache modules on the controller, and a boot device nobody documented. Removing the visible drives and calling the job done is the most common failure in a data centre decommission.",
+      "The map is written before anything is unracked, checked against the array's own inventory, and every serial is accounted for at the end.",
+    ] },
+    { h2: "What else leaves the room", body: [
+      "Racks and rails, PDUs, KVM units, switches, patch panels and structured cabling. Network gear holds configurations and credentials; PDUs and cabling are metal and copper. Each goes to a different stream.",
+    ] },
+    { h2: "The change window", body: [
+      "A live facility does not stop for a collection. Teardown is scheduled around the window, with an escort and a loading bay booked, and the equipment staged in a secure area beforehand.",
+    ] },
+    { h2: "The reconciliation set", body: [
+      "An inventory of what left, a destruction record per drive, and a value-recovery note for anything resold. For a facility with an asset register, that set is what closes the project — not the collection note.",
+    ] },
+  ],
+  limitations: [
+    "We do not decommission live equipment — it must be removed from service first.",
+    "We do not handle structured cabling inside walls or under floors.",
+    "Facilities outside Ernakulam district are planned projects, not pickups.",
+  ],
+  faqs: [
+    { q: "Can you handle a full rack?", a: "Yes, with a maintenance window, access details and the weight agreed in advance. Racks are planned collections, not same-day." },
+    { q: "What about the controller cache?", a: "It is storage and is treated as such — removed and destroyed or sanitised, and recorded. It is the part most often missed." },
+    { q: "Do you provide destruction certificates?", a: "Yes, serial-level, issued with the inventory so the two documents reconcile against the asset register." },
+    { q: "Is resale possible?", a: "For recent servers and switches with a resale market, yes. End-of-support hardware is recycled, and the note says which was which." },
+  ],
+  related: [
+    { label: "Server data erasure", path: "/server-data-erasure/" },
+    { label: "Server recycling", path: "/server-recycling-kochi/" },
+    { label: "Network equipment", path: "/network-equipment-recycling/" },
+    { label: "ITAD", path: "/itad/" },
+  ],
+  serviceType: "Data centre decommissioning",
+};
+---
+<PageTemplate {...page} />

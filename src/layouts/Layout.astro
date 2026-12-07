@@ -1,0 +1,329 @@
+---
+import Seo from "../components/Seo.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import IntentLinks from "../components/IntentLinks.astro";
+import ChatWidget from "../components/ChatWidget.astro";
+
+interface HreflangEntry {
+  lang: string;
+  href: string;
+}
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: Record<string, unknown>[];
+  hreflang?: HreflangEntry[];
+  breadcrumbs?: Crumb[];
+  noindex?: boolean;
+  lang?: "en-IN" | "ml-IN";
+}
+
+const { title, description, path, jsonLd = [], hreflang = [], breadcrumbs, noindex = false, lang = "en-IN" } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#010905" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2fff6" media="(prefers-color-scheme: light)" />
+    <script is:inline>
+      // Set the theme before first paint so there is no flash of the wrong palette.
+      (function () {
+        try {
+          var stored = localStorage.getItem("ek-theme");
+          var system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.dataset.theme = stored === "light" || stored === "dark" ? stored : system;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      jsonLd={jsonLd}
+      hreflang={hreflang}
+      breadcrumbs={breadcrumbs}
+      noindex={noindex}
+    />
+    <link rel="preload" as="image" href="/img/hero-primary-900.jpg" fetchpriority="high" />
+</head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+      <IntentLinks path={path} />
+    </main>
+    <Footer />
+    <ChatWidget sourcePath={path} />
+  </body>
+</html>
+
+<style is:global>
+  /* ── Theme tokens ──────────────────────────────────────────────────────────
+     Dark is the default (brand-led); light is the alternate. Every component
+     reads these variables, so the whole site themes from this block. */
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    --color-bg: #f2fff6;
+    --color-surface: #ffffff;
+    --color-surface-strong: #e6f7ec;
+    --color-text: #08231a;
+    --color-muted: #4a6b58;
+    --color-muted-2: #6d8677;
+    --color-border: rgba(0, 165, 74, 0.18);
+    --color-line: rgba(0, 165, 74, 0.22);
+    /* #00a54a is the spec brand, but white on it is 3.2:1 — below AA for body
+       text. The darker #027a38 is used for anything carrying text (fills, links),
+       and #00a54a stays as the accent in borders and lines. */
+    --color-primary: #027a38;
+    --color-primary-dark: #00a54a;
+    --color-on-primary: #ffffff;
+    --color-accent: #d9f7e4;
+    --color-amber: #b26a00;
+    --color-danger: #c62828;
+    --shadow-sm: 0 1px 2px rgba(8, 35, 26, 0.06), 0 6px 20px rgba(8, 35, 26, 0.06);
+    --shadow-md: 0 12px 35px rgba(8, 35, 26, 0.1);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --safe-top: 0px;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #010905;
+    --color-surface: #07130c;
+    --color-surface-strong: #0b1f13;
+    --color-text: #eafff3;
+    --color-muted: #9db8a8;
+    --color-muted-2: #6d8677;
+    --color-border: rgba(255, 255, 255, 0.09);
+    --color-line: rgba(0, 255, 106, 0.22);
+    --color-primary: #00ff6a;
+    --color-primary-dark: #8dffb8;
+    --color-on-primary: #02120a;
+    --color-accent: rgba(0, 255, 106, 0.14);
+    --color-amber: #ffc24b;
+    --color-danger: #ff6b7a;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --safe-top: 0px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    padding: 0;
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  html { scroll-padding-top: 104px; }
+  @media (min-width: 860px) { html { scroll-padding-top: 132px; } }
+
+  :where(h1, h2, h3, h4, section[id], [id]) { scroll-margin-top: 104px; }
+  @media (min-width: 860px) { :where(h1, h2, h3, h4, section[id], [id]) { scroll-margin-top: 132px; } }
+
+  body {
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(circle at 10% 0%, rgba(20, 122, 75, 0.045), transparent 28rem),
+      var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.menu-open { overflow: hidden; touch-action: none; }
+
+  main {
+    width: min(100% - 2rem, 72rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 3vw, 2.75rem) 0 2rem;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-text);
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+  }
+
+  h1 { font-weight: 850; }
+  h2 { font-weight: 800; }
+  h3 { font-weight: 750; }
+
+  p { text-wrap: pretty; }
+  a { color: var(--color-primary); }
+
+  img, svg, video { max-width: 100%; }
+  img { height: auto; }
+
+  ::selection { background: var(--color-accent); color: var(--color-text); }
+
+  :focus-visible {
+    outline: 3px solid #f0a43c;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button, input, textarea, select { font: inherit; }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #f0a43c;
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0.75rem;
+    z-index: 2000;
+    padding: 0.7rem 1rem;
+    background: var(--color-primary-dark);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  }
+
+  .skip-link:focus { top: 0; }
+
+  :where(main > section) { scroll-margin-top: 104px; }
+  :where(main > section:not(.hero)) { margin-block: clamp(2.75rem, 5vw, 4.75rem); }
+  :where(main > h1) { margin-top: 0.5rem; font-size: clamp(2rem, 5vw, 3.5rem); max-width: 18ch; }
+  :where(main > .lede) { max-width: 52rem; font-size: clamp(1rem, 2vw, 1.18rem); color: var(--color-muted); }
+  :where(main section, main article) { min-width: 0; }
+  :where(main section > h2) { margin-bottom: 0.8rem; }
+  :where(main section > p) { max-width: 68ch; }
+  :where(main table) { border-collapse: collapse; }
+  :where(main .table-scroll) { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-inline: contain; border-radius: var(--radius-sm); }
+  :where(main .table-scroll table) { min-width: 40rem; }
+  :where(main input, main textarea, main select) { max-width: 100%; border-radius: var(--radius-sm); }
+  :where(main button, main .action, main a[role="button"]) { touch-action: manipulation; }
+  :where(main ul, main ol) { padding-inline-start: 1.35rem; }
+  :where(main .check-list) { display: grid; gap: 0.65rem; }
+  :where(main .link-row) { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  :where(main .link-row a) { min-height: 42px; display: inline-flex; align-items: center; }
+  :where(main .hero-image, main figure) { max-width: 100%; }
+  :where(main figure img) { display: block; width: 100%; border-radius: var(--radius-md); }
+  :where(main .cluster-grid, main .item-grid) { align-items: stretch; }
+  :where(main .cluster-card, main .item-card) { box-shadow: var(--shadow-sm); }
+  :where(main .final-cta) { box-shadow: var(--shadow-sm); }
+
+  /* Blog hub thumbnails: visual topic/entity cues without keyword stuffing. */
+  .post-grid .post-card {
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .post-grid .post-card > :not(.post-thumb) {
+    margin-inline: 1.15rem;
+  }
+
+  .post-grid .post-card > .post-cluster { margin-top: 1rem; }
+
+  .post-grid .post-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 675;
+    object-fit: cover;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .post-grid .post-card:hover .post-thumb {
+    transform: scale(1.012);
+    transition: transform 180ms ease;
+  }
+
+  .post-grid .post-title { display: block; margin-top: 0.35rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-grid .post-thumb { transition: none; }
+  }
+
+  @media (max-width: 640px) {
+    main {
+      width: min(100% - 1.25rem, 72rem);
+      padding-top: 1.1rem;
+    }
+
+    :where(main > section:not(.hero)) { margin-block: 2.5rem; }
+    :where(main > h1) { font-size: clamp(1.9rem, 9vw, 2.7rem); max-width: 100%; line-height: 1.08; }
+    :where(main > .lede) { font-size: 1rem; line-height: 1.6; }
+    :where(main section > h2) { font-size: clamp(1.45rem, 6vw, 2rem); }
+    :where(main .table-scroll) { margin-inline: -0.1rem; border-radius: var(--radius-sm); }
+    :where(main .table-scroll table) { min-width: 36rem; }
+    :where(main .link-row) { gap: 0.5rem; }
+    :where(main figure) { margin-inline: 0; }
+
+    .post-grid .post-card > :not(.post-thumb) { margin-inline: 0.9rem; }
+    .post-grid .post-thumb { aspect-ratio: 16 / 9; }
+  }
+
+  /* ── UI polish pass ────────────────────────────────────────────────────────
+     Ported from the reference build and applied site-wide: touch targets,
+     overflow guards, input sizing, motion and text wrapping. */
+  :where(a, button, summary, [role="button"], input, select, textarea) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 44px minimum on interactive controls (WCAG 2.5.5 / platform guidance). */
+  :where(button, .cta, .btn, .chat-launcher, .nav-toggle, .slot-actions a, .pv-chat-launch) {
+    min-height: 44px;
+  }
+  .main-nav a, #mobile-nav a, .link-row a, .intent-links a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+
+  /* Inputs: 16px minimum stops iOS zooming the page on focus. */
+  :where(input, select, textarea) {
+    font-size: max(16px, 1rem);
+    min-height: 44px;
+  }
+
+  /* Long URLs, emails and serial numbers should wrap, not widen the page. */
+  :where(p, li, dd, dt, td, th, .lede, figcaption) { overflow-wrap: anywhere; }
+
+  /* Headings read better balanced across two lines. */
+  :where(h1, h2, h3) { text-wrap: balance; }
+
+  /* Touch-sized footer and summary rows only where the pointer is coarse. */
+  @media (pointer: coarse) {
+    .site-footer a, .site-footer summary { min-height: 44px; display: inline-flex; align-items: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>

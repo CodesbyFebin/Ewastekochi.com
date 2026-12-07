@@ -1,0 +1,34 @@
+---
+import { VERIFIED_CERTIFICATIONS, VERIFIED_STATS, RATING } from "../data/trust";
+const hasAny = VERIFIED_CERTIFICATIONS.length > 0 || VERIFIED_STATS.length > 0 || RATING !== null;
+---
+{hasAny && (
+  <section class="trust-strip" aria-label="Verified credentials">
+    {VERIFIED_CERTIFICATIONS.length > 0 && (
+      <ul class="trust-certs">
+        {VERIFIED_CERTIFICATIONS.map((claim) => (
+          <li>
+            <strong>{claim.label}</strong>
+            {claim.issuer && <span>{claim.issuer}</span>}
+          </li>
+        ))}
+      </ul>
+    )}
+    {VERIFIED_STATS.length > 0 && (
+      <ul class="trust-stats">
+        {VERIFIED_STATS.map((stat) => <li><b>{stat.value}</b> {stat.label}</li>)}
+      </ul>
+    )}
+    {RATING && (
+      <p class="trust-rating">{RATING.value}/5 from {RATING.count} reviews ({RATING.source})</p>
+    )}
+  </section>
+)}
+<style>
+  .trust-strip { display: grid; gap: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+  .trust-certs, .trust-stats { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .trust-certs li { display: grid; font-size: 0.9rem; }
+  .trust-certs span { color: var(--color-muted); font-size: 0.8rem; }
+  .trust-stats b { font-size: 1.1rem; }
+  .trust-rating { margin: 0; font-weight: 600; }
+</style>

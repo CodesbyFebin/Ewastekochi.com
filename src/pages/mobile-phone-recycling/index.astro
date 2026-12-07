@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../components/PageTemplate.astro";
+const page = {
+  path: "/mobile-phone-recycling/",
+  h1: "Mobile Phone Recycling in Kochi",
+  lede:
+    "A phone in a drawer is a battery ageing next to paper, and a copy of your messages from three years ago.",
+  answer:
+    "Mobile phone recycling in Kochi accepts working, damaged and water-damaged handsets. Working phones can carry a buyback value; locked, swollen or dead devices are recycled. The account must be released before a reset means anything, and batteries are removed and handled separately.",
+  takeaways: [
+    "Working, unlocked phones carry value; locked ones are recycled.",
+    "Sign out of the account before the reset, or the reset does not finish.",
+    "Swollen batteries are a fire risk — hand them over promptly, do not charge them.",
+    "SIM and memory cards come out before handover.",
+  ],
+  sections: [
+    { h2: "The drawer problem",
+      body: [
+        "Most households in Kochi have two or three old handsets somewhere. Each one holds a lithium cell that degrades, and a few of them will eventually swell. A swollen cell in a drawer of papers is a fire waiting for a reason.",
+        "Clearing them out is a ten-minute job once you know where the account settings are.",
+      ] },
+    { h2: "Before you hand it over",
+      body: [
+        "Back up, sign out of the account, disable Find My or the equivalent, remove the SIM and any memory card, then factory reset. A phone that still shows someone else's account cannot be resold and cannot be verified as wiped.",
+      ] },
+    { h2: "What happens to it",
+      body: [
+        "Working devices are tested, wiped and resold. Damaged ones are dismantled: the battery out first, then the board, the screen and the casing. Precious metals in the board are recovered at a refiner.",
+      ] },
+  ],
+  limitations: [
+    "No price before inspection.",
+    "Account-locked or MDM-enrolled phones are not bought.",
+    "We do not repair phones.",
+  ],
+  faqs: [
+    { q: "Do you buy old phones?", a: "Yes, working and unlocked, at a condition-based price confirmed at inspection. Locked or dead phones are recycled instead." },
+    { q: "What do you do with the battery?", a: "It is removed and routed to the battery stream. Lithium cells are never crushed with the rest of the device." },
+    { q: "Can I recycle a phone with a cracked screen?", a: "Yes. It is recycling rather than buyback, because the panel is the most expensive part to replace." },
+    { q: "What about chargers and cables?", a: "Send them with the phone. They are part of the same electronics stream." },
+  ],
+  related: [
+    { label: "Sell an old mobile", path: "/sell-old-mobile/" },
+    { label: "Mobile data wiping", path: "/mobile-data-wiping/" },
+    { label: "Battery recycling", path: "/battery-recycling/" },
+    { label: "Home pickup", path: "/home-e-waste-pickup/" },
+  ],
+  serviceType: "Mobile phone recycling",
+};
+---
+<PageTemplate {...page} />

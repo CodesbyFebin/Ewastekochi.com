@@ -1,0 +1,97 @@
+---
+import UgcBlock from "../../components/UgcBlock.astro";
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import Faq from "../../components/Faq.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import { SITE_URL } from "../../data/site";
+import { getRoute } from "../../data/routes";
+
+const path = "/faq/";
+const route = getRoute(path)!;
+const breadcrumbItems = [{ name: "Home", path: "/" }, { name: "FAQ", path }];
+
+const groups = [
+  {
+    heading: "Pickup and collection",
+    items: [
+      { q: "How do I book a pickup?", a: "Message on WhatsApp or use the booking form with the item list, your area and photos. The team checks item type, quantity and access against the current route, then agrees a slot." },
+      { q: "Is pickup free?", a: "Doorstep collection is free for eligible household collections in Kochi and Ernakulam district. Out-of-district collection may carry a charge depending on distance and volume, quoted before the visit." },
+      { q: "How much notice do you need?", a: "A single small item can often be handled within a working day if a route is passing. A full household clearout or bulky items like CRT televisions need two to three working days." },
+      { q: "Do you accept broken items?", a: "Yes. Non-working items are still collected and routed for material recovery — they simply do not earn a buyback quote." },
+    ],
+  },
+  {
+    heading: "Data and destruction",
+    items: [
+      { q: "What happens to data on my devices?", a: "Anything with storage is treated as a data problem first. The method — wiping, degaussing or physical shredding — is agreed before the item leaves your hands, and businesses receive a record per device." },
+      { q: "Can you wipe a laptop before I hand it over?", a: "We wipe it as part of the collection, not before. If you want to remove your own data first, do that and tell us — the device is still recorded as data-bearing." },
+      { q: "Does degaussing work on SSDs?", a: "No. Degaussing is a magnetic process and has no effect on flash storage. SSDs are sanitised with a controller-level command where supported, or shredded." },
+      { q: "Do I get a certificate?", a: "Businesses receive an inventory and a destruction record referencing the same serials. For households, a record can be issued on request for any device that was destroyed." },
+    ],
+  },
+  {
+    heading: "Business and ITAD",
+    items: [
+      { q: "Do you collect from offices?", a: "Yes, as a scheduled batch. Send the item list, the site address and access details, and whether any devices hold company data." },
+      { q: "Can you work with our asset register?", a: "Yes, if the required fields are agreed before collection. Send the template and the inventory is captured to match it." },
+      { q: "What about leased equipment?", a: "Leased devices normally go back to the lessor. Tell us which items are leased and they are excluded from the batch." },
+    ],
+  },
+  {
+    heading: "Coverage",
+    items: [
+      { q: "Which areas do you cover?", a: "Kochi city and Ernakulam district as standard. Other Kerala districts are feasibility checks — volume, access and route are reviewed before a date is agreed." },
+      { q: "Can I drop items off?", a: "By prior arrangement at the Thrippunithura office. Confirm before travelling; office hours alone are not a booking." },
+    ],
+  },
+];
+
+const allFaqs = groups.flatMap((group) => group.items);
+
+const jsonLd = [
+  {
+    "@type": "FAQPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    mainEntity: allFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+---
+<Layout title={route.title} description={route.description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="E-Waste Questions, Answered" lede="The questions that actually come up on WhatsApp, answered without the marketing layer." path="/faq/" />
+
+  <DirectAnswer>
+    <p>
+      Ewaste Kochi collects e-waste across Kochi and Ernakulam district and handles secure data
+      destruction and IT asset disposal for businesses. Pickup is booked by sending the item list,
+      area and photos on WhatsApp; feasibility and timing are confirmed against the current route,
+      and data-bearing devices get a destruction method agreed before collection.
+    </p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage="Hi, I have a question about e-waste collection:" />
+
+  {groups.map((group) => (
+    <section>
+      <h2>{group.heading}</h2>
+      <Faq items={group.items} />
+    </section>
+  ))}
+
+  <section>
+    <h2>Still stuck?</h2>
+    <p>
+      Ask on <a href="/contact/">the contact page</a>, or read the <a href="/wiki/">knowledge base</a>{" "}
+      for the longer explanations behind these answers.
+    </p>
+  </section>
+
+  <UgcBlock path={path} />
+</Layout>

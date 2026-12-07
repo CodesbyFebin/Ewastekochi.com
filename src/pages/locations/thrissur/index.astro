@@ -1,0 +1,51 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/thrissur/",
+  h1: "E-Waste Collection in Thrissur",
+  lede:
+    "Thrissur combines a dense commercial town with hospitals, colleges and jewellery businesses — three sectors that retire electronics for three different reasons.",
+  answer:
+    "E-waste collection in Thrissur is a feasibility-check service. Hospitals, colleges and commercial offices with a batch of equipment can be planned; household loads need pooling at one address to be viable. Send the item list, location and access notes and the team will confirm whether a trip can be made.",
+  takeaways: [
+    "Hospital and college batches are the usual workable jobs.",
+    "Commercial refits produce small mixed batches — printers, recorders, UPS units.",
+    "Pool household items at one address before booking.",
+    "Records for data-bearing devices are produced the same way as in Kochi.",
+  ],
+  sections: [
+    { h2: "Three kinds of load",
+      body: [
+        "Hospitals produce workstations, printers and imaging consoles' attached PCs. Colleges produce lab machines on a predictable cycle. Commercial premises — including jewellery and textile businesses — produce refit loads: billing machines, CCTV recorders, printers, UPS units.",
+        "The third is the most likely to be lost to a scrap buyer, and the most likely to contain data nobody thought about.",
+      ] },
+    { h2: "What makes it plannable",
+      body: [
+        "One address with a list, and a nominated person to hand over. A batch spread across a campus or a shopping street turns into several half-finished visits.",
+      ] },
+    { h2: "Deadlines",
+      body: [
+        "Refits and inspections create dates that cannot move. Say so early — a collection that must happen before a handover is scheduled differently from one that can wait for a route.",
+      ] },
+  ],
+  limitations: [
+    "We do not run a pickup route in Thrissur.",
+    "Scattered commercial pickups are not viable in one trip.",
+    "Biomedical waste is a separate regulated stream and is not handled.",
+  ],
+  faqs: [
+    { q: "Can a Thrissur hospital book a collection?", a: "Yes, as a planned batch. Departments are listed separately so the record reconciles against departmental asset registers." },
+    { q: "Do you take billing machines and CCTV recorders?", a: "Yes, and both are treated as data-bearing — the drive is destroyed or sanitised and the method recorded." },
+    { q: "Is there a charge?", a: "Outside Ernakulam district a charge may apply, quoted before the visit based on distance and volume." },
+    { q: "How long does a trip take to arrange?", a: "Three to five working days, depending on volume and whether other sites in the district are being collected in the same trip." },
+  ],
+  related: [
+    { label: "Coverage across Kerala", path: "/coverage/" },
+    { label: "Hospitals", path: "/industries/hospitals/" },
+    { label: "Retail", path: "/industries/retail/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+  ],
+  serviceType: "E-waste collection feasibility, Thrissur",
+};
+---
+<PageTemplate {...page} />

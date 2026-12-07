@@ -1,0 +1,85 @@
+---
+title: "Data Deletion Before Recycling Computers in Kochi"
+description: "Data deletion before recycling computers in Kochi — factory reset, software wiping, physical drive destruction. What works for what data sensitivity."
+slug: "data-deletion-before-recycling-computers"
+dateUpdated: "2026-09-23"
+cluster: "blog"
+mergedFrom: "ewaste-kochi-main"
+---
+
+Sending a computer for recycling without dealing with the drive is one of the most common data-security oversights. Factory reset alone doesn't cover it — recoverable data can persist even after 'delete everything'. This blog covers the practical options for data deletion in Kochi and how to match them to what your data actually needs.
+
+## Why factory reset alone isn't enough
+
+The 'factory reset' or 'delete everything' function on Windows, macOS, iPhone, and Android varies significantly in what it actually does to the data on the storage:
+
+On some systems, factory reset only deletes the file allocation table — the list of where files are stored. The actual file content remains on the drive until it's overwritten by new data. Standard recovery tools can pull the files back.
+
+On other systems (recent iOS, recent macOS with T2/Apple silicon, recent Windows with encrypted drives), factory reset does effectively destroy access to the data — the encryption key is destroyed, so the data becomes cryptographic garbage.
+
+For household consumer data (photos, browser history, saved passwords in browser), factory reset is usually fine. For business data, sensitive personal data, or anything under regulated data-protection requirements (DPDP Act 2023, sector regulators), factory reset alone is not the right choice.
+
+Software wiping using proper overwrite methods (NIST 800-88 Clear or Purge level) is the industry-standard software approach for consumer-through-business data. Physical destruction removes the failure modes of software wiping.
+
+## Software wipe vs physical destruction — how to choose
+
+Software wipe fits when: the drive is functional (can be wiped end-to-end), the data was consumer or basic business grade, some level of documented assurance is enough (Certificate on request), and drive reuse is fine.
+
+Physical destruction fits when: the drive is failing or unresponsive (software wipe can't complete reliably), the data is sensitive (medical, financial, legal, government, HR-sensitive), you need per-drive audit trail, or your compliance framework requires physical destruction (some DPDP-regulated scenarios, PCI DSS for payment data, medical records under HIPAA-equivalent frameworks).
+
+On-site destruction fits when: drives cannot leave your premises (legal, medical, government), you want chain-of-custody so tight that transport isn't even part of the picture, or your compliance officer needs to witness the destruction.
+
+## What the Certificate of Destruction actually contains
+
+A serialised Certificate of Destruction is a document that shows:
+
+The drive that was destroyed — serial number, manufacturer, model.
+
+The date the destruction happened.
+
+The method used — software wipe (with reference to the overwrite standard used), physical shredding (with reference to particle size), degaussing (with reference to the gauss level), or on-site destruction (with witness reference).
+
+The organisation that requested the destruction.
+
+The operator who performed or supervised the destruction.
+
+This is what auditors, compliance officers, insurers, and (in incident cases) regulators want to see. Per-drive certificates are more defensible than per-batch certificates for high-security workflows because they show specific chain of custody.
+
+## Related pages
+
+- <a href="/data-destruction/">Data destruction</a>
+- <a href="/hard-drive-shredding/">Hard drive shredding</a>
+- <a href="/data-destruction-certificate-sample/">Certificate sample</a>
+- <a href="/laptop-recycling/">Laptop recycling</a>
+- <a href="/itad/">ITAD for offices</a>
+- <a href="/corporate-e-waste-recycling/">Corporate e-waste recycling</a>
+
+## Questions
+
+### Is factory reset enough before recycling a computer?
+
+For household consumer data (personal photos, browser history), usually yes on recent systems with encrypted drives. For business data, sensitive personal data, or anything under regulated data-protection requirements: no. Use software wiping with Certificate or physical drive destruction instead.
+
+### What's the difference between software wipe and physical drive destruction?
+
+Software wipe overwrites the data using accepted methods; drive stays intact and can be reused. Physical destruction physically shreds the drive; drive can't be reused. Both produce Certificate of Destruction on request. Software wipe is faster; physical destruction removes the failure modes of software wiping.
+
+### What is on-site destruction?
+
+Mobile shredder brought to your premises. Drives are physically destroyed on-site with your compliance officer present (typically). Drives never leave the building. Highest chain-of-custody control. Used for the most sensitive workflows — medical records, financial data, government data, some legal contexts.
+
+### How do I know the software wipe actually worked?
+
+Certificate of Destruction references the standard used (e.g., NIST 800-88 Clear or Purge level). For higher assurance, physical destruction removes the 'trust me it was wiped' question entirely — the drive doesn't exist anymore.
+
+### Do I need to remove the drive from my laptop before pickup?
+
+Not required. You can hand the laptop over with drive included (the team wipes or destroys the drive at the facility, per your choice) or hand the drive over separately if you want more control. Removing the drive slightly reduces buyback quote (buyer needs to source replacement) but improves your data-security control.
+
+### What about SSDs vs hard drives — different treatment?
+
+Both are covered. SSDs are actually easier to destroy physically (smaller, simpler shredding) but harder to wipe reliably (wear-levelling can leave data on unaddressable sectors). For SSDs holding sensitive data, physical destruction is often the safer default. Certificate references the drive type.
+
+### How much does data destruction cost?
+
+Software wipe at the facility: usually included in the pickup (small charge per drive for the Certificate if requested). Physical shredding: quoted per drive or per batch depending on volume. On-site destruction: separately scoped. All quoted before the job — never after.

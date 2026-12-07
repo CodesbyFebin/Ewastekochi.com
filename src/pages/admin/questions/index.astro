@@ -1,0 +1,61 @@
+---
+export const prerender = false;
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { isAuthed } from "../../../lib/auth";
+import { listQuestions } from "../../../lib/db";
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect("/admin/login/", 303);
+
+const pending = listQuestions("pending");
+const published = listQuestions("published");
+const rejected = listQuestions("rejected");
+---
+<AdminLayout title="Questions">
+  <h1>Questions &amp; experiences</h1>
+  <p class="muted">
+    Submissions from the public question form. Nothing appears on the site until it is approved here.
+  </p>
+
+  <h2>Waiting ({pending.length})</h2>
+  {pending.length === 0 && <p class="muted">Nothing waiting.</p>}
+  {pending.map((row) => (
+    <article class="card">
+      <p class="meta">
+        {row.name || "Anonymous"} · {row.area || "no area"} · {row.item || "no item"} ·
+        {row.consent ? "consented to publish" : "no publish consent"} · {row.source_path}
+      </p>
+      <p class="body">{row.body}</p>
+      <form method="post" action="/api/admin/questions/">
+        <input type="hidden" name="id" value={row.id} />
+        <input type="hidden" name="back" value="/admin/questions/" />
+        <button name="action" value="publish" type="submit">Approve</button>
+        <button name="action" value="reject" type="submit" class="ghost">Reject</button>
+      </form>
+    </article>
+  ))}
+
+  <h2>Published ({published.length})</h2>
+  {published.map((row) => (
+    <article class="card">
+      <p class="meta">{row.name || "Anonymous"} · {row.area} · {row.published_at}</p>
+      <p class="body">{row.body}</p>
+      <form method="post" action="/api/admin/questions/">
+        <input type="hidden" name="id" value={row.id} />
+        <input type="hidden" name="back" value="/admin/questions/" />
+        <button name="action" value="reject" type="submit" class="ghost">Unpublish</button>
+      </form>
+    </article>
+  ))}
+
+  {rejected.length > 0 && <p class="muted">{rejected.length} rejected, kept for reference.</p>}
+
+  <style>
+    .muted { color: #5c6d63; font-size: 0.9rem; }
+    .card { border: 1px solid #d8e0da; border-radius: 10px; padding: 0.8rem 0.9rem; margin: 0.6rem 0; background: #fff; }
+    .meta { margin: 0 0 0.35rem; font-size: 0.76rem; color: #6d8677; text-transform: none; letter-spacing: 0; }
+    .body { margin: 0 0 0.6rem; }
+    form { display: flex; gap: 0.4rem; }
+    button { padding: 0.45rem 0.8rem; border-radius: 8px; border: 0; background: #0d5a36; color: #fff; font-weight: 700; cursor: pointer; }
+    button.ghost { background: #fff; color: #0d5a36; border: 1px solid #0d5a36; }
+  </style>
+</AdminLayout>

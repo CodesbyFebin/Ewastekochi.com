@@ -1,0 +1,157 @@
+---
+// Pickup / quote request form. Posts JSON to /api/bookings and renders the
+// result inline — no page reload, and the same endpoint is what the admin
+// dashboard reads from.
+interface Props {
+  sourcePath: string;
+  compact?: boolean;
+}
+
+const { sourcePath, compact = false } = Astro.props;
+---
+
+<form class="booking-form" data-booking-form data-source={sourcePath} novalidate>
+  <div class="booking-grid">
+    <label>
+      <span>Name</span>
+      <input type="text" name="name" autocomplete="name" required maxlength="120" />
+    </label>
+    <label>
+      <span>Phone or WhatsApp</span>
+      <input type="tel" name="phone" autocomplete="tel" required maxlength="20" placeholder="+91" />
+    </label>
+    <label>
+      <span>Area / city</span>
+      <input type="text" name="city" required maxlength="80" placeholder="e.g. Kakkanad, Kochi" />
+    </label>
+    <label>
+      <span>Preferred date (optional)</span>
+      <input type="date" name="preferred_date" />
+    </label>
+  </div>
+
+  <label class="booking-full">
+    <span>Items (type and rough quantity)</span>
+    <textarea name="items" rows="3" required maxlength="1000" placeholder="e.g. 4 laptops, 2 printers, 1 UPS battery"></textarea>
+  </label>
+
+  {!compact && (
+    <label class="booking-full">
+      <span>Pickup address and access notes (optional)</span>
+      <textarea name="address" rows="2" maxlength="500" placeholder="Building, floor, lift access, landmark"></textarea>
+    </label>
+  )}
+
+  <label class="booking-full">
+    <span>Anything else? (optional)</span>
+    <textarea name="notes" rows="2" maxlength="1000" placeholder="Data destruction needed? Deadline? Approvals pending?"></textarea>
+  </label>
+
+  <div class="booking-hp" aria-hidden="true">
+    <label><span>Company website</span><input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <button type="submit">Request pickup</button>
+  <p class="booking-status" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  .booking-form { display: grid; gap: 1rem; max-width: 46rem; }
+  .booking-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  .booking-form label { display: grid; gap: 0.35rem; font-weight: 600; }
+  .booking-form label span { font-size: 0.9rem; }
+  .booking-form input,
+  .booking-form textarea {
+    padding: 0.65rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 400;
+  }
+  .booking-full { grid-column: 1 / -1; }
+  .booking-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .booking-form button {
+    justify-self: start;
+    padding: 0.8rem 1.4rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .booking-form button[disabled] { opacity: 0.6; cursor: progress; }
+  .booking-status { margin: 0; font-weight: 600; min-height: 1.4rem; }
+  .booking-status[data-state="ok"] { color: var(--color-primary); }
+  .booking-status[data-state="error"] { color: var(--color-danger); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-booking-form]").forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = form.querySelector<HTMLElement>(".booking-status");
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      if (!String(data.name ?? "").trim() || !String(data.phone ?? "").trim() || !String(data.items ?? "").trim()) {
+        if (status) {
+          status.textContent = "Name, phone and items are required.";
+          status.dataset.state = "error";
+        }
+        return;
+      }
+
+      if (button) button.disabled = true;
+      if (status) {
+        status.textContent = "Sending…";
+        status.dataset.state = "";
+      }
+
+      try {
+        const response = await fetch("/api/bookings/", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ ...data, source_path: form.dataset.source }),
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || "Request failed");
+        form.reset();
+        if (status) {
+          status.textContent = `Request received (ref ${payload.reference}). The team confirms feasibility and a slot on WhatsApp.`;
+          status.dataset.state = "ok";
+        }
+      } catch (error) {
+        // On static hosting there is no API behind the form, so a 404/405 means
+        // "this deployment has no server" rather than "the request failed".
+        // Hand the details to WhatsApp instead of leaving the visitor stuck.
+        const offline = /404|405|Failed to fetch|NetworkError/i.test(String((error as Error).message));
+        if (offline) {
+          const message = [
+            "Hi, I'd like to book a pickup.",
+            `Name: ${data.name ?? ""}`,
+            `Phone: ${data.phone ?? ""}`,
+            `Area: ${data.area ?? ""}`,
+            `Items: ${data.items ?? ""}`,
+            data.preferred_date ? `Date: ${data.preferred_date}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n");
+          window.open(`https://wa.me/917500555454?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+          if (status) {
+            status.textContent = "Opening WhatsApp with your details — send the message and the team confirms a slot.";
+            status.dataset.state = "ok";
+          }
+          return;
+        }
+        if (status) {
+          status.textContent = `Could not send: ${(error as Error).message}. Please WhatsApp us instead.`;
+          status.dataset.state = "error";
+        }
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>

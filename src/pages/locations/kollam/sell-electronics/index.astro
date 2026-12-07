@@ -1,0 +1,49 @@
+---
+import PageTemplate from "../../../../components/PageTemplate.astro";
+const page = {
+  path: "/locations/kollam/sell-electronics/",
+  h1: "Sell Old Electronics in Kollam",
+  lede:
+    "Kollam sellers usually have one good device and a drawer of dead ones. The good device is worth a quote; the drawer is worth a collection.",
+  answer:
+    "To sell old electronics in Kollam, send the model, condition and photos for a condition-based estimate, then bring the device to Kochi or wait for a planned collection in the district. Working, unlocked devices are bought; dead ones are recycled at no cost, and the confirmed figure is set at inspection.",
+  takeaways: [
+    "Working, unlocked devices carry value; dead ones do not.",
+    "Kollam is a feasibility area — selling works around a planned trip or a Kochi drop-off.",
+    "Estimate first from photos, confirmed at inspection.",
+    "The dead items in the drawer can go in the same collection.",
+  ],
+  sections: [
+    { h2: "How selling works outside Kochi", body: [
+      "A buyback needs someone to look at the device, and a dedicated trip to Kollam for one laptop does not pay for itself. Two workable routes: bring the device to Kochi by prior arrangement, or include it in a planned collection when a batch in the district justifies the visit.",
+      "For a business with a floor of equipment, the second route is usually the right one — and the buyback comes off the same job as the recycling.",
+    ] },
+    { h2: "What carries value", body: [
+      "Business laptops with an SSD, phones with intact screens and healthy batteries, and recent desktops. Cracked panels, dead boards and account-locked devices do not — they are recycling rather than buyback.",
+      "Age matters less than condition. A four-year-old ThinkPad with 8 GB of RAM is worth more than a two-year-old consumer model with a failing hinge.",
+    ] },
+    { h2: "The data step comes first", body: [
+      "Sign out of accounts, release any device-management enrolment, factory reset, and remove SIM and memory cards. A device that still shows someone else's account cannot be verified, so no serious buyer will take it.",
+    ] },
+  ],
+  limitations: [
+    "No firm price before inspection.",
+    "Kollam is a feasibility area — no same-day buyback visit.",
+    "Locked or MDM-enrolled devices are not bought.",
+  ],
+  faqs: [
+    { q: "Can you buy my laptop in Kollam?", a: "Not on a dedicated trip. Either bring it to Kochi by prior arrangement, or include it in a planned district collection when a batch justifies the visit." },
+    { q: "How much is an old laptop worth?", a: "Typically ₹1,500–4,000 for a working device, depending on model, specs, battery health and screen condition. Confirmed at inspection." },
+    { q: "What if it does not work?", a: "It is recycled rather than bought, at no cost, as part of the same collection." },
+    { q: "Do you take a mixed drawer of old devices?", a: "Yes — that is the normal case. Working items are quoted, the rest are recycled, and the list covers both." },
+  ],
+  related: [
+    { label: "Kollam collection", path: "/locations/kollam/" },
+    { label: "Sell electronics", path: "/sell-electronics/" },
+    { label: "Scrap price", path: "/scrap-price/" },
+    { label: "Coverage", path: "/coverage/" },
+  ],
+  serviceType: "Electronics buyback in Kollam",
+};
+---
+<PageTemplate {...page} />

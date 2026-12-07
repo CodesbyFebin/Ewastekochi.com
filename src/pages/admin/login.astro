@@ -1,0 +1,37 @@
+---
+export const prerender = false;
+import { isAuthed } from "../../lib/auth";
+if (isAuthed(Astro.cookies)) return Astro.redirect("/admin/");
+const error = Astro.url.searchParams.get("error");
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sign in · Ewaste Kochi admin</title>
+    <style>
+      body { margin: 0; font: 15px/1.55 system-ui, sans-serif; background: #f6f8f7; color: #16241c; }
+      .login { max-width: 22rem; margin: 4rem auto; background: var(--color-surface); border: 1px solid #d8e0da; border-radius: 12px; padding: 1.5rem; }
+      h1 { font-size: 1.2rem; margin: 0 0 1rem; }
+      label { display: grid; gap: 0.4rem; font-weight: 600; }
+      input { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid #d8e0da; border-radius: 8px; }
+      button { font: inherit; margin-top: 1rem; padding: 0.5rem 0.9rem; border: 0; border-radius: 8px; background: var(--color-primary); color: var(--color-on-primary); font-weight: 700; cursor: pointer; width: 100%; }
+      .error { color: #b3261e; font-weight: 600; }
+      .hint { color: #5b6b60; font-size: 0.85rem; margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <form class="login" method="post" action="/api/admin/login/">
+      <h1>Admin sign in</h1>
+      {error && <p class="error">Wrong password. Try again.</p>}
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" required autocomplete="current-password" autofocus />
+      </label>
+      <button type="submit">Sign in</button>
+      <p class="hint">Password is set by the ADMIN_PASSWORD environment variable.</p>
+    </form>
+  </body>
+</html>

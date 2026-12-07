@@ -1,0 +1,60 @@
+---
+import PageTemplate from "../../../components/PageTemplate.astro";
+
+const page = {
+  path: "/industries/retail/",
+  h1: "Retail & Shop E-Waste Disposal in Kochi",
+  lede:
+    "A retail chain's e-waste is spread across counters, back offices and storerooms — and the POS terminal is the one item nobody wants to unplug.",
+  answer:
+    "Retail e-waste disposal in Kochi covers POS terminals, billing machines, barcode scanners, CCTV recorders, displays and back-office computers. Multi-store chains consolidate at one location or schedule store-by-store, each with its own list, and any device holding transaction or card data is destroyed or sanitised with a record.",
+  takeaways: [
+    "POS terminals and CCTV recorders hold transaction and video data — treat both as data-bearing.",
+    "Multi-store chains reconcile better store-by-store than as one combined total.",
+    "Store closures need the equipment out before the handover date, not after.",
+    "Barcode scanners and weighing scales are e-waste too, and often forgotten.",
+  ],
+  sections: [
+    {
+      h2: "The devices that get missed",
+      body: [
+        "Everyone remembers the billing computers. The items that complicate the record are the barcode scanners, the weighing scale with a display, the CCTV recorder in the back room, the token display, the UPS under the counter, and the small switch that runs the whole shop.",
+        "A store list built from the counter layout — rather than from memory — catches them, and it is the difference between a clean clearance and a second visit.",
+      ],
+    },
+    {
+      h2: "Data at the point of sale",
+      body: [
+        "POS terminals can retain card data, transaction logs and configuration. CCTV recorders hold weeks of video. Both are data-bearing and both need a destruction method agreed before collection.",
+        "Where the chain has a central IT function, the release and wipe may happen remotely. If not, the drive is removed at collection and destroyed, and that is recorded.",
+      ],
+    },
+    {
+      h2: "Multi-store logistics",
+      body: [
+        "Two models work: consolidate everything at a warehouse or head office and collect once, or schedule each store on a route. Consolidation is cheaper and gives one inventory; store-by-store gives cleaner per-store reconciliation.",
+        "For a closure, the equipment has to be out before the handover — which means the collection date is set by the landlord, not by the recycling route.",
+      ],
+    },
+  ],
+  limitations: [
+    "We do not remove installed CCTV cameras or cabling from walls.",
+    "We do not handle perishable or general shop waste — electronics only.",
+    "We do not provide data recovery from POS terminals.",
+  ],
+  faqs: [
+    { q: "Can you collect from several stores in one trip?", a: "Sometimes, if they are close together and each has its own list. Otherwise consolidate at one address first — scattered stops in one trip rarely work." },
+    { q: "What happens to the CCTV recorder?", a: "It is treated as data-bearing: the drive is removed and destroyed or sanitised, with the method recorded. The recorder itself goes into the electronics stream." },
+    { q: "Do you buy back working POS terminals?", a: "Occasionally, if they are recent and unlocked. Most retail disposal is recycling rather than buyback, and payment devices often have contractual return obligations — check that first." },
+    { q: "How quickly can a store closure be cleared?", a: "A small store is a single visit with two to three days' notice. A large format store or a warehouse takes planning for access, parking and volume." },
+  ],
+  related: [
+    { label: "Office e-waste pickup", path: "/office-e-waste-pickup/" },
+    { label: "Corporate collection", path: "/corporate/" },
+    { label: "Data destruction", path: "/data-destruction/" },
+    { label: "Bulk pickup", path: "/bulk-e-waste-pickup/" },
+  ],
+  serviceType: "Retail and shop e-waste disposal",
+};
+---
+<PageTemplate {...page} />
