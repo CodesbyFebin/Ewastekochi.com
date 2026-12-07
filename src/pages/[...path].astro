@@ -1,0 +1,67 @@
+---
+// Serves the legacy indexed URLs at their exact paths. Static routes always win
+// over this catch-all, so it only ever renders a path that nothing else claims.
+import Hero from "../components/Hero.astro";
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import DirectAnswer from "../components/DirectAnswer.astro";
+import UgcBlock from "../components/UgcBlock.astro";
+import CtaBar from "../components/CtaBar.astro";
+import { SITE_URL } from "../data/site";
+import { loadLegacy } from "../lib/legacy";
+import { marked } from "marked";
+
+export function getStaticPaths() {
+  return loadLegacy().map((page) => ({
+    params: { path: page.path.replace(/^\/|\/$/g, "") },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const body = marked.parse(page.body, { async: false }) as string;
+const canonicalUrl = new URL(page.path, SITE_URL).toString();
+
+// A one-line answer built from the description, so the page still opens with a
+// direct answer rather than dropping straight into prose.
+const answer = page.description || page.title;
+
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: page.title, path: page.path },
+];
+
+const jsonLd = [
+  {
+    "@type": "Article",
+    "@id": `${canonicalUrl}#article`,
+    headline: page.title,
+    description: page.description,
+    dateModified: page.updated,
+    author: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    mainEntityOfPage: canonicalUrl,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+];
+---
+<Layout title={page.title} description={page.description} path={page.path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1={page.title} lede={page.description} path={page.path} />
+
+  <DirectAnswer>
+    <p>{answer}</p>
+  </DirectAnswer>
+
+  <CtaBar whatsappMessage={`Hi, I have a question about ${page.title}:`} />
+
+  <article class="legacy-body" set:html={body} />
+
+  <UgcBlock path={page.path} />
+</Layout>
+
+<style>
+  .legacy-body :global(h2) { margin-top: 2rem; }
+  .legacy-body :global(p) { max-width: 72ch; }
+  .legacy-body :global(ul) { max-width: 72ch; }
+</style>
