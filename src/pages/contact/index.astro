@@ -1,4 +1,5 @@
 ---
+import BusinessMap from "../../components/BusinessMap.astro";
 import UgcBlock from "../../components/UgcBlock.astro";
 import Hero from "../../components/Hero.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -48,7 +49,7 @@ const jsonLd = [
       <p><strong>Email:</strong> <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></p>
       <p><strong>Address:</strong> {BUSINESS.address.streetAddress}, {BUSINESS.address.addressLocality}, {BUSINESS.address.addressRegion} {BUSINESS.address.postalCode}</p>
       <p><strong>Hours:</strong> {BUSINESS.hoursDisplay}</p>
-      <p><strong>Google Maps:</strong> <a href={BUSINESS.mapUrl} target="_blank" rel="noopener noreferrer">Open location</a></p>
+      <p><strong>Google Maps:</strong> <a href="https://maps.app.goo.gl/WvVq5q78v8LKrMDH7" target="_blank" rel="noopener noreferrer">Open location</a></p>
     </div>
     <div>
       <h2>What to include when you message us</h2>
@@ -61,26 +62,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section>
-    <h2>Find us on the map</h2>
-    <p>
-      We're based in Thrippunithura, Ernakulam — use the map below to check
-      the location, or share your own address on WhatsApp and we'll confirm
-      pickup feasibility from there.
-    </p>
-    <div class="map-embed">
-      <iframe
-        src={BUSINESS.mapEmbedUrl}
-        width="100%"
-        height="450"
-        style="border:0"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title={`Google Map showing the ${BUSINESS.legalName} location`}
-      ></iframe>
-    </div>
-  </section>
+  <BusinessMap />
 
   <section>
     <h2>Documentation requests</h2>
