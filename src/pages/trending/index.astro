@@ -1,0 +1,118 @@
+---
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import { SITE_URL } from "../../data/site";
+import { TRENDING, TRENDING_TOTALS } from "../../data/trending";
+
+const path = "/trending/";
+const title = "Which Pages Grew, and By How Much | Ewaste Kochi";
+const description =
+  "Click and impression figures for the Ewaste Kochi pages that grew most between 5 September and 4 December 2026, with the previous period shown alongside.";
+
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Trending", path },
+];
+
+const gain = TRENDING_TOTALS.now - TRENDING_TOTALS.before;
+const pct = (row: (typeof TRENDING)[number]) =>
+  row.before === 0 ? "new" : `+${Math.round(((row.now - row.before) / row.before) * 100)}%`;
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: title,
+    description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+];
+---
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Which pages grew, and by how much" lede={description} path={path} showCta={false} />
+
+  <DirectAnswer>
+    <p>
+      Between 5 September and 4 December 2026 the seven pages below went from {TRENDING_TOTALS.before}
+      clicks to {TRENDING_TOTALS.now} — a net gain of {gain} clicks on {TRENDING_TOTALS.impressions.toLocaleString("en-IN")}
+      impressions. The largest single gain was the sell-old-mobile page, which moved from 4 clicks to 56.
+    </p>
+  </DirectAnswer>
+
+  <section>
+    <h2>The seven pages</h2>
+    <p>
+      Both numbers are shown so the claim can be checked: <strong>before</strong> is the total for the
+      preceding period of the same length, <strong>now</strong> is the total for this one. Position and
+      impressions are for the current period.
+    </p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Page</th>
+            <th scope="col">Before</th>
+            <th scope="col">Now</th>
+            <th scope="col">Change</th>
+            <th scope="col">Impressions</th>
+            <th scope="col">Position</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TRENDING.map((row) => (
+            <tr>
+              <th scope="row"><a href={row.path}>{row.label}</a></th>
+              <td>{row.before}</td>
+              <td>{row.now}</td>
+              <td>{pct(row)}</td>
+              <td>{row.impressions.toLocaleString("en-IN")}</td>
+              <td>{row.position}</td>
+            </tr>
+          ))}
+          <tr>
+            <th scope="row">All seven</th>
+            <td>{TRENDING_TOTALS.before}</td>
+            <td>{TRENDING_TOTALS.now}</td>
+            <td>+{gain}</td>
+            <td>{TRENDING_TOTALS.impressions.toLocaleString("en-IN")}</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <small>
+        Source: Search Console, 5 Sep – 4 Dec 2026. A single export cannot confirm the earlier period;
+        where a page shows zero before, it had no recorded clicks in that window rather than no traffic.
+      </small>
+    </p>
+  </section>
+
+  <section>
+    <h2>What the seven have in common</h2>
+    <p>
+      Five of the seven are buyback, price or compliance pages, not general service pages. Someone
+      searching "sell old mobile" or "form 6" is already deciding; someone searching "e-waste recycling"
+      is still finding out what the service is. The commercial and compliance queries convert several
+      times better at the same position.
+    </p>
+    <p>
+      The other pattern is position. Every page here sits between 4 and 17 — close enough to the first
+      screen that a title which matches the query moves the click-through rate more than new content would.
+    </p>
+  </section>
+
+  <CtaBar whatsappMessage="Hi, I'd like a price for my old electronics:" />
+
+  <section>
+    <h2>Where the rest of the traffic goes</h2>
+    <p>
+      The <a href="/indexing/">indexing page</a> covers the other side of this: which URLs Google still
+      holds, which were retired, and what each coverage reason means.
+    </p>
+  </section>
+</Layout>

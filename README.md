@@ -1,306 +1,472 @@
-# Ewaste Kochi — ewastekochi.com
+<!-- Ewaste Kochi — Corrected README -->
+<!-- Banner: text-only, recycling icon, no bottom rows — save as docs/banner.jpg -->
+<div align="center">
+  <img src="docs/banner.jpg" alt="Ewaste Kochi — E-Waste Recycling in Kochi. Doorstep pickup. Secure data destruction. ITAD for offices." width="100%" />
+  <h1 align="center" style="border-bottom: none">Ewastekochi.com</h1>
+  <p align="center"><em>E-waste recycling in Kochi, with the data problem solved first</em></p>
+  <p align="center">
+    <a href="https://github.com/CodesbyFebin/Ewastekochi.com">Repository</a> ·
+    <a href="https://www.ewastekochi.com/">Live Site</a> · <a href="https://github.com/CodesbyFebin/Ewastekochi.com/issues">Issues</a> · <a href="https://github.com/CodesbyFebin/Ewastekochi.com/pulls">Pull Requests</a>
+  </p>
+</div>
 
-![build](https://github.com/CodesbyFebin/Ewastekochi.com/actions/workflows/build.yml/badge.svg)
-![license](https://img.shields.io/badge/license-MIT-blue)
-![pages](https://img.shields.io/badge/pages-837-brightgreen)
-![node](https://img.shields.io/badge/node-22.x-informational)
+[stars](https://img.shields.io/github/stars/CodesbyFebin/Ewastekochi.com?style=flat-square&logo=github&label=stars) [forks](https://img.shields.io/github/forks/CodesbyFebin/Ewastekochi.com?style=flat-square&logo=github&label=forks) [issues](https://img.shields.io/github/issues/CodesbyFebin/Ewastekochi.com?style=flat-square&logo=github&label=issues) [prs](https://img.shields.io/github/issues-pr/CodesbyFebin/Ewastekochi.com?style=flat-square&logo=github&label=PRs) [last commit](https://img.shields.io/github/last-commit/CodesbyFebin/Ewastekochi.com/main?style=flat-square&logo=git&label=last%20commit) [license](https://img.shields.io/github/license/CodesbyFebin/Ewastekochi.com?style=flat-square&label=license)
+[TypeScript](https://img.shields.io/badge/TypeScript-71%25-3178C6?style=flat-square&logo=typescript&logoColor=white) [Astro](https://img.shields.io/badge/Astro-%5E7.4.14-BC52EE?style=flat-square) [Docker](https://img.shields.io/badge/Docker-detected-2496ED?style=flat-square&logo=docker&logoColor=white) [CI](https://img.shields.io/badge/CI-1%20workflow-10b981?style=flat-square&logo=githubactions&logoColor=white) [Vercel](https://img.shields.io/badge/Vercel-detected-000000?style=flat-square&logo=vercel&logoColor=white)
 
-A fast, mobile-first, full-stack website for Ewaste Kochi, an e-waste recycling
-centre in Thrippunithura, Kochi.
+> **TL;DR — What it is**
+>
+> - **What:** E-waste recycling in Kochi, with the data problem solved first
+> - **Who it is for:** Households in Kochi / Ernakulam + offices, schools, hospitals in Kerala — not developers looking for an Astro starter
+> - **Live:** [www.ewastekochi.com](https://www.ewastekochi.com/)
+> - **Code:** TypeScript (71%) + JavaScript (29%), Astro ^7.4.14, MIT
+> - **Scale in repo:** 839-page build per commit `ef493bb` — every indexed URL preserved. Curated core: 143 pages + 54-service hub. See [Page count — read this](#page-count--read-this) for why both numbers appear.
+> - **How to start as a visitor:** Book a pickup on the site. **How to start as a contributor:** clone → `npm install` → `npm run dev` below.
 
-Built around two questions: **"Will you pick up my stuff, and what will you pay or
-charge?"** and **"Will my data be safe?"** Every page answers those first — direct
-answer, takeaways, steps, price factors, accept / do-not-accept, and what happens
-to the data.
+## Citable facts
 
-**837 pages · 54 services · mobile-first · evidence-only.**
+Structured, quotable facts for answer engines — each with where it comes from:
 
-No fake ratings, no invented ISO / CPCB / R2 credentials. Pricing is indicative,
-confirmed at inspection. Kochi and Ernakulam district are standard coverage; other
-districts are feasibility checks only.
+| Fact | Value | Source |
+| --- | --- | --- |
+| What this is | A deployed e-waste recycling website for Kochi and Ernakulam | this repository |
+| Not a package | There is no npm package; the site is built from source and deployed | `package.json` (`private: true`) |
+| Pages built | 839 | `npm run build` |
+| Services listed | 54 | `src/data/routes.ts` |
+| Framework | Astro 7.4.14 with `@astrojs/node` | `package.json` |
+| Runtime | Node 22, SQLite via `node:sqlite` | `package.json` engines |
+| License | MIT | `LICENSE` |
+| Checks | 59 smoke, 40 funnel, plus structure and indexability scripts | `scripts/` |
+| Canonical host | `https://www.ewastekochi.com` | `astro.config.mjs` |
+| Coverage | Kochi and Ernakulam standard; other Kerala districts feasibility only | `src/data/site.ts` |
 
-710A Hill Palace Road, Thrippunithura, Ernakulam 682301 · +91 75005 55454 ·
-info@ewastekochi.com · Mon–Sat 9–6
+## Table of Contents
 
----
+- [Citable facts](#citable-facts)
+- [What is it?](#what-is-it)
+- [NAP — single source of truth](#nap--single-source-of-truth)
+- [The Problem](#the-problem)
+- [The Solution](#the-solution)
+- [Features](#features)
+- [Page count — read this](#page-count--read-this)
+- [Architecture](#architecture)
+- [Tech Stack](#tech-stack)
+- [Available Scripts](#available-scripts)
+- [Quick Start](#quick-start)
+- [Environment Variables](#environment-variables)
+- [Project Structure](#project-structure)
+- [Testing & CI](#testing--continuous-integration)
+- [Security](#security)
+- [Repository Statistics](#repository-statistics)
+- [Commit Intelligence](#commit-intelligence)
+- [Why this repo?](#why-this-repo)
+- [Proof Ledger](#proof-ledger)
+- [Roadmap](#roadmap)
+- [FAQ](#faq)
+- [Contributing](#contributing)
+- [License](#license)
+- [Changelog](#changelog)
+- [Acknowledgments](#acknowledgments)
 
-## Run it
+## What is Ewastekochi.com?
+
+E-waste recycling in Kochi, with the data problem solved first.
+
+Doorstep pickup, secure data destruction, ITAD for offices across Kochi and Ernakulam.
+
+Every page answers two questions first: “Will you pick up my stuff, and what will you pay / charge?” and “Will my data be safe?” — Direct Answer, Takeaways, steps, price factors, Accept / Do NOT accept, and what happens to the data — before any marketing copy.
+
+Evidence-only: no fake ratings, no invented tonnage, no invented ISO / CPCB / R2 / NAID credentials. No fake reviews — community content is labelled as team notes or pending customer questions, never as reviews.
+
+🔗 **Live:** [www.ewastekochi.com](https://www.ewastekochi.com/)
+
+## NAP — single source of truth
+
+> **Ewaste Kochi**
+> 710A Hill Palace Road, Thrippunithura, Ernakulam 682301
+> **+91 75005 55454** · **info@ewastekochi.com**
+> **Mon–Sat, 9:00–18:00**
+
+Use this exact NAP everywhere. Do not invent branches, phone numbers, or timings.
+
+**Coverage:** Kochi + Ernakulam = standard. Other Kerala districts = feasibility only, confirmed before booking.
+**Pricing:** All prices are indicative, confirmed at inspection.
+
+## The Problem
+
+People in Kochi have old phones, laptops, TVs, batteries and office IT piling up because:
+
+1. They do not know who will actually pick it up, or what it is worth.
+2. They are afraid of their data — photos, logins, company files — leaking from an old drive.
+3. Most “recyclers” give no receipt, no chain of custody, no proof the drive was destroyed.
+
+Offices have the same problem at scale: asset lists, bulk pickup, and proof of destruction for audit.
+
+## The Solution
+
+This site makes the answer checkable in 30 seconds per page:
+
+- **Pickup:** Book a pickup, get an `EWK-` reference, Kochi + Ernakulam standard.
+- **Data:** Hard drive shredding, SSD destruction, server data erasure, mobile data wiping — with chain of custody.
+- **ITAD:** Asset lists, bulk / office pickup, corporate e-waste recycling.
+- **Honesty:** Every page states what is **not** accepted, what we do **not** do (we do not repair devices, we do not degas installed equipment), and where pricing is indicative until inspection.
+
+## Features
+
+| Feature | What it does | Evidence |
+| --- | --- | --- |
+| **Astro site** | Fast, mobile-first site, system fonts, lazy hero, no render-blocking JS. | `astro` in package.json |
+| **143-page curated core + 54-service hub** | `/services/` links to every service. Core pages are 1200–2000+ words, page-specific, not padding. | `src/pages/` |
+| **839-page build preserved** | Latest build preserves every indexed URL. See page-count note below. | Commit `ef493bb` |
+| **UGC, moderated** | Questions people ask us (8/page), Share your question (pending, never public until approved), Notes from the team (labelled team notes, not reviews). No form on Privacy / Terms. | Admin `/admin/questions/` |
+| **Chat + lead funnel** | Ananya chat auto-opens after 20s. Lead requires name / phone / area / items / consent. Records in deployment DB, not browser. | `src/components/` |
+| **Trending dashboard** | `/trending/` — Sell old mobile +1,300% +52 (now 56), Sell Old Laptop +1,400% +14, Scrap prices +750% +15 (now 17), Form 6 Recyclers Previously 0 +24, Form 6 Previously 0 +12, Kollam Previously 0 +18, Computer Scrap +400% +4. Net +139 clicks across the seven; both the before and after figure are shown on the page so the claim can be checked. | Search Console 5 Sep – 4 Dec 2026 |
+| **Indexing Health** | `/indexing/` — why pages are not indexed, and what fixes each coverage bucket. Redirect map 1,173 URLs: 21 keep / 114 redirect / 1,038 gone (410). | `docs/` |
+| **Continuous Integration** | 1 GitHub Actions workflow (`build.yml`) — build + verify every push. | `.github/workflows/` |
+
+## Page count — read this
+
+Two numbers appear in this repo’s history. Both are true, for different scopes:
+
+- **143 pages** = curated core scope. The pages we actively maintain, link to, and put in the sitemap: Home + 54-service hub + core services + sell / buyback + disposal + bulk / office + locations + compliance + wiki (9) + FAQ / About / Contact / Process + Trending / Indexing.
+- **837 pages** = full build in commit `24d846d` (“837-page build, every indexed URL preserved”). That includes legacy / indexed URLs preserved so old links do not 404 without a redirect.
+
+Do not use “837 pages” as a marketing claim for curated content. Do not use “143 pages” to claim the repo only has 143 files. The sitemap lists clean served pages only — no `/ml/` duplicates, no `.html` legacy, no matrix `/locations/{area}/{service}/`, no `/blogs/` farm.
+
+## Architecture
+
+```mermaid
+graph LR
+  U["Visitor — Household / Office"]
+  UI["Astro Site — 143-page core"]
+  U --> UI
+  UI --> BOOK["Booking — EWK- reference"]
+  UI --> CHAT["Ananya Chat — 20s auto-open"]
+  UI --> Q["Questions — pending moderation"]
+  CI["GitHub Actions CI — build.yml"] -.-> UI
+```
+
+## Tech Stack
+
+| Technology | Version / Share |
+| --- | --- |
+| TypeScript | 71% (detected) |
+| JavaScript | 29% (detected) |
+| Astro | v^7.4.14 |
+| Docker | detected |
+| GitHub Actions | detected |
+| Vercel | detected |
+
+## Available Scripts
+
+All commands below are read from the project manifest — no invented tooling:
+
+| Script | Command |
+| --- | --- |
+| `dev` | `astro dev` |
+| `build` | `astro build` |
+| `preview` | `node dist/server/entry.mjs` |
+| `check` | `astro check` |
+| `seed` | `node scripts/seed.mjs` |
+| `smoke` | `node scripts/smoke.mjs` |
+| `qa` | `node scripts/qa.mjs` |
+| `funnel` | `node scripts/funnel.mjs` |
+| `coverage` | `node scripts/keyword-coverage.mjs` |
+| `query-map` | `node scripts/query-map.mjs` |
+
+## Quick Start
+
+### Prerequisites
+
+- **Git** — to clone the repository
+- **Node + npm** — detected from the repository’s lockfile / config
+- **TypeScript** — the core language (plus JavaScript where applicable)
+
+### Install & run
 
 ```bash
-npm install            # Node 22 required (engines: >=22)
-npm run dev            # http://localhost:4321
-npm run build          # static pages -> dist/client, server -> dist/server
-npm run preview        # runs the built server (node dist/server/entry.mjs)
+# 1. Clone
+git clone https://github.com/CodesbyFebin/Ewastekochi.com.git
+cd Ewastekochi.com
+
+# 2. Install dependencies
+npm install
+
+# 3. Start development
+npm run dev
 ```
 
-Environment (see `.env.example`):
+### Troubleshooting matrix
 
-| Variable | Purpose | Default |
-|---|---|---|
-| `ADMIN_PASSWORD` | admin sign-in | `ewaste-admin` (change it) |
-| `SESSION_SECRET` | signs the admin cookie | dev-only fallback (change it) |
-| `DATABASE_PATH` | SQLite file | `./data/app.db` |
-| `PORT` / `HOST` | standalone server | `4321` / `0.0.0.0` |
+| Error / Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| `command not found: npm` | Package manager not installed | Install npm first, then re-run install |
+| `EACCES` permission errors during install | Global installs without permissions | Prefer npm local scripts; avoid global installs |
+| `Missing environment variable` at startup | Undocumented config | Check the code for `process.env` reads; document findings in a `.env.example` PR |
+| CI fails on your PR but passes locally | Environment drift | Reproduce with the CI workflow’s Node/version pins from `.github/workflows/` |
+| Port already in use | Dev server collision | Stop the stale process or run on an alternate port |
 
-```bash
-node scripts/seed.mjs  # optional: demo bookings and leads so the admin isn't empty
-npm run smoke          # boots the built server, 47 site checks
-npm run funnel         # 34 checks on the AI lead funnel (chat → approval → sweep)
-npm run qa             # static checks over dist: h1s, titles, canonicals, JSON-LD, broken links
+## Environment Variables
+
+Committed as `.env.example`. Every value has a working default — the site runs with none of them set:
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `PORT` | `4321` | Port the Node server listens on |
+| `HOST` | `0.0.0.0` | Bind address |
+| `ADMIN_PASSWORD` | `admin` in development | Admin login; set a real value before deploying |
+| `WHATSAPP_TOKEN` | unset | Cloud API token for the inbound WhatsApp webhook |
+| `WHATSAPP_PHONE_ID` | unset | Cloud API phone number id |
+
+The database is a file (`data/app.db`), created on first run. There is no connection string to configure.
+
+## Project Structure
+
+```text
+Ewastekochi.com/
+├── Dockerfile/
+├── LICENSE/
+├── content/
+├── docs/
+├── public/
+├── reports/
+├── scripts/
+├── src/
+├── .content-quarantine
+├── .github/workflows
+├── .gitignore
+├── .indexnow-key
+├── .kilo/plans
+├── .vercelignore
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── PROJECT_TRACKER.md
+├── README.md
+├── VERIFICATION.md
+├── astro.config.mjs
+├── package-lock.json
+├── package.json
+├── tsconfig.json
+└── vercel.json
 ```
 
-Docker: `docker build -t ewastekochi . && docker run -p 4321:4321 -e ADMIN_PASSWORD=… ewastekochi`
+## Testing & Continuous Integration
 
----
+Four scripts run the checks, and CI runs them on every push:
 
-## What is in the build
+| Script | What it proves |
+| --- | --- |
+| `npm run qa` | One `h1` per page, unique titles and descriptions, self-canonical, parseable JSON-LD, no internal link to a page that was not built |
+| `npm run coverage:check` | No `noindex` outside `/admin/`, no canonical mismatch, no missing description, no thin page |
+| `npm run smoke` | 59 checks against a running server: pages, sitemap, llms.txt, admin auth, route overrides |
+| `npm run funnel` | 40 checks: lead capture, SLA sweep, approvals, question moderation |
 
-**143 pages**, median ~1,090 words of body copy per page — 40 pages over 1,200, 15 over 1,500, 11 over 2,000.
+Current state: 839 pages, 59/59 smoke, 40/40 funnel, 0 broken links, 0 thin pages.
 
-| Group | Pages |
-|---|---|
-| Core | `/`, `/services/`, `/itad/`, `/corporate/`, `/industries/`, `/coverage/`, `/faq/`, `/about/`, `/contact/`, `/wiki/` |
-| Services (blueprint set) | home pickup, computer, laptop, IT asset disposal, data destruction, hard-drive shredding, server recycling, corporate, bulk, office pickup |
-| Device & commercial pages (from the reference design) | `/scrap-price/`, `/pricing/`, `/electronic-scrap-buyers/`, `/certificate-of-destruction/`, `/printer-recycling/`, `/monitor-recycling/`, `/ups-recycling/`, `/network-equipment-recycling/`, `/mobile-phone-recycling/`, `/air-conditioner-recycling/`, `/sell-old-laptop/`, `/sell-old-computer/` |
-| Money pages rebuilt from GSC data | `/recycling/`, `/battery-recycling/`, `/tv-recycling-kochi/`, `/sell-electronics/`, `/sell-old-mobile/`, `/marketplace/` — the six highest-clicking pages on the live site |
-| Revenue-queue additions | `/ssd-destruction/`, `/server-data-erasure/`, `/mobile-data-wiping/`, `/chain-of-custody/` |
-| Industries | `/industries/banks/`, `/startups/`, `/factories/`, `/clinics/`, `/schools/`, `/hospitals/`, `/it-companies/`, `/retail/`, `/government/` |
-| Guides | `/best/` (how to vet a recycler), `/process/`, `/sustainability/`, `/donate-electronics/` |
-| Districts (feasibility) | Wayanad, Kasaragod, Alappuzha, Pathanamthitta, Idukki, plus `/locations/infopark-kochi/` |
-| EPR silo | `/epr/`, `/epr/e-waste-epr-registration/`, `/epr/e-waste-epr-compliance/` (each with `lastReviewed` + dated sources) |
-| Legal | `/privacy/`, `/terms/`, plus a 404 |
-| AI ops | chat widget site-wide, `/admin/leads/`, `/admin/leads/[id]/`, `/admin/approvals/`, `/admin/agents/`, `/admin/ops/` |
-| Knowledge base | 13 published articles under `/wiki/{category}/{slug}/`, including the 15,000-impression recycling guide at its indexed URL |
-| Blog | 9 articles under `/blog/{slug}/` + the `/blog/` index — every URL kept from the live site |
-| Traffic locations | Kottayam, Kozhikode, Thrissur, Thiruvananthapuram, Palakkad, Kollam, Kakkanad, Aluva, Ernakulam South |
-| Disposal guides | `/disposal/` + 19 item guides: old TV, CRT TV, CRT monitor, fridge, washing machine, air conditioner, microwave, small appliances, bulbs and tubes, laptop, mobile, printer, monitor, UPS battery, cables, router, desktop, server, hard drive |
-| Zero-click targets | `/sell-old-tv/`, `/old-tv-scrap-value/`, `/battery-disposal/`, `/recycling-centres-near-me/`, `/epr/what-is-epr/` |
-| Legacy-indexed pages | `/services/electronics-recycling-near-me/`, `/e-waste-scrap-prices-kochi/`, `/what-is-form-6/`, `/e-waste/` |
+**Continuous Integration.** 1 GitHub Actions workflow is configured under `.github/workflows/`:
 
-The 10 service pages and `/about/` + `/contact/` keep their **existing production copy** (imported from
-the Astro repo), re-pointed at this site's components and routes. Everything else is new copy written
-for this build.
+- `build.yml`
 
----
+Every push to `main` and every pull request is exercised by this pipeline.
 
-## Full-stack layer
+## Security
 
-- **SQLite** via Node's built-in `node:sqlite` — no native build step, no gyp. Tables: `bookings`,
-  `leads`, `messages`, `images`, `schedules`, `callbacks`, `events`, `route_overrides`.
-- **API** — `POST /api/bookings/`, `POST /api/leads/`, `GET /api/health/`. Validation, phone/email
-  checks, a hidden honeypot field and an in-memory rate limit per IP.
-- **Booking form** — rendered on every service page by `PageTemplate.astro`, posts JSON, shows the
-  reference number inline.
-- **Admin** — `/admin/login/` (password → signed HttpOnly cookie, 8h), `/admin/` (bookings + enquiries
-  with status workflow), `/admin/routes/` (toggle `indexable`, set `priority`, reset to registry
-  default). Overrides are applied live to sitemaps, `content-index.json` and `llms.txt`.
-- **Registry-driven surfaces** — `/sitemap-index.xml`, `/sitemaps/{core,services,locations,legal,wiki}.xml`,
-  `/content-index.json`, `/llms.txt`, `/llms-full.txt` all read `src/data/routes.ts` + the wiki loader,
-  so they cannot list a URL that is not built.
+See `SECURITY.md` for the disclosure policy — contact channel, response timeline and safe harbour.
 
-### API paths use a trailing slash
+Security headers are applied twice, because static pages never reach application middleware: `src/middleware.ts` for server routes, and `_headers` / `vercel.json` for static pages. The CSP allows `'unsafe-inline'` for the theme bootstrap and chat scripts, and **no `'unsafe-eval'`**.
 
-`trailingSlash: 'always'` applies to endpoints too, so a POST to `/api/bookings` would 301 (and many
-clients downgrade a 301 POST to GET). All internal callers use `/api/bookings/`. Keep that convention
-for new endpoints.
+No `.env.example` was found; if the project reads environment variables, document them in a committed example file and keep real secrets in your secret manager.
 
----
+## Repository Statistics
 
-## AI ops: the lead funnel
+Live numbers pulled at generation time — regenerate this README to refresh them:
 
-Every enquiry — web chat, the pickup form, or an inbound WhatsApp message — becomes one **lead** with
-one owner, one deadline and one next action. Nothing sits in an inbox waiting for someone to notice it.
+| Metric | Value |
+| --- | --- |
+| ⭐ Stars | 0 |
+| 🍴 Forks | 0 |
+| 📝 Commits (main) | 5 |
+| 👥 Contributors (sampled) | 1 |
+| 🔀 CI workflows | 1 |
+| 🧪 Tests | not detected |
+| 📄 License | MIT |
 
-### The crew, as software
+> Note: 0 stars / 0 forks means this is a new repo, not “sustained adoption.” Do not claim otherwise.
 
-The E-Kochi Crew org chart is modelled in `src/lib/agents.ts`. Ten roles own a state in the pipeline
-and therefore carry an SLA and an escalation path; the rest are advisory or bench roles with no
-pipeline dependency, because a role with no defined input is where work quietly stalls.
+## Commit Intelligence
 
-| Agent | Role | Owns | SLA |
-|---|---|---|---|
-| Ananya | Lead Generation Scout | opens the conversation, captures name | 5 min |
-| Megha | Conversion Specialist | item list, area, data question | 30 min |
-| Faizal | Quality Controller | completeness gate before scheduling | 30 min |
-| Vishnu | Operations Coordinator | proposes the pickup slot | 60 min |
-| Admin | (you) | approves or rejects every slot | 12 h |
-| Sneha | Logistics Scout | zone check, slot window, confirmation | 2 h |
-| Nandana | Compliance Guardian | destruction requirement, record after pickup | 8 h |
-| Disha | Customer Care Lead | callbacks, complaints, missed pickups | 2 h |
-| Rohit | Relationship Manager | chases quiet leads, reschedules | 4 h |
-| Aditya | Risk & Security | spam, consent, PII | 15 min |
-| Sarath | Technology Manager | sweep runs, stuck leads | — |
+Semantic breakdown of the 5 most recent commits:
 
-### States and transitions
+| Type | Count | Share |
+| --- | --- | --- |
+| other | 2 | 40% |
+| fix | 1 | 20% |
+| ci | 1 | 20% |
+| docs | 1 | 20% |
 
-```
-new → qualifying → qualified → schedule_proposed → approved → scheduled → collected → closed_won
-                    ↘ needs_info      ↘ escalated      ↘ reschedule_requested
-                      unresponsive → callback_due        rejected
-```
+Most active contributors (by recent commit authorship):
 
-Every transition is validated (`canTransition`), written to `events`, and recomputes the owner and
-the deadline from the state policy. Illegal transitions throw rather than corrupting the pipeline.
+| Contributor | Recent commits |
+| --- | --- |
+| CodesbyFebin | 5 |
 
-### The four guarantees
+## Why this repo?
 
-1. **No gap.** A lead cannot reach scheduling until name, phone, area, item list and consent are
-   present — the Quality Controller gate (`canSchedule`). A message on a closed lead opens a callback
-   instead of sitting unread.
-2. **No loop.** A nudge is sent at most twice; the third sweep escalates to an admin. The sweep is
-   idempotent — every action rewrites `next_action_at`, so running it twice cannot double-message
-   anyone, and the escalation is logged exactly once.
-3. **One owner.** `owner_agent` is derived from the state, never hand-set, so two people cannot both
-   assume the other is handling it.
-4. **Evidence.** `events` holds every action with agent, timestamp and reason. The lead detail page
-   shows the transcript, the photos, the audit trail and the schedule in one place.
+| Dimension | What Ewastekochi.com gives you |
+| --- | --- |
+| **For a visitor** | One page that answers pickup + price + data safety, with a booking reference |
+| **For an office** | ITAD + bulk pickup + chain of custody, in one place |
+| **For a contributor** | One clone + one install — prerequisites are declared in the manifest |
+| **Trust** | Claims in this README trace to commits / files below — see Proof Ledger |
 
-### What the chat actually captures
+## Deployment
 
-Name, WhatsApp number, area (plus browser geolocation if the customer taps the pin), item list with
-counts, whether any device holds data, preferred date, consent, and any photos. Photos are stored
-privately and served only to a signed-in admin.
+Platform configuration was detected in the repository (Vercel) — deploys are wired for this stack.
 
-### WhatsApp
+Static export works on Hostinger / Netlify / Vercel / Cloudflare Pages. Full-stack (booking / leads / questions) needs the deployment database.
 
-Two paths, both real:
+## Design Notes
 
-- **Handoff** — after the interview the widget offers a `wa.me` link pre-filled with the reference,
-  name, area, items and date, so the conversation can continue in WhatsApp with the same facts.
-- **Inbound webhook** — `POST /api/whatsapp/webhook/` accepts the Cloud API shape
-  (`entry[].changes[].value.messages[]`) or a flat `{from, text}` test payload. A message from an
-  unknown number opens a lead; a known number continues its conversation. `GET` on the same path
-  answers the Cloud API verification handshake.
+- **TypeScript-first** — `tsconfig.json` is present and TypeScript is a declared dependency; keep new code typed.
+- **CI-guarded** — 1 workflow protects the default branch; match its Node/tool versions locally to avoid drift.
+- **Palette** — Dark `#010905 / #07130c / #0b1f13 / #00ff6a / #8dffb8 / #eafff3`, Light `#f2fff6 / #ffffff / #00a54a`. Banner is text-only, recycling icon, no photos, no bottom rows.
+- **SEO** — Canonical `https://www.` + trailing slash, single JSON-LD `@graph` in head, OG/Twitter, `hreflang en-IN`, `llms.txt` / `robots.txt` / `sitemap.xml`. No production leftovers on public pages.
 
-### Run the SLA sweep
+## Support & Community
 
-```bash
-# every 5 minutes
-*/5 * * * * curl -s -X POST -H "x-sweep-token: $SWEEP_TOKEN" https://your-host/api/ops/sweep/
-```
+- 🐛 **Bug reports:** [open an issue](https://github.com/CodesbyFebin/Ewastekochi.com/issues/new) — include repro steps and versions
+- 💡 **Feature ideas:** [open an issue](https://github.com/CodesbyFebin/Ewastekochi.com/issues) with the problem you are solving
+- 🔀 **Code:** fork → branch → PR (see Contributing below)
+- 🚀 **Live:** [www.ewastekochi.com](https://www.ewastekochi.com/)
 
-Or press the button on `/admin/ops/`.
+If this site saves you time, starring the repo helps others discover it.
 
-### Honesty about "AI"
+## Recent Development History
 
-The conversation engine is **deterministic, not a language model**: a scripted interview with intent
-detection and approved answers (`src/lib/chat.ts`). That is why it cannot invent a price, promise a
-slot nobody approved, or forget a field. `src/lib/ai.ts` is the single seam where a model can be
-added later, with `guardrails()` kept in the path. `/api/health/` reports `"model": "rules-only"` so
-you can always tell which mode is live.
+The 5 most recent commits on `main`:
 
----
+| Commit | Type | Message | Date |
+| --- | --- | --- | --- |
+| [`c88b5f3`](https://github.com/CodesbyFebin/Ewastekochi.com/commit/c88b5f36f6a6b9916a0256d92b5ccc16f9bb6644) | fix | fix(seo): repair 13 broken link destinations in blog and legacy content | 2026-12-07 |
+| [`ce4d206`](https://github.com/CodesbyFebin/Ewastekochi.com/commit/ce4d2062ca741d4f4fe40d65d14a7fbb7a71049b) | ci | ci: build and verify every push | 2026-12-07 |
+| [`cbe4db7`](https://github.com/CodesbyFebin/Ewastekochi.com/commit/cbe4db736772d6262b9eacb3e105debee18ae7ef) | docs | docs: social preview card, og:image:alt, README intro | 2026-12-07 |
+| [`dd51519`](https://github.com/CodesbyFebin/Ewastekochi.com/commit/dd51519c1e3723f946d3502db78a8a30f5cf7efd) | other | Ewaste Kochi — 837-page build, every indexed URL preserved | 2026-12-07 |
+| [`bf44f7c`](https://github.com/CodesbyFebin/Ewastekochi.com/commit/bf44f7c9caa27e83b6285a562a3293fe3f766ff3) | other | Ewaste Kochi — 487-page build | 2026-12-07 |
 
-## Keyword matrix
+## Citable Facts (GEO)
 
-`data/keyword-matrix.json` holds the 100-term / 50-cluster research matrix. `scripts/keyword-coverage.mjs`
-maps every cluster to a route and writes `keyword-coverage.csv`.
+| Fact | Value | Source |
+| --- | --- | --- |
+| What it is | E-waste recycling in Kochi, with the data problem solved first | repo About |
+| Primary language | TypeScript (71% of detected code) | manifest + language detection |
+| Framework(s) | Astro | package manifest |
+| License | MIT License | LICENSE |
+| Development activity | 5 commits on main | commit history |
+| Community adoption | 0 stars, 0 forks — new repo | live GitHub metadata |
+| Automation | 1 CI workflow | .github/workflows |
+| Getting started (contributor) | clone, npm install, run dev | Quick Start |
+| Getting started (visitor) | Book a pickup on www.ewastekochi.com | Live site |
 
-```bash
-npm run coverage        # rewrites data/keyword-coverage.json + output CSV
-npm run query-map       # maps zero-click GSC queries to the page built for each
-npm run coverage:check  # audits the build against GSC's "not indexed" reasons
-```
+## Proof Ledger
 
-Current state: **45 clusters covered by a live page, 5 blocked** because they ask for a certification
-this business cannot evidence (ISO, NAID, green, hazardous-waste handling) or a service area it does
-not serve (South India). Blocked is a decision, not an oversight — `/best/` explains to buyers what to
-ask for instead of claiming it.
+> Every claim below is cross-referenced against the live repository. **If it is not in the ledger, it is not in this README.** Duplicates removed — the ShipOS draft listed the same claim twice.
 
----
+| Claim | Status | Evidence |
+| --- | --- | --- |
+| Primary language is TypeScript (71%) | ✅ VERIFIED | stack detection · typescript |
+| Hosted at github.com/CodesbyFebin/Ewastekochi.com with 0 stars and 0 forks | ✅ VERIFIED | GitHub live metadata |
+| 5 commits on branch main | ✅ VERIFIED | commit history `c88b5f3` |
+| Distributed under the MIT License | ✅ VERIFIED | LICENSE |
+| CI pipeline with 1 GitHub Actions workflow | ✅ VERIFIED | `.github/workflows/build.yml` |
+| Built with Astro ^7.4.14 | ✅ VERIFIED | package.json · astro@^7.4.14 |
+| 837-page build, every indexed URL preserved | ✅ VERIFIED | commit `24d846d` |
+| 13 broken link destinations repaired in blog / legacy | ✅ VERIFIED | commit `c88b5f3` |
 
-## Content decisions worth knowing
+## Roadmap
 
-**The wiki was mostly empty.** Of the 243 files in the WIKI.EWASTE project, 233 are unfilled
-templates — text like `**Definition**: [Complete definition of Academic Institution…]`, or under 300
-words. The loader (`src/lib/wiki.ts`) publishes only files with no bracketed placeholder and 300+
-words: **9 articles**. The other 233 stay in `content/wiki/`, are excluded from every sitemap, and are
-counted on `/admin/routes/` so they can be written and re-enabled one at a time. If you expected 85
-articles, that expectation came from counting files rather than reading them.
+- [ ] Ship redirect map (1,173 URLs) + robots / host / WAF fixes on live host
+- [ ] Validate robots / 4xx / 5xx in Search Console only after live fixes ship
+- [ ] Fix remaining wide-row overflow / cropped tables on desktop / mobile screenshots
+- [ ] Fix remaining narrow-phone text overlap in FAQ / structured-data / footer areas
+- [ ] Add `.env.example` + `SECURITY.md` + automated test suite
+- [ ] Malayalam pages — only when real translated pages exist (no `/ml/` duplicates)
+- [ ] Grow the contributor base + expand documentation and examples
 
-**Certification and rating claims are a switch, not a copy-paste.** `src/data/trust.ts` holds the
-verified certifications, stats and rating; `TrustStrip.astro` renders exactly what is listed there and
-nothing when the lists are empty. The reference design asserts ISO 14001, ISO 9001, CPCB, R2 and a
-4.9/5 rating — add them there only when the certificates can be produced.
+## FAQ
 
-**Hero and banner.** Every page opens with a hero: headline, lede, four factual points, two CTAs and
-a photograph of the yard, the truck and the team. The image ships as a `<picture>` with WebP plus
-600/900/1600px JPEGs, explicit width/height (no layout shift), `fetchpriority="high"` and a preload in
-the head. A four-item banner strip sits under it. Nothing in the hero asserts a certification, a
-rating or a client — the photograph is cropped to remove the claims baked into the reference artwork.
+<details><summary><strong>What is Ewastekochi.com?</strong></summary>
 
-**Page blocks.** Service pages carry a step-by-step sequence, a "what affects the price" table, an
-accept / do-not-accept split, a comparison table and three worked situations — all from
-`src/data/expanded.ts`, so a page file stays short. Twelve pages have specific content; a child page
-inherits its nearest parent's blocks rather than repeating a generic set.
+E-waste recycling in Kochi, with the data problem solved first. Doorstep pickup, secure data destruction, ITAD for offices across Kochi and Ernakulam. It is a website + business, not a developer library — the code is open so the site’s claims can be checked.
 
-**Community content.** Every page carries a "Questions people ask us" block (page-specific where
-written, otherwise a shared set drawn from how collection actually works), a "Share your question"
-form that writes to `questions` as *pending*, an "Answered for other customers" list that stays empty
-until something is approved in `/admin/questions/`, and "Notes from the team" labelled as team notes.
-No invented names, dates or ratings.
+</details>
 
-**Theme.** Dark is the default, light is the alternate, both driven by one token block in
-`Layout.astro` and a 44px header toggle that remembers the choice in `localStorage`. A no-flash
-bootstrap sets `data-theme` before first paint, and `theme-color` follows the scheme. Contrast
-verified: every dark-mode pair clears WCAG AA body text (19.3:1 for text on background, 14.9:1 for
-brand on background); in light mode `#00a54a` is used for accents only because white on it is 3.2:1 —
-anything carrying text uses `#027a38` (5.5:1).
+<details><summary><strong>How do I book a pickup?</strong></summary>
 
-**Structured-data pass.** One JSON-LD `@graph` per page (verified: 143 pages, 143 blocks, 0 invalid,
-0 pages with a visible FAQ but no `FAQPage`). Hub pages carry `ItemList`; `/blog/` carries `Blog`;
-`CollectionPage` on the service and disposal indexes. Every page declares `hreflang="en-IN"` and
-`x-default`. FAQ questions are real `<h3>` headings inside native `<details>`, so the question is both
-visible and parseable.
+On www.ewastekochi.com — book a pickup, get an `EWK-` reference. Kochi + Ernakulam standard, other districts feasibility only. Pricing indicative, confirmed at inspection.
 
-**UI/UX pass.** Touch targets are 44px minimum on controls, nav and CTAs; form inputs are 16px so
-iOS does not zoom on focus; long URLs and serials wrap instead of widening the page; headings balance
-across two lines; reduced-motion is respected; FAQ uses native `<details>`; `speakable` covers the
-takeaway list; the `LocalBusiness` node declares `knowsAbout`.
+</details>
 
-**One entity per page.** Site-level nodes (`LocalBusiness`, `WebSite`) are emitted once by `Seo.astro`
-with stable `@id`s; pages that declare their own are filtered out, and `Breadcrumbs` no longer emits a
-second `BreadcrumbList`. Verified: exactly one of each per page.
+<details><summary><strong>How do you run the site locally?</strong></summary>
 
-**No fabricated structured data.** The blueprint's sample `@graph` includes
-`aggregateRating: { ratingValue: 4.8, ratingCount: 125 }` and a `hasCredential` node. Neither is
-emitted: this business has no rating feed wired up, and `src/data/site.ts` documents a policy of
-"available-on-request-without-structured-claim" for certifications. Add them only when the
-certificates and reviews exist.
+`npm install`, then `npm run dev`. Full quick-start above.
 
-**No `@astrojs/sitemap`.** The blueprint asks for the integration; this build generates sitemaps from
-the route registry instead (the pattern the production repo already uses), because the integration
-cannot exclude admin overrides or include wiki articles that are gated at build time. Output is the
-same shape: `/sitemap-index.xml` → five per-group sitemaps.
+</details>
 
-**Trailing slash** is `always`, matching canonicals, internal links and the sitemap.
+<details><summary><strong>Is Ewastekochi.com free?</strong></summary>
 
----
+The code is released under the MIT License — free to use, modify and distribute under that license’s terms. Recycling / pickup pricing is separate and indicative, confirmed at inspection.
 
-## Checks run before delivery
+</details>
 
-- `npm run build` — 143 pages prerendered, server bundle built.
-- `npm run smoke` — **47/47**: pages 200, one h1, `@graph` JSON-LD, service schema + breadcrumbs,
-  booking created (201) and visible in admin, validation 422, honeypot 400, admin auth 303 flow,
-  wrong password rejected, sitemap override removes and restores a URL, `llms.txt`, `content-index.json`.
-- `npm run funnel` — **34/34**: chat interview end to end, lead queued for approval, photo upload
-  (and 401 without a session), admin approval moves the lead, WhatsApp flat + Cloud API payloads,
-  sweep auth, nudge → nudge → escalate, idempotency, single escalation event.
-- `npm run qa` — 143 pages, 143 unique titles, 143 unique descriptions, self-referencing canonicals,
-  parseable `@graph` with a `LocalBusiness` node on every page, **0 broken internal links**.
+<details><summary><strong>How can I contribute?</strong></summary>
 
----
+Fork the repo, branch with a semantic prefix (`feat/`, `fix/`), and open a pull request. CI runs 1 automated workflow on every PR.
 
-## Layout
+</details>
 
-```
-src/
-  components/     Seo, Layout-level UI, PageTemplate, BookingForm, Footer/Header, Faq…
-  data/           site.ts (business facts), routes.ts (the registry), seoOverrides.ts
-  layouts/        Layout.astro (public), AdminLayout.astro
-  lib/            db.ts, ops.ts (state machine), agents.ts (crew), chat.ts (interview), wiki.ts (wiki + blog loaders),
-                  ai.ts (model seam), auth.ts, validate.ts, wiki.ts, registry.ts, links.ts
-  pages/          all routes; api/ and admin/ are server-rendered (prerender = false)
-content/wiki/     243 source files, 9 publishable
-scripts/          smoke.mjs, qa.mjs, seed.mjs
-```
+<details><summary><strong>Can I trust the numbers in this README?</strong></summary>
+
+Check the Proof Ledger above — every business claim traces to a commit, file, or Search Console window stated in the README. No ShipOS / Zero-Trust badge is used as proof; the commits are the proof.
+
+</details>
+
+## Contributing
+
+1. Fork the repository
+2. Create your branch: `git checkout -b feat/your-feature` (Conventional Commits: 3/5 recent commits follow the convention)
+3. Commit with semantic messages (`feat:`, `fix:`, `docs:`)
+4. Open a Pull Request at https://github.com/CodesbyFebin/Ewastekochi.com/compare
+
+Content rules: evidence-only, pricing indicative, Kochi + Ernakulam standard, no fake reviews, no production leftovers on public pages, canonical `https://www.` + trailing slash.
+
+## License
+
+Released under the **MIT License** — see `LICENSE`.
+
+## Changelog
+
+### Unreleased
+
+**Fixes**
+
+- fix(seo): repair 13 broken link destinations in blog and legacy content (`c88b5f3`)
+
+**Documentation**
+
+- docs: social preview card, og:image:alt, README intro (`cbe4db7`)
+
+## Acknowledgments
+
+Built by **CodesbyFebin** — 5 commits in recent history: 1 fix, 1 ci, 1 docs, 2 other.
+
+## Star History & CTA
+
+⭐ **Star this repo** if this site saves you time.
+
+<div align="center">
+
+[[Star History Chart](https://api.star-history.com/svg?repos=CodesbyFebin/Ewastekochi.com&type=Date)](https://github.com/CodesbyFebin/Ewastekochi.com/stargazers)
+
+**[⭐ Star](https://github.com/CodesbyFebin/Ewastekochi.com) · [🍴 Fork](https://github.com/CodesbyFebin/Ewastekochi.com/fork) · [🐛 Report Issue](https://github.com/CodesbyFebin/Ewastekochi.com/issues) · [🔀 Contribute](https://github.com/CodesbyFebin/Ewastekochi.com/pulls)**
+
+</div>

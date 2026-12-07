@@ -1,0 +1,110 @@
+---
+import Hero from "../../components/Hero.astro";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import DirectAnswer from "../../components/DirectAnswer.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import { SITE_URL } from "../../data/site";
+
+const path = "/indexing/";
+const title = "Why Some Pages Are Not Indexed | Ewaste Kochi";
+const description =
+  "What each Search Console coverage reason means for this site, which URLs were retired on purpose, and how old links are handled now.";
+
+const breadcrumbItems = [
+  { name: "Home", path: "/" },
+  { name: "Indexing", path },
+];
+
+const buckets = [
+  { reason: "Not found (404)", count: 723, what: "The URL is dead. Nothing to fix by editing content — these drain once the crawl stops finding them.", action: "Retired. Where a real successor existed it now redirects; the rest return 410." },
+  { reason: "Crawled — currently not indexed", count: 597, what: "Google fetched the page, read it, and decided it was not worth indexing. A content verdict, not a technical fault.", action: "The area × service matrix was the bulk of this. Those URLs now return 410 instead of pretending to be 960 pages." },
+  { reason: "Page with redirect", count: 476, what: "A 301 pointing somewhere else.", action: "114 real successors are kept as one-hop redirects." },
+  { reason: "Blocked due to other 4xx", count: 51, what: "403 / 410 / 400 — mostly gone, some blocked.", action: "Reviewed; the homepage 4xx was a firewall rule on the host, not a page problem." },
+  { reason: "Alternate page with proper canonical", count: 50, what: "A duplicate correctly pointing at its canonical. Working as intended.", action: "No action. This bucket is Google confirming it understood the site." },
+  { reason: "Blocked by robots.txt", count: 16, what: "Disallowed, deliberately or by an old blanket rule.", action: "robots.txt now allows everything except /admin/ and /api/." },
+  { reason: "Server error (5xx)", count: 3, what: "The host failed while Google was asking.", action: "Included the sitemap itself. Sitemaps are now static files, not database reads." },
+];
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": new URL(path, SITE_URL).toString(),
+    name: title,
+    description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+];
+---
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} breadcrumbs={breadcrumbItems}>
+  <Breadcrumbs items={breadcrumbItems} />
+  <Hero h1="Why some pages are not indexed" lede={description} path={path} showCta={false} />
+
+  <DirectAnswer>
+    <p>
+      Of roughly 2,200 URLs Google knows about here, about 235 are indexed. The largest group — 597 —
+      were pages Google fetched and declined: mostly an area × service matrix that no longer exists.
+      Those URLs now return 410 on purpose. Where an old URL had a real successor it redirects in one
+      hop, and the sitemap lists only pages this site actually serves.
+    </p>
+  </DirectAnswer>
+
+  <section>
+    <h2>Each coverage reason, and what was done about it</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Reason</th>
+            <th scope="col">URLs</th>
+            <th scope="col">What it means</th>
+            <th scope="col">What was done</th>
+          </tr>
+        </thead>
+        <tbody>
+          {buckets.map((row) => (
+            <tr>
+              <th scope="row">{row.reason}</th>
+              <td>{row.count}</td>
+              <td>{row.what}</td>
+              <td>{row.action}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What changed in how URLs are handled</h2>
+    <ul class="check-list">
+      <li><strong>One host.</strong> Everything canonicalises to https://www.ewastekochi.com in a single redirect hop.</li>
+      <li><strong>One trailing-slash rule.</strong> Pages end in a slash; files do not.</li>
+      <li><strong>410, not 301, for the matrix.</strong> Pointing 959 URLs at eight service pages tells Google that 959 pages collapsed into eight — which suppresses the pages they point at.</li>
+      <li><strong>301 only where a real successor exists.</strong> 114 of them, each checked against a page that is actually served.</li>
+      <li><strong>Sitemaps are static files.</strong> Generated at build time, so a crawl never triggers a database read.</li>
+      <li><strong>llms.txt and llms-full.txt</strong> are generated from the same page registry as the sitemap, so they cannot drift apart.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The one thing that is not a page problem</h2>
+    <p>
+      The last export shows the homepage returning a 4xx to Googlebot, and the sitemap returning a 5xx on
+      5 July. A live page that returns 403 to a crawler is a firewall or WAF rule, not a file. It is worth
+      checking with <em>URL Inspection → Test live URL</em> after any host change: if the homepage does not
+      return 200 there, nothing else on this page matters.
+    </p>
+  </section>
+
+  <CtaBar whatsappMessage="Hi, I have a question about a page on the site:" />
+
+  <section>
+    <h2>Related</h2>
+    <div class="link-row">
+      <a href="/trending/">Which pages grew</a>
+      <a href="/coverage/">Coverage across Kerala</a>
+      <a href="/services/">All services</a>
+    </div>
+  </section>
+</Layout>

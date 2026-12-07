@@ -353,6 +353,28 @@ const CORE_ROUTES: RouteEntry[] = [
     lang: "en-IN",
     parent: "/coverage/",
   },
+  {
+    path: "/trending/",
+    changefreq: "weekly",
+    priority: 0.4,
+    title: "Which Pages Grew, and By How Much | Ewaste Kochi",
+    description:
+      "Click and impression figures for the Ewaste Kochi pages that grew most between 5 September and 4 December 2026, with the previous period shown alongside.",
+    type: "core",
+    sitemapGroup: "core",
+    lang: "en-IN",
+  },
+  {
+    path: "/indexing/",
+    changefreq: "monthly",
+    priority: 0.4,
+    title: "Why Some Pages Are Not Indexed | Ewaste Kochi",
+    description:
+      "What each Search Console coverage reason means for this site, which URLs were retired on purpose, and how old links are handled now.",
+    type: "core",
+    sitemapGroup: "core",
+    lang: "en-IN",
+  },
 ];
 
 const LEGAL_ROUTES: RouteEntry[] = [
