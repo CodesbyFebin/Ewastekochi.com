@@ -3,7 +3,7 @@ import Seo from "../components/Seo.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import IntentLinks from "../components/IntentLinks.astro";
-import ChatWidget from "../components/ChatWidget.astro";
+import ChatbotWidget from "../components/ChatbotWidget.astro";
 
 interface HreflangEntry {
   lang: string;
@@ -27,6 +27,7 @@ interface Props {
 }
 
 const { title, description, path, jsonLd = [], hreflang = [], breadcrumbs, noindex = false, lang = "en-IN" } = Astro.props;
+const chatContext = /data-destruction|secure-wip/.test(path) ? "itad" : /battery/.test(path) ? "battery" : /laptop/.test(path) ? "laptop" : /mobile|phone/.test(path) ? "mobile" : /corporate|itad/.test(path) ? "corporate" : /pickup/.test(path) ? "pickup" : /collection/.test(path) ? "collection" : /recycling/.test(path) ? "recycling" : /scrap|buyback/.test(path) ? "scrap" : /compliance/.test(path) ? "compliance" : "homepage";
 ---
 
 <!doctype html>
@@ -59,6 +60,7 @@ const { title, description, path, jsonLd = [], hreflang = [], breadcrumbs, noind
       noindex={noindex}
     />
     <link rel="preload" as="image" href="/img/hero-primary-900.jpg" fetchpriority="high" />
+    {!noindex && /^\/(blog|wiki)\//.test(path) && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573741815038097" crossorigin="anonymous"></script>}
 </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -68,7 +70,7 @@ const { title, description, path, jsonLd = [], hreflang = [], breadcrumbs, noind
       <IntentLinks path={path} />
     </main>
     <Footer />
-    <ChatWidget sourcePath={path} />
+    <ChatbotWidget pageContext={chatContext} />
   </body>
 </html>
 

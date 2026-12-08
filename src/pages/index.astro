@@ -43,6 +43,11 @@ const jsonLd = [
 ];
 
 const faqs = [
+  { q: "Where can I recycle old electronics in Kochi?", a: "Send your item list, locality and photos to Ewaste Kochi to check pickup feasibility and the appropriate handling option." },
+  { q: "How do I get a faster pickup confirmation?", a: "Include item types, quantities, condition, locality and photos if available. The team checks the route before confirming a slot." },
+  { q: "Can I sell working electronics?", a: "Reusable devices may qualify for buyback depending on model, age and condition. Final value is confirmed after inspection." },
+  { q: "Can offices arrange bulk collection?", a: "Yes. Share an asset list, quantities, storage media and documentation requirements so the team can plan collection." },
+  { q: "Should batteries be mixed with other electronics?", a: "No. Flag damaged, swollen or leaking batteries before pickup so the team can arrange appropriate handling." },
   {
     q: "How do I book a pickup in Kochi?",
     a: "Send the item list, your area and photos on WhatsApp, or use the form on this page. The team confirms feasibility against the current route schedule, then agrees a doorstep slot. Small single-item pickups usually combine with a nearby route rather than a dedicated visit.",
@@ -149,6 +154,37 @@ jsonLd.push({
       page</a> explains what that means in practice rather than pretending the whole state is the
       same service.
     </p>
+  </section>
+
+  <section aria-labelledby="choose-service">
+    <h2 id="choose-service">Where can I recycle old electronics in Kochi?</h2>
+    <p>Share your item list, location and photos to check collection feasibility. Choose household pickup, business IT asset disposal or a resale enquiry based on your needs.</p>
+    <div class="cluster-grid">
+      <article class="cluster-card"><h3>Home pickup</h3><p>Old laptops, phones, TVs and batteries. Confirm eligibility and a collection slot before scheduling.</p><a href="/home-e-waste-pickup/">Household collection</a></article>
+      <article class="cluster-card"><h3>Office / ITAD</h3><p>Bulk computers, servers, asset inventories and agreed destruction documentation.</p><a href="/itad/">Business ITAD</a></article>
+      <article class="cluster-card"><h3>Sell electronics</h3><p>Condition, model, age and photos help assess resale value. Final value follows inspection.</p><a href="/sell-electronics/">Sell electronics</a></article>
+    </div>
+  </section>
+  <section>
+    <h2>Electronics we collect</h2>
+    <ul class="cluster-grid">
+      {["Laptops","Desktops","Monitors","Keyboards","Printers","Routers","Cables","UPS systems","Inverter batteries","Lithium batteries","Mobile phones","Tablets","Servers","Hard drives","CCTV equipment","Office IT scrap","TVs","Mixed electronic waste"].map(item => <li>{item}</li>)}
+    </ul>
+    <p>Keep damaged or swollen batteries separate and tell the collection team before arranging transport. <a href="/battery-recycling/">Battery recycling guidance</a>.</p>
+  </section>
+  <section>
+    <h2>Choose the right service</h2>
+    <div class="table-scroll"><table><thead><tr><th scope="col">Service</th><th scope="col">Best for</th><th scope="col">What to share</th></tr></thead><tbody>
+      <tr><th scope="row">Pickup</th><td>Mixed electronics</td><td>Items, quantity, locality</td></tr>
+      <tr><th scope="row">Resale</th><td>Reusable devices</td><td>Model, condition, photos</td></tr>
+      <tr><th scope="row">Battery recycling</th><td>UPS, inverter and lithium batteries</td><td>Battery type and damage</td></tr>
+      <tr><th scope="row">Data destruction</th><td>Storage devices</td><td>Media type and documentation needs</td></tr>
+      <tr><th scope="row">Corporate ITAD</th><td>Offices and IT teams</td><td>Asset list and collection timing</td></tr>
+    </tbody></table></div>
+  </section>
+  <section>
+    <h2>Local pickup enquiries</h2>
+    <p>Kakkanad: homes, apartments and IT offices near Infopark and SmartCity. Kalamassery: residential and industrial collections. Ernakulam South: homes, shops and small offices. Confirm your specific locality on the <a href="/coverage/">coverage page</a>.</p>
   </section>
 
   <Faq items={faqs} />

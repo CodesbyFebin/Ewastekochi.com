@@ -1,5 +1,7 @@
 ---
 import { BUSINESS, telLink, whatsappLink } from "../data/site";
+import { ROUTES } from "../data/routes";
+import { isIndexable } from "../lib/indexable";
 import ThemeToggle from "./ThemeToggle.astro";
 
 const navLinks = [
@@ -13,6 +15,13 @@ const navLinks = [
   { href: "/contact/", label: "Contact" },
 ];
 
+const groups = [
+  { label: "Recycle", links: [{href:"/recycling/",label:"Electronics recycling"},{href:"/battery-recycling/",label:"Battery recycling"},{href:"/services/",label:"All services"}] },
+  { label: "Sell", links: [{href:"/marketplace/",label:"Marketplace"},{href:"/sell-electronics/",label:"Sell electronics"},{href:"/e-waste-scrap-prices-kochi/",label:"Scrap prices"}] },
+  { label: "Business", links: [{href:"/data-destruction/",label:"Data destruction"},{href:"/itad/",label:"ITAD"},{href:"/industries/",label:"Industries"}] },
+  { label: "Areas", links: [{href:"/coverage/",label:"Coverage"},{href:"/locations/kochi/",label:"Kochi"},{href:"/locations/ernakulam/",label:"Ernakulam"}] },
+  { label: "Resources", links: [{href:"/wiki/",label:"Knowledge base"},{href:"/blog/",label:"Recycling blog"},{href:"/tools/",label:"Tools"}] },
+].map(group => ({...group, links: group.links.filter(link => ROUTES.some(route => route.path === link.href && isIndexable(route) && (!route.status || route.status === "published")))}));
 const currentPath = Astro.url.pathname;
 const isCurrent = (href: string) => currentPath === href;
 ---
@@ -44,9 +53,8 @@ const isCurrent = (href: string) => currentPath === href;
     </a>
 
     <nav class="main-nav" aria-label="Primary">
-      {navLinks.map((link) => (
-        <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a>
-      ))}
+      {groups.map(group => <details class="nav-group"><summary>{group.label}</summary><div class="nav-dropdown">{group.links.map(link => <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a>)}</div></details>)}
+      <a href="/contact/">Contact</a>
     </nav>
 
     <ThemeToggle />
@@ -81,6 +89,8 @@ const isCurrent = (href: string) => currentPath === href;
     {navLinks.map((link) => (
       <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a>
     ))}
+    {groups.map(group => <details class="mobile-group"><summary>{group.label}</summary>{group.links.filter(link => !navLinks.some(existing => existing.href === link.href)).map(link => <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>{link.label}</a>)}</details>)}
+    <a class="mobile-call" href={whatsappLink("Hi, I would like to arrange an e-waste pickup.")}>Book pickup on WhatsApp</a>
     <a class="mobile-call" href={telLink()}>Call {BUSINESS.phoneDisplay}</a>
   </div>
 </nav>
@@ -160,7 +170,7 @@ const isCurrent = (href: string) => currentPath === href;
   .trust-bar {
     min-height: var(--topbar-height);
     background: linear-gradient(90deg, #063d1e, #0b5d34);
-    color: var(--color-on-primary);
+    color: #fff;
     font-size: 0.74rem;
     font-weight: 750;
   }
@@ -196,7 +206,7 @@ const isCurrent = (href: string) => currentPath === href;
 
   .trust-wrap a {
     margin-left: auto;
-    color: var(--color-on-primary);
+    color: #fff;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -421,4 +431,10 @@ const isCurrent = (href: string) => currentPath === href;
   .header-call { display: none; }
     .brand { font-size: 0.98rem; }
   }
+  .nav-group { position: relative; }
+  .nav-group summary, .mobile-group summary { cursor: pointer; padding: .65rem; font-weight: 700; color: var(--color-text); }
+  .nav-group summary { font-size: .8rem; white-space: nowrap; }
+  .nav-dropdown { position: absolute; top: 100%; left: 0; min-width: 12rem; padding: .5rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; box-shadow: var(--shadow-md); }
+  .nav-dropdown a { display: block; }
+  @media (min-width: 1120px) { .header-cta { display: inline-flex; } }
 </style>

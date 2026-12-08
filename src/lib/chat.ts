@@ -27,10 +27,22 @@ export interface ChatReply {
 
 export type Field = "name" | "phone" | "area" | "items" | "data_bearing" | "photos" | "preferred_date" | "consent";
 
+const SERVICE_MENU: Record<string, string> = {
+  "Book a pickup": "Eligible household pickup is free in Kochi and Ernakulam. The team confirms availability before booking.",
+  "Check scrap price": "Quotes depend on material, weight and condition. No price is guaranteed before inspection.",
+  "Marketplace price match": "Share the competing offer with our team for review; a match is not guaranteed.",
+  "Sell old electronics": "Working devices may qualify for buyback after inspection.",
+  "Data destruction": "Wiping, degaussing or shredding is agreed before collection.",
+  "Battery recycling": "Flag swollen or leaking batteries before arranging collection.",
+  "Business / ITAD": "Businesses can request inventory and destruction documentation.",
+  "Check service area": "Kochi and Ernakulam are standard coverage; other districts require feasibility review.",
+  "മലയാളം": "ഇ-മാലിന്യ ശേഖരണത്തിന് സഹായം ലഭിക്കാൻ വാട്സ്ആപ്പിൽ ബന്ധപ്പെടാം.",
+};
+
 const FIELD_ORDER: Field[] = ["name", "phone", "area", "items", "data_bearing", "photos", "preferred_date", "consent"];
 
 const PROMPTS: Record<Field, string> = {
-  name: "Hi, I'm Ananya from Ewaste Kochi. I can book a free pickup for you in a couple of minutes. What's your name?",
+  name: "Hi, I'm Ewaste Kochi's automated assistant. Choose a service below, or enter your name to request a pickup.",
   phone: "Thanks. What's the best WhatsApp number to confirm the slot on?",
   area: "Which area is the pickup in? A locality plus city is enough — for example Kakkanad, Kochi.",
   items: "What needs to go? List the items with rough counts, for example: 3 laptops, 1 printer, 2 UPS batteries.",
@@ -184,6 +196,14 @@ export function handleMessage(leadId: number, text: string): ChatTurn {
     };
     addMessage(leadId, "agent", reply.body, "disha");
     return { lead: getLead(leadId)!, replies: [reply], done: false, whatsapp: handoffUrl(lead) };
+  }
+
+  const serviceAnswer = SERVICE_MENU[text.trim()];
+  if (Object.hasOwn(SERVICE_MENU, text.trim()) && serviceAnswer) {
+    const reply: ChatReply = { agent: "megha", body: serviceAnswer };
+    addMessage(leadId, "agent", reply.body, reply.agent);
+    const prompt = nextPrompt(lead);
+    return { lead, replies: prompt ? [reply, prompt] : [reply], done: false, whatsapp: handoffUrl(lead) };
   }
 
   // Interrupts are answered first, then the interview resumes where it was.
@@ -394,7 +414,7 @@ export function quickRepliesFor(lead: LeadRow): string[] {
   if (lead.status === "rejected" || lead.status === "closed_won") return ["Start a new request", "Talk to a human"];
   const field = missingField(lead);
   if (!field) return [];
-  if (field === "name") return ["Book a pickup", "What do you accept?", "Rates", "Talk to a human"];
+  if (field === "name") return [...Object.keys(SERVICE_MENU), "Talk to a human"];
   if (field === "data_bearing") return ["Yes, data destruction needed", "No, recycling only", "Not sure"];
   if (field === "consent") return ["Yes", "No"];
   if (field === "preferred_date") return ["Any day", "This week", "Next week"];

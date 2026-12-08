@@ -63,5 +63,5 @@ export function effectiveRoutes(): RouteEntry[] {
         priority: override.priority ?? route.priority,
       };
     })
-    .filter((route) => route.indexable !== false);
+    .filter((route) => route.indexable !== false && (!route.status || route.status === "published"));
 }

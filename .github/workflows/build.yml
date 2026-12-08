@@ -35,6 +35,17 @@ jobs:
       - name: Funnel checks
         run: npm run funnel
 
+      - name: Search authority regression checks
+        run: |
+          PORT=4321 HOST=127.0.0.1 node dist/server/entry.mjs > /tmp/search-authority.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/search-authority.log' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4321/api/health/ >/dev/null; then break; fi
+            sleep 1
+          done
+          TEST_BASE_URL=http://127.0.0.1:4321 node scripts/search-authority-check.mjs
+
       - name: Keep the built site
         uses: actions/upload-artifact@v4
         with:

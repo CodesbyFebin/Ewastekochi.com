@@ -1,0 +1,10 @@
+Ewaste Kochi — public content discovery
+Canonical website: https://www.ewastekochi.com/
+Public resources:
+https://www.ewastekochi.com/llms.txt
+https://www.ewastekochi.com/llms-full.txt
+https://www.ewastekochi.com/ai-sitemap.xml
+https://www.ewastekochi.com/content-index.json
+https://www.ewastekochi.com/feed.xml
+Crawler policy: https://www.ewastekochi.com/robots.txt
+This directory does not grant additional training or reuse rights. Private and administrative resources are excluded from public discovery.
