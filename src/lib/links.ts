@@ -2,7 +2,7 @@
 // Components filter their link lists through linkExists() so a missing page
 // shows up as an absent link, never as a 404 in the rendered HTML.
 import { ROUTES } from "../data/routes";
-import { loadBlog } from "./blog";
+import { loadBlog } from "./wiki";
 import { loadWiki } from "./wiki";
 
 const STATIC_ENDPOINTS = new Set([
