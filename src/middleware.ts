@@ -1,8 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
 
-// Security headers on every response. The pages use a few inline scripts (the
-// theme bootstrap and the chat widget), so scripts keep 'unsafe-inline' — but
-// there is no 'unsafe-eval' anywhere, which the previous build allowed.
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -18,6 +15,25 @@ const CSP = [
 ].join("; ");
 
 export const onRequest = defineMiddleware(async (context, next) => {
+  const url = new URL(context.request.url);
+
+  // ── Canonical: non-www redirect ──
+  // www.ewastekochi.com → ewastekochi.com (308 permanent)
+  if (url.hostname === "www.ewastekochi.com") {
+    const nonWww = `https://ewastekochi.com${url.pathname}${url.search}${url.hash}`;
+    return Response.redirect(nonWww, 308);
+  }
+
+  // ── /blogs/ → /blog/ redirect (singular canonical) ──
+  if (url.pathname.startsWith("/blogs/")) {
+    const singular = url.pathname.replace(/^\/blogs\//, "/blog/");
+    return Response.redirect(`https://ewastekochi.com${singular}${url.search}`, 301);
+  }
+  if (url.pathname === "/blogs") {
+    return Response.redirect("https://ewastekochi.com/blog/", 301);
+  }
+
+  // ── Security headers ──
   const response = await next();
   const headers = new Headers(response.headers);
   headers.set("Content-Security-Policy", CSP);

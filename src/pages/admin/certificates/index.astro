@@ -1,0 +1,100 @@
+---
+// Admin: Certificate of Destruction management.
+// Lists issued certificates, allows issuing new ones from collected leads.
+import { isAuthed } from "../../../lib/auth";
+import { listCertificates } from "../../../lib/db-enterprise";
+import { listLeads } from "../../../lib/db";
+
+export const prerender = false;
+
+if (!isAuthed(Astro.cookies)) {
+  return Astro.redirect("/admin/login/?next=/admin/certificates/");
+}
+
+const certs = listCertificates();
+const collectedLeads = listLeads({ status: "collected", limit: 50 });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Certificates — Admin — Ewaste Kochi</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 20px; color: #0f172a; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+  th { background: #f1f5f9; font-weight: 600; }
+  a { color: #059669; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .issue-section { margin: 24px 0; padding: 16px; background: #fff; border-radius: 8px; }
+  .issue-section h2 { font-size: 16px; margin: 0 0 12px; }
+  select, button { font-size: 14px; padding: 6px 12px; border: 1px solid #e2e8f0; border-radius: 6px; }
+  button { background: #059669; color: #fff; border: none; cursor: pointer; }
+  button:hover { background: #047857; }
+  .nav { margin-bottom: 20px; }
+  .nav a { margin-right: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <a href="/admin/">← Dashboard</a>
+    <a href="/admin/certificates/">Certificates</a>
+    <a href="/admin/invoices/">Invoices</a>
+  </div>
+  <h1>Certificates of Destruction</h1>
+
+  <div class="issue-section">
+    <h2>Issue new certificate</h2>
+    {collectedLeads.length > 0 ? (
+      <>
+        <select id="lead-select">
+          {collectedLeads.map(l => (
+            <option value={l.id}>{l.ref} — {l.name ?? "Unknown"} — {l.items_summary ?? "items"}</option>
+          ))}
+        </select>
+        <button onclick="issueCert()">Issue Certificate</button>
+      </>
+    ) : (
+      <p style="color:#64748b;font-size:13px;">No collected leads pending certification.</p>
+    )}
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Ref</th><th>Lead</th><th>Customer</th><th>Method</th><th>Issued</th><th>View</th></tr>
+    </thead>
+    <tbody>
+      {certs.map(c => (
+        <tr>
+          <td>{c.cert_ref}</td>
+          <td>{c.lead_ref}</td>
+          <td>{c.lead_name ?? "—"}</td>
+          <td>{c.method}</td>
+          <td>{new Date(c.issued_at).toLocaleDateString("en-IN")}</td>
+          <td><a href={`/api/certificates/${c.id}`} target="_blank">View PDF</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+<script is:inline>
+  async function issueCert() {
+    const leadId = document.getElementById('lead-select').value;
+    const res = await fetch(`/api/certificates/${leadId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ signedBy: 'Ewaste Kochi' }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      alert('Certificate issued: ' + data.certRef);
+      location.reload();
+    } else {
+      alert('Failed to issue certificate');
+    }
+  }
+</script>
+</body>
+</html>

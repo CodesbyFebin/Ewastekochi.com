@@ -1,0 +1,92 @@
+---
+// NPS survey page — token-gated, public (no admin auth required).
+// Customer rates 0-10 and optionally leaves feedback.
+import { getNpsSurvey } from "../../lib/db-enterprise";
+
+export const prerender = false;
+
+const token = Astro.params.token!;
+const survey = getNpsSurvey(token);
+
+if (!survey) {
+  return new Response("Survey not found", { status: 404 });
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>How was your pickup? — Ewaste Kochi</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 20px; color: #0f172a; }
+  .container { max-width: 480px; margin: 40px auto; background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { color: #64748b; font-size: 15px; margin: 0 0 24px; }
+  .scores { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .score-btn { width: 44px; height: 44px; border: 2px solid #e2e8f0; border-radius: 8px; background: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .score-btn:hover { border-color: #059669; }
+  .score-btn.selected { background: #059669; color: #fff; border-color: #059669; }
+  .score-btn.detractor.selected { background: #dc2626; border-color: #dc2626; }
+  .score-btn.passive.selected { background: #f59e0b; border-color: #f59e0b; }
+  .feedback-section { display: none; }
+  .feedback-section.visible { display: block; }
+  textarea { width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 14px; font-family: inherit; resize: vertical; min-height: 80px; margin-bottom: 16px; }
+  .submit { width: 100%; background: #059669; color: #fff; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .submit:hover { background: #047857; }
+  .submitted { text-align: center; padding: 40px 0; }
+  .submitted h2 { color: #059669; font-size: 20px; }
+  .label-row { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    {survey.submitted_at ? (
+      <div class="submitted">
+        <h2>✓ Thank you!</h2>
+        <p>Your rating: {survey.score}/10</p>
+        {survey.feedback && <p style="font-style:italic">"{survey.feedback}"</p>}
+      </div>
+    ) : (
+      <>
+        <h1>How was your pickup?</h1>
+        <p>Rate your experience with Ewaste Kochi from 0 (terrible) to 10 (love it).</p>
+        <div class="scores" id="scores">
+          {Array.from({length: 11}, (_, i) => (
+            <button class="score-btn" data-score={i} onclick="selectScore(this, {i})">{i}</button>
+          ))}
+        </div>
+        <div class="label-row">
+          <span>Terrible</span>
+          <span>Love it</span>
+        </div>
+        <div class="feedback-section" id="feedback-section">
+          <textarea id="feedback" placeholder="Tell us more (optional)..."></textarea>
+          <button class="submit" onclick="submitSurvey()">Submit</button>
+        </div>
+      </>
+    )}
+  </div>
+<script is:inline define:vars={{ token: survey.token }}>
+  let selectedScore = null;
+  function selectScore(btn, score) {
+    document.querySelectorAll('.score-btn').forEach(b => b.classList.remove('selected', 'detractor', 'passive'));
+    btn.classList.add('selected');
+    if (score < 7) btn.classList.add('detractor');
+    else if (score < 9) btn.classList.add('passive');
+    selectedScore = score;
+    document.getElementById('feedback-section').classList.add('visible');
+  }
+  async function submitSurvey() {
+    const feedback = document.getElementById('feedback').value;
+    const res = await fetch('/api/nps', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, score: selectedScore, feedback }),
+    });
+    if (res.ok) location.reload();
+  }
+</script>
+</body>
+</html>

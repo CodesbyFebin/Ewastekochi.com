@@ -1,11 +1,10 @@
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 
-// Static by default: every content page is prerendered to HTML at build time.
-// Only /api/*, /admin/* and the registry-driven sitemap/llms endpoints are
-// server-rendered (they set `export const prerender = false` themselves).
+// Canonical: https://ewastekochi.com (non-www)
+// www → non-www redirect handled in src/middleware.ts (308)
 export default defineConfig({
-  site: 'https://www.ewastekochi.com',
+  site: 'https://ewastekochi.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
   output: 'static',
